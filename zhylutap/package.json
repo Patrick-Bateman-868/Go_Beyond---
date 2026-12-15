@@ -1,0 +1,19 @@
+{
+  "name": "zhylutap",
+  "version": "0.2.0",
+  "description": "ЖылуТап — AI-диспетчер по отоплению: находит, где сломалось тепло",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "gen": "node src/data-gen.js",
+    "start": "node src/server.js",
+    "eval": "node src/eval.js",
+    "sim": "node src/simulate.js",
+    "quality": "node src/eval.js && node src/eval.js --holdout && node src/eval.js --holdout2 && node src/eval.js --evil && node src/simulate.js",
+    "check-ai": "node src/check-ai.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "zod": "^4.6.7"
+  }
+}

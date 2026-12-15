@@ -1,0 +1,782 @@
+[
+ {
+  "id": "M001",
+  "ts": "2026-12-14T20:15:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0100",
+  "text": "Сатпаева, 12, кв 43. Батареи холодные с самого утра. Сделайте что-нибудь!",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 43,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M002",
+  "ts": "2026-12-14T20:18:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0101",
+  "text": "сатпаева 12 47кв холодно батарея ледяная с утра",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 47,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M003",
+  "ts": "2026-12-14T20:25:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0105",
+  "text": "Сәлеметсіз бе! Сәтбаев к-сі, 12 үй, 63-пәтер. түннен бері батарея суық",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 63,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M004",
+  "ts": "2026-12-14T20:32:00.000Z",
+  "channel": "Telegram",
+  "phone": "+7 000 555 0100",
+  "text": "Сатпаева д12, кв 43. Батареи холодные с 3 часов ночи. Сделайте что-нибудь!",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 43,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M005",
+  "ts": "2026-12-14T20:39:00.000Z",
+  "channel": "Telegram",
+  "phone": "+7 000 555 0103",
+  "text": "Сатпаева д12 55кв холодно батарея ледяная со вчерашнего вечера",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 55,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M006",
+  "ts": "2026-12-14T20:42:00.000Z",
+  "channel": "e-Otinish",
+  "phone": "+7 000 555 0102",
+  "text": "Здравствуйте! сатпаева 12 кв.51 — отаплени нет с ночи дети мерзнут горячая вода идёт нормально",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 51,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M007",
+  "ts": "2026-12-14T20:45:00.000Z",
+  "channel": "Telegram",
+  "phone": "+7 000 555 0101",
+  "text": "сәлеметсіз бе! сәтбаев 12, 47-пәтер. түнгі сағат 3-тен бері батарея суық",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 47,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M008",
+  "ts": "2026-12-14T20:50:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0106",
+  "text": "Сатпаева д12 67кв холодно батарея ледяная с самого утра",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 67,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M009",
+  "ts": "2026-12-14T20:53:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0103",
+  "text": "улица Сатпаева, дом 12, квартира 55. В квартире +14, батареи холодные. Примите меры пожалуйста",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 55,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M010",
+  "ts": "2026-12-14T21:03:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0108",
+  "text": "Сатпаева 12 кв 39 ОТОПЛЕНИЯ НЕТ!!! сколько можно",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 39,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M011",
+  "ts": "2026-12-14T21:09:00.000Z",
+  "channel": "e-Otinish",
+  "phone": "+7 000 555 0104",
+  "text": "Сатпаева, 12 59кв холодно батарея ледяная с утра",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 59,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M012",
+  "ts": "2026-12-14T21:11:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0108",
+  "text": "я уже писал!!! 39 кв Сатпаева 12, холодно",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 39,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M013",
+  "ts": "2026-12-14T21:20:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0109",
+  "text": "Сатпаева 12, кв 9. С потолка капает, батарея в спальне течёт, вода на полу!",
+  "truth": {
+   "scenario": "A_leak",
+   "building": "B01",
+   "apartment": 9,
+   "category": "leak"
+  }
+ },
+ {
+  "id": "M014",
+  "ts": "2026-12-14T21:24:00.000Z",
+  "channel": "Telegram",
+  "phone": "+7 000 555 0106",
+  "text": "ул. Сатпаева 12, кв 67. Батареи холодные с ночи. Сделайте что-нибудь! в батарее булькает, верх горячий низ холодный",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 67,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M015",
+  "ts": "2026-12-14T21:28:00.000Z",
+  "channel": "109",
+  "phone": null,
+  "text": "Сәтбаев 12 үйде суық, батареялар жылымайды",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": null,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M016",
+  "ts": "2026-12-14T21:32:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0105",
+  "text": "Сәтбаев көшесі 12, 63 пәтер. Батарея мүлдем суық екі күн болды, көмектесіңіздер",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 63,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M017",
+  "ts": "2026-12-14T21:42:00.000Z",
+  "channel": "e-Otinish",
+  "phone": "+7 000 555 0110",
+  "text": "ул. Сатпаева 12 кв 94, батареи тёплые, но горячей воды нет с утра",
+  "truth": {
+   "scenario": "A_hotwater_only",
+   "building": "B01",
+   "apartment": 94,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M018",
+  "ts": "2026-12-14T21:50:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0117",
+  "text": "Абай к-сі, 7 үй 100кв, батарея салқын, отопления нет с 3 часов ночи И горячей воды тоже нет. 7 этаж.",
+  "truth": {
+   "scenario": "B_itp",
+   "building": "B07",
+   "apartment": 100,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M019",
+  "ts": "2026-12-14T21:55:00.000Z",
+  "channel": "e-Otinish",
+  "phone": "+7 000 555 0111",
+  "text": "Абай к-сі, 7 үй 106 пәтер жылу жоқ, балалар тоңып жатыр ыстық су жоқ",
+  "truth": {
+   "scenario": "B_itp",
+   "building": "B07",
+   "apartment": 106,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M020",
+  "ts": "2026-12-14T22:01:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0107",
+  "text": "улица Сатпаева, дом 12, квартира 71. В квартире +14, батареи холодные. Примите меры пожалуйста",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": 71,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M021",
+  "ts": "2026-12-14T22:09:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0112",
+  "text": "абай 7 12кв, батарея салқын, отопления нет с самого утра и горячая вода пропала",
+  "truth": {
+   "scenario": "B_itp",
+   "building": "B07",
+   "apartment": 12,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M022",
+  "ts": "2026-12-14T22:19:00.000Z",
+  "channel": "Telegram",
+  "phone": "+7 000 555 0114",
+  "text": "Добрый день. По адресу Абая д7, кв. 26 еле тёплые батареи с ночи и горячая вода пропала",
+  "truth": {
+   "scenario": "B_itp",
+   "building": "B07",
+   "apartment": 26,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M023",
+  "ts": "2026-12-14T22:22:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0108",
+  "text": "ответьте кто-нибудь, Сатпаева 12, холод в квартире",
+  "truth": {
+   "scenario": "A_riser",
+   "building": "B01",
+   "apartment": null,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M024",
+  "ts": "2026-12-14T22:27:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0118",
+  "text": "Сәлеметсіз бе! Абай 7, 26-пәтер. кеше кештен бері батарея суық",
+  "truth": {
+   "scenario": "B_itp",
+   "building": "B07",
+   "apartment": 26,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M025",
+  "ts": "2026-12-14T22:37:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0113",
+  "text": "почему опять нет тепла?? ул. Абая 7, квартира 63 7 этаж.",
+  "truth": {
+   "scenario": "B_itp",
+   "building": "B07",
+   "apartment": 63,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M026",
+  "ts": "2026-12-14T22:40:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0120",
+  "text": "почему опять нет тепла?? Абая д7, квартира 70 горячей воды нет",
+  "truth": {
+   "scenario": "B_itp",
+   "building": "B07",
+   "apartment": 70,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M027",
+  "ts": "2026-12-14T22:47:00.000Z",
+  "channel": "e-Otinish",
+  "phone": "+7 000 555 0115",
+  "text": "Сәлеметсіз бе! Абай к-сі, 7 үй, 30-пәтер. таңертеңнен бері батарея суық ыстық су жоқ",
+  "truth": {
+   "scenario": "B_itp",
+   "building": "B07",
+   "apartment": 30,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M028",
+  "ts": "2026-12-14T22:57:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0123",
+  "text": "курмангазы 3 кв 72. Батареи холодные с ночи. Сделайте что-нибудь! И горячей воды тоже нет.",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B17",
+   "apartment": 72,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M029",
+  "ts": "2026-12-14T23:05:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0129",
+  "text": "почему опять нет тепла?? Курмангазы д3, квартира 88",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B17",
+   "apartment": 88,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M030",
+  "ts": "2026-12-14T23:11:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0116",
+  "text": "Добрый день. По адресу Абая д7, кв. 55 еле тёплые батареи с 3 часов ночи горячей воды нет 5 этаж.",
+  "truth": {
+   "scenario": "B_itp",
+   "building": "B07",
+   "apartment": 55,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M031",
+  "ts": "2026-12-14T23:13:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0119",
+  "text": "Абай 7 98 пәтер жылу жоқ, балалар тоңып жатыр 7-қабат.",
+  "truth": {
+   "scenario": "B_itp",
+   "building": "B07",
+   "apartment": 98,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M032",
+  "ts": "2026-12-14T23:22:00.000Z",
+  "channel": "Telegram",
+  "phone": "+7 000 555 0125",
+  "text": "ул. Курмангазы 3 кв 133 жылу жоқ!! холодно очень И горячей воды тоже нет.",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B17",
+   "apartment": 133,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M033",
+  "ts": "2026-12-14T23:28:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0132",
+  "text": "Сәлеметсіз бе! Құрманғазы 5, 53-пәтер. екі күн болды батарея суық",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B18",
+   "apartment": 53,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M034",
+  "ts": "2026-12-14T23:35:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0121",
+  "text": "Сәлеметсіз бе! Абай көшесі 7, 99-пәтер. екі күн болды батарея суық ыстық су жоқ 7-қабат.",
+  "truth": {
+   "scenario": "B_itp",
+   "building": "B07",
+   "apartment": 99,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M035",
+  "ts": "2026-12-14T23:45:00.000Z",
+  "channel": "Telegram",
+  "phone": "+7 000 555 0128",
+  "text": "улица курмангазы, дом 3, кв 5. батареи холодные с самого утра. сделайте что-нибудь! и горячая вода пропала!!!",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B17",
+   "apartment": 5,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M036",
+  "ts": "2026-12-14T23:52:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0131",
+  "text": "Сәлеметсіз бе! Құрманғазы 5, . таңертеңнен бері батарея суық",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B18",
+   "apartment": null,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M037",
+  "ts": "2026-12-14T23:58:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0124",
+  "text": "улица Курмангазы дом 3 80кв батарея салқын отопления нет түнгі сағат 3-тен бері",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B17",
+   "apartment": 80,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M038",
+  "ts": "2026-12-15T00:00:00.000Z",
+  "channel": "e-Otinish",
+  "phone": "+7 000 555 0135",
+  "text": "курмангазы 5 54кв холодно батарея ледяная с самого утра",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B18",
+   "apartment": 54,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M039",
+  "ts": "2026-12-15T00:04:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0137",
+  "text": "Азаттық 10 кв 21 жылу жоқ!! холодно очень",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B21",
+   "apartment": 21,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M040",
+  "ts": "2026-12-15T00:07:00.000Z",
+  "channel": "Telegram",
+  "phone": "+7 000 555 0126",
+  "text": "Здравствуйте! ул. Курмангазы 3 кв.37 — отаплени нет с ночи, дети мерзнут",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B17",
+   "apartment": 37,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M041",
+  "ts": "2026-12-15T00:14:00.000Z",
+  "channel": "Telegram",
+  "phone": "+7 000 555 0122",
+  "text": "Құрманғазы 3, 76 пәтер. Батарея мүлдем суық түннен бері, көмектесіңіздер Ыстық су да жоқ.",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B17",
+   "apartment": 76,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M042",
+  "ts": "2026-12-15T00:24:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0130",
+  "text": "почему опять нет тепла?? улица Курмангазы, дом 3, квартира 6 и горячая вода пропала",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B17",
+   "apartment": 6,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M043",
+  "ts": "2026-12-15T00:32:00.000Z",
+  "channel": "e-Otinish",
+  "phone": "+7 000 555 0134",
+  "text": "почему опять нет тепла?? курмангазы, 5, квартира 13 горячей воды нет",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B18",
+   "apartment": 13,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M044",
+  "ts": "2026-12-15T00:39:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0133",
+  "text": "здравствуйте! улица курмангазы, дом 5 кв.8 — отопления нет с утра, дети мерзнут",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B18",
+   "apartment": 8,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M045",
+  "ts": "2026-12-15T00:42:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0127",
+  "text": "Добрый день. По адресу Курмангазы д3, кв. 90 еле тёплые батареи с ночи И горячей воды тоже нет.",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B17",
+   "apartment": 90,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M046",
+  "ts": "2026-12-15T00:47:00.000Z",
+  "channel": "Telegram",
+  "phone": "+7 000 555 0142",
+  "text": "үйде суық, азаттық 10, пәтер 124. Не істейміз? Ыстық су да жоқ",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B21",
+   "apartment": 124,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M047",
+  "ts": "2026-12-15T00:50:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0139",
+  "text": "Добрый день. По адресу улица Азаттык, дом 10, кв. 83 еле тёплые батареи с утра",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B21",
+   "apartment": 83,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M048",
+  "ts": "2026-12-15T00:57:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0146",
+  "text": "у нас нет отопления уже второй день помогите пожалуйста",
+  "truth": {
+   "scenario": "D_noaddr",
+   "building": null,
+   "apartment": null,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M049",
+  "ts": "2026-12-15T01:07:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0136",
+  "text": "Құрманғазы көшесі 5 кв 31 жылу жоқ!! холодно очень",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B18",
+   "apartment": 31,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M050",
+  "ts": "2026-12-15T01:12:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0140",
+  "text": "Азаттық 10 102кв, батарея салқын, отопления нет түннен бері и горячая вода пропала",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B21",
+   "apartment": 102,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M051",
+  "ts": "2026-12-15T01:15:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0138",
+  "text": "почему опять нет тепла?? азаттык 10, квартира 21",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B21",
+   "apartment": 21,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M052",
+  "ts": "2026-12-15T01:20:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0141",
+  "text": "ул. Азаттык 10, квартира 24. В квартире +14, батареи халодные. Примите меры пожалуйста",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B21",
+   "apartment": 24,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M053",
+  "ts": "2026-12-15T01:26:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0151",
+  "text": "Байтұрсынұлы 3, 70-пәтер, тоғызыншы қабат. Батарея салқын, ыстық су бар.",
+  "truth": {
+   "scenario": "D_single",
+   "building": "B26",
+   "apartment": 70,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M054",
+  "ts": "2026-12-15T01:33:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0144",
+  "text": "Здравствуйте! ул. Азаттык 10 кв.120 — отопления нет со вчерашнего вечера, дети мерзнут горячей воды нет",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B21",
+   "apartment": 120,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M055",
+  "ts": "2026-12-15T01:43:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0149",
+  "text": "Махамбета 9, во 2 подъезде сильно пахнет газом!",
+  "truth": {
+   "scenario": "D_gas",
+   "building": "B09",
+   "apartment": null,
+   "category": "gas"
+  }
+ },
+ {
+  "id": "M056",
+  "ts": "2026-12-15T01:52:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0145",
+  "text": "Жамбыла 4, кв 17. Батарея в одной комнате холодная: верх горячий, низ холодный, журчит. Остальные нормальные",
+  "truth": {
+   "scenario": "D_airlock_apt",
+   "building": "B14",
+   "apartment": 17,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M057",
+  "ts": "2026-12-15T01:54:00.000Z",
+  "channel": "WhatsApp",
+  "phone": "+7 000 555 0143",
+  "text": "Азаттык, 10 кв 7 жылу жоқ!! холодно очень И горячей воды тоже нет.!!!!!!",
+  "truth": {
+   "scenario": "C_ctp3",
+   "building": "B21",
+   "apartment": 7,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M058",
+  "ts": "2026-12-15T02:01:00.000Z",
+  "channel": "109",
+  "phone": "+7 000 555 0148",
+  "text": "холодно в квартире, батареи чуть тёплые. Когда починят?",
+  "truth": {
+   "scenario": "D_noaddr",
+   "building": null,
+   "apartment": null,
+   "category": "heating"
+  }
+ },
+ {
+  "id": "M059",
+  "ts": "2026-12-15T02:04:00.000Z",
+  "channel": "e-Otinish",
+  "phone": "+7 000 555 0150",
+  "text": "Абая 3 лифт не работает третий день",
+  "truth": {
+   "scenario": "D_other",
+   "building": "B05",
+   "apartment": null,
+   "category": "other"
+  }
+ },
+ {
+  "id": "M060",
+  "ts": "2026-12-15T02:10:00.000Z",
+  "channel": "Telegram",
+  "phone": "+7 000 555 0147",
+  "text": "үйде жылу жоқ, балалар тоңып жатыр, қашан қосасыздар?",
+  "truth": {
+   "scenario": "D_noaddr",
+   "building": null,
+   "apartment": null,
+   "category": "heating"
+  }
+ }
+]

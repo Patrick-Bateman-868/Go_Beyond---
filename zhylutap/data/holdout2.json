@@ -1,0 +1,22 @@
+[
+ {"text": "Добрый вечер. Жамбыла 8, квартира 12 — в квартире 14 градусов, у меня маленький ребёнок", "truth": {"building": "B16", "apartment": 12, "category": "heating", "vulnerable": true}},
+ {"text": "Махамбет көшесі 15 үй 40 пәтер жылу жоқ үш күннен бері", "truth": {"building": "B11", "apartment": 40, "category": "heating"}},
+ {"text": "исатая 26 кв.7 радиаторы еле теплые", "truth": {"building": "B32", "apartment": 7, "category": "heating"}},
+ {"text": "У нас в Байтурсынова 5 по стояку на кухне течь, соседей снизу заливает. кв 22", "truth": {"building": "B27", "apartment": 22, "category": "leak"}},
+ {"text": "Абай 13, 9-пәтер. Газдың иісі шығып тұр!", "truth": {"building": "B36", "apartment": 9, "category": "gas"}},
+ {"text": "Сатпаева 18 квартира 30 батарея холодная вода горячая есть", "truth": {"building": "B04", "apartment": 30, "category": "heating"}},
+ {"text": "Здравствуйте! Курмангазы 11 кв 61, отопления нет, бабушке 80 лет", "truth": {"building": "B39", "apartment": 61, "category": "heating", "vulnerable": true}},
+ {"text": "азатык 18 / 44 холодно", "truth": {"building": "B40", "apartment": 44, "category": "heating"}},
+ {"text": "Сәтбаев 22 үйде лифт істемейді", "truth": {"building": "B34", "apartment": null, "category": "other"}},
+ {"text": "Абая 5 дом, кв 17. В комнате +12, сидим в куртках", "truth": {"building": "B06", "apartment": 17, "category": "heating"}},
+ {"text": "Жамбыл 2 үйінің 3-подъезінде барлық пәтерде суық", "truth": {"building": "B13", "apartment": null, "category": "heating"}},
+ {"text": "Махамбета 21, кв 5, батареи ледяные со вчера", "truth": {"building": "B12", "apartment": 5, "category": "heating"}},
+ {"text": "Байтурсынова 7 кв 15 горячей воды нет, а батареи нормальные", "truth": {"building": "B28", "apartment": 15, "category": "heating"}},
+ {"text": "Абая 9 кв 3 у соседей сверху течет с потолка", "truth": {"building": "B08", "apartment": 3, "category": "leak"}},
+ {"text": "привет, сатпаева 16 квартира 52 тоже замерзаем", "truth": {"building": "B03", "apartment": 52, "category": "heating"}},
+ {"text": "Исатай 20, 33 пәтер. Батарея суп-суық, үйде қарт адам бар", "truth": {"building": "B29", "apartment": 33, "category": "heating", "vulnerable": true}},
+ {"text": "Мусор не вывозят третий день, Курмангазы 7", "truth": {"building": "B19", "apartment": null, "category": "other"}},
+ {"text": "Абая 11, 101 кв., не топят", "truth": {"building": "B35", "apartment": 101, "category": "heating"}},
+ {"text": "Құрманғазы 5 үй, 8 пәтер, батарея мүлдем салқын", "truth": {"building": "B18", "apartment": 8, "category": "heating"}},
+ {"text": "Азаттык 16 кв 2 холодно и сыро, сделайте что-нибудь", "truth": {"building": "B24", "apartment": 2, "category": "heating"}}
+]

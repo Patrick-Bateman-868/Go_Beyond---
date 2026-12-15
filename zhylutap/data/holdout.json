@@ -1,0 +1,18 @@
+[
+ {"text": "Сатпаевская 12, у нас в 43-й опять колотун, батарея как лёд", "truth": {"building": "B01", "apartment": 43, "category": "heating"}},
+ {"text": "сатпаева двенадцать квартира пятьдесят пять не греет", "truth": {"building": "B01", "apartment": null, "category": "heating"}},
+ {"text": "Аға, Абай көшесі 7-үй, 88 пәтерде жылу жоқ қой, не болды?", "truth": {"building": "B07", "apartment": 88, "category": "heating"}},
+ {"text": "Курмангазы 5/17 холодрыга, горячки тоже нет", "truth": {"building": "B18", "apartment": 17, "category": "heating"}},
+ {"text": "Жилец кв.33 дома №10 по Азаттык: батареи чуть живые", "truth": {"building": "B21", "apartment": 33, "category": "heating"}},
+ {"text": "Исатай 22, пәтер 15. Радиатор тек жоғарғы жағы жылы", "truth": {"building": "B30", "apartment": 15, "category": "heating"}},
+ {"text": "в доме по Махамбета 11 трубу прорвало в подвале, хлещет вода", "truth": {"building": "B10", "apartment": null, "category": "leak"}},
+ {"text": "Байтурсынова 1 кв 8 газом воняет на лестнице", "truth": {"building": "B25", "apartment": 8, "category": "gas"}},
+ {"text": "Жамбыл 6, 3 подъезд 9 этаж, у всех на этаже холодно", "truth": {"building": "B15", "apartment": null, "category": "heating"}},
+ {"text": "Абая 11 кв 120. Батареи норм, но горячей воды нету уже сутки", "truth": {"building": "B35", "apartment": 120, "category": "heating"}},
+ {"text": "кв 4, сатпаев 14. +13 в комнате. ребенок болеет", "truth": {"building": "B02", "apartment": 4, "category": "heating", "vulnerable": true}},
+ {"text": "Курмангазы 9 үйдегі 21-ші пәтер, жылу берілмей тұр", "truth": {"building": "B20", "apartment": 21, "category": "heating"}},
+ {"text": "здравствуйте, это председатель ОСИ Азаттык 16, у нас во всём доме холодно с утра", "truth": {"building": "B24", "apartment": null, "category": "heating"}},
+ {"text": "Исатая 24 кв 61 батарея течет капает на пол", "truth": {"building": "B31", "apartment": 61, "category": "leak"}},
+ {"text": "Махамбет 23 үй, 7 пәтер. Суық! Ыстық су бар", "truth": {"building": "B37", "apartment": 7, "category": "heating"}},
+ {"text": "Сатпаева 20 в подъезде не горит свет", "truth": {"building": "B33", "apartment": null, "category": "other"}}
+]

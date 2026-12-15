@@ -1,0 +1,131 @@
+{
+ "rules:generated": {
+  "at": "2026-12-15T07:53:43.228Z",
+  "mode": "правила",
+  "set": "generated",
+  "n": 60,
+  "building": [
+   60,
+   60
+  ],
+  "apartment": [
+   52,
+   52
+  ],
+  "category": [
+   60,
+   60
+  ],
+  "vulnerable": null,
+  "by_lang": null,
+  "merge": {
+   "tp": 10,
+   "fp": 0,
+   "fn": 0,
+   "cross_building_false": 0
+  }
+ },
+ "rules:holdout": {
+  "at": "2026-12-15T07:53:43.377Z",
+  "mode": "правила",
+  "set": "holdout",
+  "n": 16,
+  "building": [
+   15,
+   16
+  ],
+  "apartment": [
+   11,
+   11
+  ],
+  "category": [
+   16,
+   16
+  ],
+  "vulnerable": [
+   1,
+   1,
+   0
+  ],
+  "by_lang": null,
+  "merge": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "cross_building_false": 0
+  }
+ },
+ "rules:holdout2": {
+  "at": "2026-12-15T07:53:43.521Z",
+  "mode": "правила",
+  "set": "holdout2",
+  "n": 20,
+  "building": [
+   20,
+   20
+  ],
+  "apartment": [
+   17,
+   17
+  ],
+  "category": [
+   18,
+   20
+  ],
+  "vulnerable": [
+   3,
+   3,
+   0
+  ],
+  "by_lang": null,
+  "merge": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "cross_building_false": 0
+  }
+ },
+ "rules:evil": {
+  "at": "2026-12-15T07:53:43.665Z",
+  "mode": "правила",
+  "set": "evil",
+  "n": 30,
+  "building": [
+   30,
+   30
+  ],
+  "apartment": [
+   26,
+   27
+  ],
+  "category": [
+   29,
+   30
+  ],
+  "vulnerable": [
+   3,
+   3,
+   0
+  ],
+  "by_lang": {
+   "ru": [
+    21,
+    21
+   ],
+   "mixed": [
+    2,
+    2
+   ],
+   "kk": [
+    7,
+    7
+   ]
+  },
+  "merge": {
+   "tp": 5,
+   "fp": 0,
+   "fn": 3,
+   "cross_building_false": 0
+  }
+ }
+}
