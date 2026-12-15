@@ -27,6 +27,7 @@ export const DEFAULT_PARAMS = {
     unknown_two: [0.3, 0.6, 0.6, 0.5], // две жалобы из дома без номеров
     unknown_many: [0.05, 0.4, 0.75, 0.7], // ≥3 жалобы из дома без номеров
     entrance_floors: [0.03, 0.7, 0.5, 0.4], // один подъезд, разные этажи (из текста)
+    temp_many: [0.05, 0.5, 0.5, 0.25], // ≥3 квартиры в доме вне справочника: без паспорта стояк и узел неотличимы
   },
 
   // анализ ЦТП
@@ -89,15 +90,32 @@ export const QUESTIONS = [
 ];
 
 // Искажённая копия параметров — для проверки устойчивости (каждая вероятность × случайный множитель от 1/f до f).
+// У каждого параметра своё зерно (номер набора + имя параметра): добавление нового параметра не меняет
+// искажения остальных, и результат не «прыгает» от правок, не связанных с моделью.
+function seeded(seed) {
+  return () => {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hashStr(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
 export function perturbParams(rand, f = 2) {
+  const set = Math.floor(rand() * 4294967296);
   const clip = (x) => Math.min(0.99, Math.max(0.01, x));
-  const mul = () => Math.exp((rand() * 2 - 1) * Math.log(f));
+  const gen = (name) => { const r = seeded(set ^ hashStr(name)); return () => Math.exp((r() * 2 - 1) * Math.log(f)); };
   const p = structuredClone(DEFAULT_PARAMS);
-  p.prior = p.prior.map((x) => x * mul());
-  for (const k of Object.keys(p.lik)) p.lik[k] = p.lik[k].map((x) => clip(x * mul()));
-  p.ctp.base = clip(p.ctp.base * mul());
-  p.ctp.prior = clip(p.ctp.prior * mul());
-  p.ctp.warm_if_ctp = clip(p.ctp.warm_if_ctp * mul());
-  p.questions = QUESTIONS.map((q) => ({ ...q, p_yes: q.p_yes.map((x) => clip(x * mul())) }));
+  const g0 = gen("prior");
+  p.prior = p.prior.map((x) => x * g0());
+  for (const k of Object.keys(p.lik)) { const g = gen("lik." + k); p.lik[k] = p.lik[k].map((x) => clip(x * g())); }
+  p.ctp.base = clip(p.ctp.base * gen("ctp.base")());
+  p.ctp.prior = clip(p.ctp.prior * gen("ctp.prior")());
+  p.ctp.warm_if_ctp = clip(p.ctp.warm_if_ctp * gen("ctp.warm")());
+  p.questions = QUESTIONS.map((q) => { const g = gen("q." + q.id); return { ...q, p_yes: q.p_yes.map((x) => clip(x * g())) }; });
   return p;
 }

@@ -61,7 +61,10 @@
     var e = m.ext || {}, kk = e.lang === 'kk' || e.lang === 'mixed';
     var hh = S.hhOfMsg[m.id];
     var q = null;
-    if (m.status === 'needs_address' && e && e.street && e.house)
+    var sg = m.status === 'needs_address' && m.suggest ? m.suggest : null;
+    if (sg)
+      q = kk ? '«' + (e.street_raw || '') + ' ' + e.house + '» мекенжайы «' + sg.label + '» сияқты. Осы ма?' : 'Похоже на «' + sg.label + '»' + (sg.building ? '' : ' (такого дома нет в справочнике)') + '. Это он?';
+    else if (m.status === 'needs_address' && e && e.street && e.house)
       q = kk ? e.street + ' ' + e.house + ' үйі анықтамалықта жоқ. Үй нөмірін, литерін немесе корпусын нақтылаңызшы.' : 'Дома «' + e.street + ' ' + e.house + '» нет в справочнике. Уточните номер дома, литеру или корпус.';
     else if (m.status === 'needs_address') q = kk ? 'Мекенжайыңызды нақтылаңызшы: көше, үй, пәтер нөмірі.' : 'Уточните, пожалуйста, адрес: улица, дом, квартира.';
     else if (m.status === 'needs_review') q = 'Правила не поняли, про что это сообщение. Если про отопление, допишите со слов жителя, что случилось.';
@@ -69,7 +72,8 @@
     if (!q) return '';
     return '<form class="clarify" data-msg="' + esc(m.id) + '"><p><b>' + esc(q) + '</b> Ответ жителя вводит диспетчер или он приходит в чат.</p>' +
       '<div class="row"><label class="sr" for="cl-' + esc(m.id) + '">Ответ жителя</label><input id="cl-' + esc(m.id) + '" type="text" autocomplete="off" placeholder="' + (m.status === 'needs_address' ? 'напр. Исатая 22 кв 15' : m.status === 'needs_review' ? 'напр. батареи холодные' : 'напр. кв 15') + '">' +
-      '<button type="submit" class="btn btn-primary btn-sm">Уточнить</button></div></form>';
+      '<button type="submit" class="btn btn-primary btn-sm">Уточнить</button>' +
+      (sg ? '<button type="button" class="btn btn-ghost btn-sm" data-suggest="' + esc(sg.street + ' ' + sg.house) + '">Да, ' + esc(sg.label) + '</button>' : '') + '</div></form>';
   }
 
   function renderInbox(el, S, ui) {

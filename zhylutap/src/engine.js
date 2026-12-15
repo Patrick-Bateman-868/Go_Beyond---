@@ -1,6 +1,6 @@
 // Ядро ЖылуТап: склейка жалоб, фасад-рентген, вероятностная диагностика уровня аварии,
 // выбор уточняющего вопроса по приросту информации, анализ ЦТП и «молчащих» домов.
-import { findStreet } from "./rules.js";
+import { findStreet, suggestStreet, streetStem } from "./rules.js";
 
 import { DEFAULT_PARAMS, QUESTIONS as DEFAULT_QUESTIONS } from "./params.js";
 export { DEFAULT_PARAMS };
@@ -30,20 +30,24 @@ export function matchBuilding(ext, ref) {
 // Жалобы склеиваются по нормализованной улице и номеру дома. Фасад не рисуется (нет паспорта дома),
 // ЦТП неизвестна. «Сатпаева 12а» при наличии в справочнике только «Сатпаева 12» станет отдельным временным
 // домом: ложная склейка двух домов хуже дубля.
-const KZ2RU = { ә: "а", ғ: "г", қ: "к", ң: "н", ө: "о", ұ: "у", ү: "у", һ: "х", і: "и" };
-export function streetKey(s) {
-  return String(s || "")
-    .toLowerCase()
-    .replace(/ё/g, "е")
-    .replace(/[әғқңөұүһі]/g, (c) => KZ2RU[c])
-    .replace(/^(ул\.?|улица)\s*/, "")
-    .replace(/\s*(кошеси|к-си)$/, "")
-    .replace(/(ова|ева|ина|ына)$/, (m) => m.slice(0, -1))
-    .replace(/[^а-яa-z0-9]+/g, "");
+// ключ временного дома: основа улицы без падежного окончания, казахские буквы → русские
+// («Жубанова 5» = «Жубановой 5» = «Жұбанов 5»)
+export const streetKey = streetStem;
+// Улица похожа на улицу из справочника (опечатка: «Сатпеаева», «Сапаева»)? Тогда временный дом НЕ создаём:
+// иначе рядом с настоящей аварией появится тихий «призрачный дом». Диспетчер подтверждает подсказку.
+export function streetSuggestion(ext, ref) {
+  if (!ext || ext.street || !ext.street_raw || !ext.house) return null;
+  const s = suggestStreet(ext.street_raw, ref.streets);
+  if (!s) return null;
+  const house = String(ext.house).trim().toLowerCase();
+  const b = ref.buildings.find((x) => x.street === s.id && x.house === house);
+  return { street: s.ru, house, building: b ? b.id : null, label: `${s.ru}, ${house}` };
 }
+
 export function tempBuildingFor(ext, ref) {
   if (!ext || !ext.house || !(ext.street || ext.street_raw)) return null;
   if (!["heating", "leak"].includes(ext.category)) return null;
+  if (streetSuggestion(ext, ref)) return null;
   const known = ext.street ? findStreet(ext.street, ref.streets) : null;
   const name = known ? known.street.ru : String(ext.street_raw).trim();
   const label = name.charAt(0).toUpperCase() + name.slice(1);
@@ -109,6 +113,10 @@ export function compute(raw, ref, P = DEFAULT_PARAMS) {
       if (t) b = T[t.id] ||= B[t.id] = t;
     }
     const out = { ...m, building: b ? b.id : null };
+    if (!b && m.ext) {
+      const sg = streetSuggestion(m.ext, ref);
+      if (sg) out.suggest = sg;
+    }
     if (b) {
       const r = [...resolutions].reverse().find((r) => inScope(r, b) && m.ts <= r.ts);
       if (r) out.resolved_by = r.id;
@@ -391,7 +399,8 @@ function diagnose(inc, households, b, answers, nb, P, QS) {
     if (b.temp && known) {
       // дом вне справочника: номера квартир есть, а паспорта (подъезды × этажи) нет — считаем квартиры
       const lbl = `${known} ${known === 1 ? "квартира" : known < 5 ? "квартиры" : "квартир"} в доме вне справочника — паспорта нет, узор не построить`;
-      push(lbl, known >= 3 ? L.unknown_many : known === 2 ? L.unknown_two : L.single);
+      // без паспорта подъезды и стояки неизвестны: стояк и узел не различить — вес ровнее, уверенность ниже
+      push(lbl, known >= 3 ? L.temp_many : known === 2 ? L.unknown_two : L.single);
     } else if (ents.size >= 2) push(`Из текста: холодно в разных подъездах (${[...ents].sort().join(", ")}) — это уровень всего дома`, k >= 3 ? L.spread_many : L.spread_two);
     else if (ents.size === 1 && floors.size >= 2) push(`Из текста: подъезд ${[...ents][0]}, разные этажи (${[...floors].sort((a, b) => a - b).join(", ")}) — стояк или узел`, L.entrance_floors);
     else if (k >= 3) push(`${k} жалоб из дома без номеров квартир — на одну квартиру не похоже`, L.unknown_many);

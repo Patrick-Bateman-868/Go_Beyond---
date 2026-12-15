@@ -185,6 +185,12 @@
       return;
     }
     if (d.quick) { answer(d.quick, t); return; }
+    if (d.suggest) {
+      // «Похоже на Сатпаева 12, это он?» — подставляем адрес из справочника и уточняем сообщение
+      var form = t.closest('form.clarify');
+      if (form) { Z.$('input', form).value = d.suggest; form.requestSubmit(); }
+      return;
+    }
     if (d.act === 'play') { togglePlay(); return; }
   }
 

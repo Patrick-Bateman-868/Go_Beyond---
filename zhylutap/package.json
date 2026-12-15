@@ -9,7 +9,7 @@
     "start": "node src/server.js",
     "eval": "node src/eval.js",
     "sim": "node src/simulate.js",
-    "quality": "node src/eval.js && node src/eval.js --holdout && node src/eval.js --holdout2 && node src/eval.js --evil && node src/simulate.js",
+    "quality": "node src/eval.js && node src/eval.js --holdout && node src/eval.js --holdout2 && node src/eval.js --evil && node src/eval.js --holdout3 && node src/simulate.js",
     "check-ai": "node src/check-ai.js"
   },
   "dependencies": {

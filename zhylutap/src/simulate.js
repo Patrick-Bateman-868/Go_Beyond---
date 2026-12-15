@@ -192,7 +192,8 @@ const scenarios = results.mid.scenarios;
 // устойчивость к ошибкам экспертных чисел: каждый параметр × случайный множитель от 0,5 до 2 (точность после вопросов)
 const sens = [];
 const sub = scenarios.filter((_, i) => i % 3 === 0);
-for (let i = 0; i < 20; i++) {
+const SENS_RUNS = Number(process.env.SIM_SENS || 50);
+for (let i = 0; i < SENS_RUNS; i++) {
   const P = perturbParams(rand, 2);
   const rs = run(P, sub, true);
   sens.push(HYP.reduce((a, h) => a + acc(rs.filter((r) => r.level === h), "q2"), 0) / HYP.length);

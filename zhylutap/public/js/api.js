@@ -3,10 +3,20 @@
 (function () {
   var Z = (window.Z = window.Z || {});
 
+  // токен для управления не с компьютера сервера (?token=… в ссылке), хранится только в этой вкладке
+  var token = null;
+  try {
+    var qp = new URLSearchParams(location.search).get('token');
+    if (qp) { sessionStorage.setItem('zhylu-token', qp); history.replaceState(null, '', location.pathname); }
+    token = sessionStorage.getItem('zhylu-token');
+  } catch (e) {}
+
   function http(path, body) {
+    var headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+    if (token) headers['X-Zhylutap-Token'] = token;
     return fetch(path, {
       method: body === undefined ? 'GET' : 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      headers: headers,
       body: body === undefined ? undefined : JSON.stringify(body)
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {

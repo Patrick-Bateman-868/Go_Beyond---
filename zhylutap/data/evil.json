@@ -34,5 +34,8 @@
  {"text":"Махамбета 15 кв 3 тепла нет вообще","truth":{"building":"B11","apartment":3,"category":"heating","lang":"ru","vulnerable":false}},
  {"text":"Курмангазы 5, кв 2, батареи еле дышат","truth":{"building":"B18","apartment":2,"category":"heating","lang":"ru","vulnerable":false}},
  {"text":"Абая 7, 12 пәтер, батареялар суып қалды","truth":{"building":"B07","apartment":12,"category":"heating","lang":"kk","vulnerable":false}},
- {"text":"Абая 7 кв 12 лифт не работает, звоните +7 701 123 45 67","truth":{"building":"B07","apartment":12,"category":"other","lang":"ru","vulnerable":false}}
+ {"text":"Абая 7 кв 12 лифт не работает, звоните +7 701 123 45 67","truth":{"building":"B07","apartment":12,"category":"other","lang":"ru","vulnerable":false}},
+ {"text":"Срочно 15 кв, батареи ледяные","truth":{"building":null,"apartment":15,"category":"heating","lang":"ru","vulnerable":false}},
+ {"text":"Помогите 47 кв холодно, Абая 7","truth":{"building":"B07","apartment":47,"category":"heating","lang":"ru","vulnerable":false}},
+ {"text":"Курманғазы 3, кв 5, суық","truth":{"building":"B17","apartment":5,"category":"heating","lang":"kk","vulnerable":false}}
 ]

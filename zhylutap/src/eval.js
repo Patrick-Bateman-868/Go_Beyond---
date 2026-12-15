@@ -14,10 +14,19 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(here, "..", "data");
 const ref = JSON.parse(fs.readFileSync(path.join(DATA, "buildings.json"), "utf8"));
 // --holdout:  16 сообщений, написанных вручную не по шаблонам генератора (по их ошибкам улучшались правила — это «dev»-набор)
-// --holdout2: 20 новых сообщений, написанных ДО улучшения правил и не использованных для настройки (честный тест)
-// --evil:     30 «злых» примеров по замечаниям рецензента (12 и 12а, корпус 12/1, «мкр + дом», латиница, без квартиры,
+// --holdout2: 20 сообщений, написанных ДО улучшения правил. Был честным тестом, но два его промаха («тоже замерзаем»,
+//             «не топят») исправлены по рецензии — теперь это тоже dev-набор.
+// --holdout3: честный тест: 20 сообщений от человека, который НЕ писал правила (data/holdout3.json, формат как у holdout2).
+// --evil:     «злые» примеры по замечаниям рецензентов (12 и 12а, корпус 12/1, «мкр + дом», латиница, без квартиры,
 //             две проблемы в одном сообщении, попытка инъекции). Правила дорабатывались по ним — это тоже dev-набор.
-const holdout = process.argv.includes("--evil") ? "evil" : process.argv.includes("--holdout2") ? "holdout2" : process.argv.includes("--holdout") ? "holdout" : null;
+const holdout = process.argv.includes("--evil") ? "evil" : process.argv.includes("--holdout3") ? "holdout3" : process.argv.includes("--holdout2") ? "holdout2" : process.argv.includes("--holdout") ? "holdout" : null;
+if (holdout === "holdout3" && !fs.existsSync(path.join(DATA, "holdout3.json"))) {
+  console.log(`Нет data/holdout3.json. Это честный тест: 20 сообщений жителей на RU/KZ, которые пишет человек, не писавший правила
+и не видевший dev-наборов. Формат — как в data/holdout2.json:
+  [{"text": "…", "truth": {"building": "B07", "apartment": 12, "category": "heating", "vulnerable": false}}, …]
+building — id дома из data/buildings.json или null, если адреса нет. Набор не правьте после первого прогона.`);
+  process.exit(0);
+}
 const stream = JSON.parse(fs.readFileSync(path.join(DATA, holdout ? `${holdout}.json` : "stream.json"), "utf8"));
 const useLLM = process.argv.includes("--llm");
 
@@ -124,4 +133,4 @@ q[`${useLLM ? "llm" : "rules"}:${holdout || "generated"}`] = {
 };
 fs.writeFileSync(qf, JSON.stringify(q, null, 1));
 if (errors.length) console.log("\nОшибки:\n- " + errors.join("\n- "));
-console.log(holdout === "evil" ? "\nЗлые примеры: по ним дорабатывались правила (это dev-набор). Ошибки выше — честный список того, что правила не умеют." : holdout === "holdout2" ? "\nholdout2 написан до улучшения правил и для настройки не использовался." : holdout ? "\nПо ошибкам этого набора улучшались правила — это dev-набор, а не честный тест (честный: --holdout2)." : "\nПравила писались под шаблоны генератора, поэтому 100% здесь ничего не доказывают. Честная проверка: --holdout2.");
+console.log(holdout === "evil" ? "\nЗлые примеры: по ним дорабатывались правила (это dev-набор). Ошибки выше — честный список того, что правила не умеют." : holdout === "holdout3" ? "\nholdout3 — честный тест: его писал не автор правил, и по нему ничего не настраивалось." : holdout === "holdout2" ? "\nholdout2 был тестом, но его промахи исправлены по рецензии — теперь это dev-набор. Честная проверка: --holdout3." : holdout ? "\nПо ошибкам этого набора улучшались правила — это dev-набор, а не честный тест (честный: --holdout3)." : "\nПравила писались под шаблоны генератора, поэтому 100% здесь ничего не доказывают. Честная проверка: --holdout3.");

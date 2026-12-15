@@ -68,7 +68,15 @@ function llmBudget() {
   llmCalls.push(now);
   return true;
 }
-const isLocal = (req) => ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req?.socket?.remoteAddress);
+// «Локальный» запрос — с этого компьютера и не через прокси. Туннели (ngrok, cloudflared) приходят с 127.0.0.1,
+// но добавляют X-Forwarded-For: такой запрос считается удалённым.
+const isLocal = (req) =>
+  ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req?.socket?.remoteAddress) &&
+  !req.headers["x-forwarded-for"] && !req.headers["forwarded"] && !req.headers["x-real-ip"] && !req.headers["cf-connecting-ip"];
+// Удалённым клиентам (HOST=0.0.0.0 или туннель) изменения разрешены только с токеном; без токена — только просмотр.
+// Токен: ZHYLUTAP_TOKEN или случайный, печатается при запуске.
+const TOKEN = process.env.ZHYLUTAP_TOKEN || crypto.randomBytes(6).toString("hex");
+const canWrite = (req) => isLocal(req) || req.headers["x-zhylutap-token"] === TOKEN;
 const keyOf = (text, def) => crypto.createHash("sha1").update(`${def ? def.streetRu + " " + def.house + "|" : ""}${text}`).digest("hex");
 
 const lastErrors = [];
@@ -383,6 +391,11 @@ const server = http.createServer(async (req, res) => {
   const key = `${req.method} ${url.pathname}`;
   if (routes[key]) {
     let body = {};
+    if (req.method === "POST" && !canWrite(req)) {
+      res.writeHead(403, { "Content-Type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ error: "только просмотр: для изменений откройте ссылку с токеном (её печатает сервер при запуске)" }));
+      return;
+    }
     if (req.method === "POST") {
       const chunks = [];
       let size = 0;
@@ -425,5 +438,7 @@ server.listen(PORT, HOST, () => {
   const s = llmStatus();
   console.log(`ЖылуТап: http://localhost:${PORT}${HOST === "127.0.0.1" ? " (доступен только с этого компьютера)" : ` (слушает ${HOST})`}`);
   console.log(s.enabled ? `ИИ: ${s.model} (Claude API)` : `ИИ выключен: ${s.reason}. Работает офлайн-режим на правилах.`);
+  if (HOST !== "127.0.0.1") console.log(`Управление с других устройств: http://<адрес>:${PORT}/?token=${TOKEN} (без токена — только просмотр)`);
+  else console.log(`Через туннель (ngrok и т.п.) управление только по ссылке с токеном: /?token=${TOKEN}`);
   precompute().catch((e) => console.error("precompute:", e.message));
 });
