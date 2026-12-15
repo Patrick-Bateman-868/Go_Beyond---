@@ -330,6 +330,19 @@ input::placeholder, textarea::placeholder { color: color-mix(in oklch, var(--mut
 .xr-title { display: inline-flex; align-items: center; gap: 6px; color: var(--x-text); font-weight: 700; }
 .xr-title .ic { color: var(--x-flow); }
 .xr-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.xr-stage.is-focus .xr-svg { max-height: min(66vh, 600px); margin-inline: auto; }
+/* Переключатель «весь дом / подъезд» на негатоскопе */
+.xr-view { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 4px 10px; }
+.xr-view-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px;
+  border: 1px solid var(--x-frame); border-radius: 99px; background: transparent;
+  color: var(--x-muted); font-size: var(--fs-xs); font-weight: 600;
+}
+.xr-view-btn:hover { color: var(--x-text); border-color: var(--x-muted); }
+.xr-view-btn[aria-pressed="true"] { color: var(--x-text); border-color: var(--x-cold); background: oklch(0.75 0.12 220 / 0.14); }
+.xr-view-btn:focus-visible { outline: 2px solid var(--x-cold); outline-offset: 2px; }
+.xr-view-n { min-width: 18px; padding: 0 5px; border-radius: 99px; background: var(--x-cold); color: var(--x-bg-2); font-size: 11px; line-height: 18px; text-align: center; }
+@media (pointer: coarse) { .xr-view-btn { min-height: 44px; } }
 .xr-caption { margin-top: 10px; font-size: var(--fs-sm); color: var(--muted); text-wrap: pretty; }
 
 .xr-soil { fill: url(#xr-soil); }

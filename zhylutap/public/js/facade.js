@@ -53,21 +53,26 @@
 
   function svg(inc, b, hs, o) {
     var E = b.entrances, F = b.floors, PF = b.apts_per_floor;
+    // Какие подъезды рисовать: весь дом или один подъезд крупно (o.only)
+    var ents = [];
+    for (var ei = 1; ei <= E; ei++) if (!o.only || o.only === ei) ents.push(ei);
+    var NE = ents.length;
     var CW = 34, FH = 30, X0 = 30, Y0 = 50, EG = 10, DX = 34, DY = -22;
-    var FW = E * PF * CW + (E - 1) * EG;
+    var FW = NE * PF * CW + (NE - 1) * EG;
     var XR = X0 + FW, B = Y0 + F * FH, G = B + 12, BB = G + 58, W = XR + DX + 14, H = BB + 8;
     var MY = G + 20, IY = BB - 10;
     function fy(f) { return Y0 + (F - f) * FH; }
-    function ex(e) { return X0 + (e - 1) * (PF * CW + EG); }
+    function ex(e) { return X0 + ents.indexOf(e) * (PF * CW + EG); }
     function cx(e, c) { return ex(e) + c * CW; }
     function side(t, y) { return [XR + DX * t, y + DY * t]; }
     var pl = plan(inc, b);
+    var stackInView = pl.stack && ents.indexOf(pl.stack.entrance) >= 0;
 
     var byApt = {};
     hs.forEach(function (h) { if (h.apartment && h.pos) byApt[h.apartment] = h; });
 
     var s = '<svg class="xr-svg" viewBox="0 0 ' + W + ' ' + H + '" style="--scan-h:' + H + 'px" role="group" aria-label="Тепловой рентген: ' +
-      E + ' ' + Z.plural(E, ['подъезд', 'подъезда', 'подъездов']) + ', ' + F + ' этажей, по ' + PF + ' квартиры на площадке">' + DEFS;
+      (o.only ? 'подъезд ' + o.only + ' из ' + E : E + ' ' + Z.plural(E, ['подъезд', 'подъезда', 'подъездов'])) + ', ' + F + ' этажей, по ' + PF + ' квартиры на площадке">' + DEFS;
 
     /* Земля и подвал в разрезе */
     s += '<rect class="xr-soil" x="0" y="' + G + '" width="' + W + '" height="' + (H - G) + '"/>';
@@ -88,7 +93,7 @@
     s += poly('xr-front', [[X0, Y0], [XR, Y0], [XR, B], [X0, B]]);
 
     /* Стояки: тепло идёт — бегущий янтарный пунктир; нет тепла — лёд */
-    for (var e = 1; e <= E; e++) {
+    ents.forEach(function (e) {
       for (var c = 0; c < PF; c++) {
         var x = cx(e, c) + 3.2;
         var dead = pl.stack && pl.stack.entrance === e && pl.stack.col === c;
@@ -104,12 +109,12 @@
           s += '<path class="xr-pipe base" d="M' + x + ' ' + MY + 'V' + (Y0 + 4) + '"/><path class="xr-pipe flow" d="M' + x + ' ' + MY + 'V' + (Y0 + 4) + '"/>';
         }
       }
-    }
+    });
 
     /* Перекрытия, стены подъездов, контур */
     for (f = F - 1; f >= 1; f--) s += line('xr-mid', X0, fy(f), XR, fy(f));
-    for (e = 2; e <= E; e++) {
-      var wx = ex(e) - EG / 2;
+    for (var e, k2 = 1; k2 < NE; k2++) {
+      var wx = ex(ents[k2]) - EG / 2;
       s += '<rect class="xr-stair" x="' + (wx - EG / 2 + 1.5) + '" y="' + Y0 + '" width="' + (EG - 3) + '" height="' + (B - Y0) + '"/>';
     }
     s += poly('xr-edge', [[X0, Y0], [XR, Y0], [XR, B], [X0, B]]);
@@ -118,17 +123,18 @@
     /* Крыша с парапетом и машинными отделениями лифтов */
     s += poly('xr-roof', [[X0, Y0], [XR, Y0], [XR + DX, Y0 + DY], [X0 + DX, Y0 + DY]]);
     s += '<polyline class="xr-mid" points="' + P(X0, Y0 - 4) + ' ' + P(XR, Y0 - 4) + ' ' + P(XR + DX, Y0 + DY - 4) + '"/>';
-    for (e = 1; e <= E; e++) {
+    ents.forEach(function (e) {
       var mx = ex(e) + (PF * CW) / 2 - 14 + DX * .35, my = Y0 + DY * .35;
       s += poly('xr-box', [[mx, my - 14], [mx + 28, my - 14], [mx + 28, my], [mx, my]]);
       s += poly('xr-box-top', [[mx, my - 14], [mx + 28, my - 14], [mx + 28 + DX * .25, my - 14 + DY * .25], [mx + DX * .25, my - 14 + DY * .25]]);
-    }
+    });
 
     /* Квартиры */
     var firstAlert = null, order = 0;
     for (f = F; f >= 1; f--) {
-      for (e = 1; e <= E; e++) {
-        for (c = 0; c < PF; c++) {
+      for (var ek = 0; ek < NE; ek++) {
+        e = ents[ek];
+        for (var c = 0; c < PF; c++) {
           var apt = (e - 1) * F * PF + (f - 1) * PF + c + 1, h = byApt[apt], st = cellState(h, inc);
           var x0 = cx(e, c), y0 = fy(f);
           if (h && st !== 'warm' && firstAlert === null) firstAlert = apt;
@@ -156,27 +162,32 @@
     }
 
     /* Подъезды: двери с козырьком и фонарём */
-    for (e = 1; e <= E; e++) {
+    ents.forEach(function (e) {
       var dxm = ex(e) + (PF * CW) / 2;
       s += '<rect class="xr-door" x="' + (dxm - 7) + '" y="' + (B + 1) + '" width="14" height="' + (G - B - 1) + '"/>';
       s += '<circle cx="' + dxm + '" cy="' + (B - 2) + '" r="10" fill="url(#xr-lamp)"/>';
       s += '<text class="xr-label" x="' + (ex(e) + 4) + '" y="' + (B + 9.5) + '">подъезд ' + e + '</text>';
-    }
+    });
 
     /* Подвал: магистраль, задвижки стояков, тепловой узел, ввод от ЦТП */
-    var NX = XR - 92, NY = G + 10, NW = 84, NH = 30;
+    // в виде одного подъезда подвал узкий: узел уходит под боковую грань, чтобы не закрывать задвижку стояка
+    var NW = o.only ? 66 : 84, NX = o.only ? XR - 22 : XR - 92, NY = G + 10, NH = 30;
     var mainCls = pl.inletDead ? 'broken' : 'base';
     s += '<path class="xr-pipe ' + mainCls + '" d="M' + (X0 + 3) + ' ' + MY + 'H' + NX + '"/>';
     if (!pl.inletDead) s += '<path class="xr-pipe flow" d="M' + NX + ' ' + MY + 'H' + (X0 + 3) + '"/>';
-    if (pl.stack) {
+    if (stackInView) {
       var vx = cx(pl.stack.entrance, pl.stack.col) + 3.2;
       s += '<path class="xr-valve" data-hot="true" d="M' + (vx - 5) + ' ' + (MY - 9) + 'L' + (vx + 5) + ' ' + (MY - 3) + 'V' + (MY - 9) + 'L' + (vx - 5) + ' ' + (MY - 3) + 'Z"/>';
-      s += '<text class="xr-label hot" x="' + (vx + 8) + '" y="' + (MY - 5) + '">задвижка стояка</text>';
+      s += o.only
+        ? '<text class="xr-label hot" x="' + (vx - 8) + '" y="' + (MY - 5) + '" text-anchor="end">задвижка стояка ' + (pl.stack.col + 1) + '</text>'
+        : '<text class="xr-label hot" x="' + (vx + 8) + '" y="' + (MY - 5) + '">задвижка стояка ' + (pl.stack.col + 1) + '</text>';
     }
     s += '<g class="xr-node" data-hot="' + pl.nodeHot + '"><rect x="' + NX + '" y="' + NY + '" width="' + NW + '" height="' + NH + '" rx="4"/>' +
       '<circle class="xr-gauge" cx="' + (NX + 13) + '" cy="' + (NY + NH / 2) + '" r="7.5"/>' +
       '<line class="xr-needle" x1="' + (NX + 13) + '" y1="' + (NY + NH / 2) + '" x2="' + (NX + (pl.nodeHot || pl.inletDead ? 8 : 18)) + '" y2="' + (NY + NH / 2 - 5) + '"/>' +
-      '<text x="' + (NX + 26) + '" y="' + (NY + 13) + '">Тепловой</text><text x="' + (NX + 26) + '" y="' + (NY + 24) + '">узел (ИТП)</text></g>';
+      (o.only
+        ? '<text x="' + (NX + 24) + '" y="' + (NY + 13) + '">Узел</text><text x="' + (NX + 24) + '" y="' + (NY + 24) + '">ИТП</text></g>'
+        : '<text x="' + (NX + 26) + '" y="' + (NY + 13) + '">Тепловой</text><text x="' + (NX + 26) + '" y="' + (NY + 24) + '">узел (ИТП)</text></g>');
     var IX = NX + NW / 2;
     s += '<path class="xr-pipe inlet ' + (pl.inletDead ? 'broken' : 'base') + '" d="M0 ' + IY + 'H' + IX + 'V' + (NY + NH) + '"/>';
     if (!pl.inletDead) s += '<path class="xr-pipe flow inlet" d="M0 ' + IY + 'H' + IX + 'V' + (NY + NH) + '"/>';
@@ -184,9 +195,9 @@
 
     /* Прицел ИИ */
     var box = null, tag = '';
-    if (pl.stack) {
+    if (stackInView) {
       box = [cx(pl.stack.entrance, pl.stack.col) + 1, Y0, CW - 2, F * FH];
-      tag = 'ИИ: стояк, подъезд ' + pl.stack.entrance;
+      tag = 'ИИ: стояк ' + (pl.stack.col + 1) + ', подъезд ' + pl.stack.entrance;
     } else if (pl.topFrom) {
       box = [X0, Y0, FW, (F - pl.topFrom + 1) * FH];
       tag = 'ИИ: этажи ' + pl.topFrom + '–' + F + ', не хватает давления';
@@ -194,7 +205,7 @@
       box = [X0, Y0, FW, F * FH]; tag = 'ИИ: весь дом, тепловой узел';
     } else if (pl.best === 'CTP') {
       box = [X0, Y0, FW, F * FH]; tag = 'ИИ: весь дом, причина на ' + b.ctp;
-    } else if (pl.best === 'APT' && inc.dx.cells && inc.dx.cells.length === 1) {
+    } else if (pl.best === 'APT' && inc.dx.cells && inc.dx.cells.length === 1 && ents.indexOf(inc.dx.cells[0].entrance) >= 0) {
       var one = inc.dx.cells[0];
       box = [cx(one.entrance, one.col) + 3, fy(one.floor) + 1, CW - 4, FH - 2]; tag = 'ИИ: квартира ' + one.apt;
     }
@@ -213,7 +224,7 @@
     if (o.animate) {
       s += '<g class="xr-scan" aria-hidden="true"><rect x="0" y="-50" width="' + W + '" height="50" fill="url(#xr-scan-g)"/><rect class="xr-scan-line" x="0" y="0" width="' + W + '" height="1.5"/></g>';
     }
-    return { svg: s + '</svg>', firstAlert: firstAlert, cols: E * PF };
+    return { svg: s + '</svg>', firstAlert: firstAlert, cols: NE * PF };
   }
 
   function popoverHtml(b, apt, h, S) {
@@ -259,19 +270,60 @@
     return 'Номера квартир не указаны: фасад не построить, диагноз по другим признакам.';
   }
 
+  /* Вид рентгена: весь дом или один подъезд крупно. В доме с 4 подъездами по 4 квартиры
+     на площадке окна иначе получаются по 18 px и номера не читаются.
+     По умолчанию — подъезд, где ИИ нашёл стояк или где все холодные квартиры. Выбор диспетчера запоминается по дому. */
+  var chosen = {};
+  function defaultView(inc, b) {
+    if (b.entrances < 2) return 0;
+    var dx = inc.dx || {};
+    if (dx.kind === 'heating' && dx.best === 'RISER' && dx.stack) return dx.stack.entrance;
+    var es = {};
+    (dx.cells || []).forEach(function (c) { es[c.entrance] = 1; });
+    var k = Object.keys(es);
+    return dx.best !== 'CTP' && dx.best !== 'ITP' && k.length === 1 ? +k[0] : 0;
+  }
+  function viewSwitch(b, only, cold) {
+    if (b.entrances < 2) return '';
+    var out = '<div class="xr-view" role="group" aria-label="Что показать на рентгене">';
+    out += '<button type="button" class="xr-view-btn" data-view="0" aria-pressed="' + (!only) + '">Весь дом</button>';
+    for (var e = 1; e <= b.entrances; e++) {
+      out += '<button type="button" class="xr-view-btn" data-view="' + e + '" aria-pressed="' + (only === e) + '"' +
+        ' aria-label="Подъезд ' + e + (cold[e] ? ', холодных квартир: ' + cold[e] : '') + '">П' + e +
+        (cold[e] ? '<span class="xr-view-n" aria-hidden="true">' + cold[e] + '</span>' : '') + '</button>';
+    }
+    return out + '</div>';
+  }
+
   function mount(el, inc, S, o) {
     o = o || {};
     Z.popover.hide(true);
     var b = S.ref.byId[inc.building];
     var hs = Object.keys(S.households).map(function (k) { return S.households[k]; }).filter(function (h) { return h.building === inc.building; });
     var noApt = hs.filter(function (h) { return !h.apartment; }).length;
-    var r = svg(inc, b, hs, { animate: !!o.animate, fresh: o.fresh || new Set() });
+    var only = chosen[inc.building] != null ? chosen[inc.building] : defaultView(inc, b);
+    if (only > b.entrances) only = 0;
+    var coldBy = {};
+    hs.forEach(function (h) { if (h.pos && cellState(h, inc) !== 'warm') coldBy[h.pos.entrance] = (coldBy[h.pos.entrance] || 0) + 1; });
+    var hidden = only ? hs.filter(function (h) { return h.pos && h.pos.entrance !== only && cellState(h, inc) !== 'warm'; }).length : 0;
+    var r = svg(inc, b, hs, { animate: !!o.animate, fresh: o.fresh || new Set(), only: only });
 
     el.innerHTML =
       '<div class="xray' + (o.animate ? '' : ' no-anim') + '">' +
       '<div class="xr-head"><span class="xr-title">' + Z.icon('therm', 14) + 'Тепловой рентген</span><span title="Этаж и подъезд вычислены по паспорту дома из справочника: подъезды × этажи × квартир на этаже, сквозная нумерация">паспорт дома: ' + b.entrances + ' под. × ' + b.floors + ' эт. × ' + b.apts_per_floor + ' кв. · скан ' + Z.time(S.events.length ? S.events[S.events.length - 1].ts : new Date().toISOString()) + '</span></div>' +
-      r.svg + legend() + '</div>' +
-      '<p class="xr-caption">' + esc(patternText(inc.dx)) + (noApt ? ' Ещё ' + Z.pl(noApt, Z.F.apt) + ' без номера: на фасаде не показаны.' : '') + '</p>';
+      viewSwitch(b, only, coldBy) +
+      '<div class="xr-stage' + (only ? ' is-focus' : '') + '">' + r.svg + '</div>' + legend() + '</div>' +
+      '<p class="xr-caption">' + esc(patternText(inc.dx)) + (noApt ? ' Ещё ' + Z.pl(noApt, Z.F.apt) + ' без номера: на фасаде не показаны.' : '') +
+      (hidden ? ' В других подъездах ещё ' + Z.pl(hidden, Z.F.apt) + ' с жалобами: выберите «Весь дом».' : '') + '</p>';
+
+    Z.$$('.xr-view-btn', el).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        chosen[inc.building] = +btn.getAttribute('data-view');
+        mount(el, inc, S, { animate: false, fresh: o.fresh });
+        var again = Z.$('.xr-view-btn[data-view="' + chosen[inc.building] + '"]', el);
+        if (again) again.focus();
+      });
+    });
 
     var root = Z.$('.xr-svg', el), apts = Z.$$('.apt', root), byApt = {};
     hs.forEach(function (h) { if (h.apartment) byApt[h.apartment] = h; });

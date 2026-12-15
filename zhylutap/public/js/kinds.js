@@ -43,7 +43,7 @@
     if (dx.kind === 'leak') return 'Течь';
     if (dx.kind === 'hot_water') return 'Горячая вода';
     if (dx.best === 'CTP') return Z.state.ref.byId[inc.building].ctp;
-    if (dx.best === 'RISER' && dx.stack) return 'Стояк ' + dx.stack.entrance + '·' + (dx.stack.col + 1);
+    if (dx.best === 'RISER' && dx.stack) return 'Стояк ' + (dx.stack.col + 1) + ', подъезд ' + dx.stack.entrance;
     if (dx.best === 'ITP' && dx.top_only) return 'Тепловой узел: верх';
     return Z.KINDS[dx.best].label;
   };
