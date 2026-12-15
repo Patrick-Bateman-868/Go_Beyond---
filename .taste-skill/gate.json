@@ -51,6 +51,30 @@
    "decision": "allow",
    "reason": "the user ended this build (gate.mjs --done); stop allowed",
    "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T11:33:27.360Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "the user ended this build (gate.mjs --done); stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T11:38:17.502Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "the user ended this build (gate.mjs --done); stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T11:45:12.223Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "the user ended this build (gate.mjs --done); stop allowed",
+   "stopHookActive": false
   }
  ],
  "max": 3,

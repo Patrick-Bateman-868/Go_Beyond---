@@ -325,6 +325,13 @@ export function mergeWithRules(llm, text, ctx) {
     out.street = r.street ?? null;
   }
   for (const k of ADDR_FIELDS) if (out[k] == null && r[k] != null) out[k] = r[k];
+  // Симптомы и «весь дом» — входы байесовской диагностики. Словарь правил откалиброван под неё, а ИИ на живом
+  // демо-потоке путал «горячая вода идёт» и «батареи тёплые, но горячей воды нет», а «үйде суық» («дома холодно»)
+  // читал как «холодно во всём доме». Поэтому: симптомы правил, если правила их нашли; ИИ — когда правила молчат.
+  if ((r.symptoms || []).length) out.symptoms = r.symptoms;
+  out.whole_building = !!r.whole_building;
+  // «Уязвимые» от ИИ — только если в тексте есть слово о человеке (ИИ ставил отметку там, где детей и пожилых нет).
+  out.vulnerable = !!r.vulnerable || (!!out.vulnerable && /бал|қарт|нәрест|ребен|ребён|дет[иейя]|бабуш|дедуш|пожил|инвалид|мүгедек|жүкті|беремен|старик|старуш|младен|лежач|больн|науқас/i.test(text));
   if (r.review) {
     out.review = true;
     if (!(out.symptoms || []).length) out.category = r.category;

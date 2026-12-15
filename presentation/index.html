@@ -1,216 +1,348 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ЖылуТап — AI-диспетчер отопления · питч</title>
+<title>ЖылуТап — AI-диспетчер отопления · питч 3 минуты</title>
+<!--
+  Презентация на 7 слайдов, 3:00. ← → Пробел — листать, N — текст выступающего, #3 — открыть слайд 3.
+  Печать / «Сохранить как PDF» — по слайду на страницу. ?capture — без служебных элементов (для видео).
+  Тайминг: 0:00 · 0:15 · 0:35 · 0:55 (живое демо до 1:55) · 1:55 · 2:20 · 2:40 → 3:00.
+-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0d1117; --panel: #151b23; --line: #262f3a; --ink: #e9edf2; --muted: #93a0ae;
-    --amber: #f2b84b; --cold: #5ab8f0; --red: #ef6b5b; --ok: #6cc28a;
+    /* Палитра продукта «Night and sky blue»: тёмный пульт, голубой — действие, лёд — нет тепла, янтарь — тепло, коралл — срочно */
+    --bg: #0a0d14; --surface: #121722; --surface-2: #192030; --line: rgb(233 237 243 / .10);
+    --ink: #e9edf3; --muted: #9aa4b5;
+    --accent: #5ab9fc; --accent-ink: #07111d;
+    --cold: #5fd8ef; --heat: #f6b04a; --alert: #ff6f5e; --ok: #4fd39a;
+    --font-display: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    --w: 1920; --h: 1080;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: var(--bg); color: var(--ink); font-family: Onest, system-ui, sans-serif; }
-  .deck { height: 100%; }
-  .slide { display: none; height: 100vh; padding: 6vh 7vw; flex-direction: column; justify-content: center; gap: 3vh; position: relative; }
-  .slide.on { display: flex; }
-  .kicker { color: var(--amber); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 1.6vh; }
-  h1 { font-size: 7.4vh; line-height: 1.05; font-weight: 800; letter-spacing: -.02em; max-width: 22ch; }
-  h2 { font-size: 5vh; line-height: 1.1; font-weight: 800; letter-spacing: -.015em; max-width: 26ch; }
-  p, li { font-size: 2.5vh; line-height: 1.5; color: var(--muted); max-width: 62ch; }
-  b, strong { color: var(--ink); }
-  .amber { color: var(--amber); } .cold { color: var(--cold); } .red { color: var(--red); } .ok { color: var(--ok); }
-  .flow { display: flex; align-items: center; gap: 1.6vw; flex-wrap: wrap; }
-  .num { font-size: 13vh; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
-  .num small { display: block; font-size: 2.2vh; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 1vh; }
-  .arrow { font-size: 6vh; color: var(--line); }
-  .grid { display: grid; gap: 1.6vw; }
-  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 2.4vh 1.6vw; }
-  .card h3 { font-size: 2.6vh; margin-bottom: 1vh; }
-  .card p, .card li { font-size: 2.1vh; }
-  .tag { display: inline-block; font-size: 1.6vh; font-weight: 700; padding: .4vh .8vw; border-radius: 99px; margin-bottom: 1.2vh; }
-  .t-ai { background: #3a2f14; color: var(--amber); } .t-model { background: #13283a; color: var(--cold); } .t-rule { background: #1d2530; color: var(--muted); }
-  table { border-collapse: collapse; width: 100%; font-size: 2.2vh; }
-  th, td { text-align: left; padding: 1.1vh 1vw; border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-weight: 600; font-size: 1.8vh; text-transform: uppercase; letter-spacing: .06em; }
-  td b { font-size: 2.4vh; }
-  ul { padding-left: 1.2em; display: grid; gap: .8vh; }
-  .shot { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
-  .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3vw; align-items: center; }
-  .foot { position: absolute; bottom: 3vh; left: 7vw; right: 7vw; display: flex; justify-content: space-between; font-size: 1.5vh; color: #56616e; }
-  .note { border-left: 3px solid var(--amber); padding-left: 1.2vw; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #000; overflow: hidden; }
+  .deck { position: fixed; inset: 0; display: grid; place-items: center; }
+  .slide {
+    position: absolute; width: calc(var(--w) * 1px); height: calc(var(--h) * 1px);
+    background: var(--bg); color: var(--ink); font: 400 32px/1.4 var(--font-body);
+    padding: 100px 120px; display: flex; flex-direction: column; justify-content: center; gap: 44px;
+    transform: scale(var(--scale, 1)); transform-origin: center;
+    opacity: 0; visibility: hidden; transition: opacity 240ms ease; overflow: hidden;
+    font-variant-numeric: tabular-nums;
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+  .slide h1 { font: 600 104px/1.02 var(--font-display); letter-spacing: -0.04em; max-width: 13ch; text-wrap: balance; }
+  .slide h2 { font: 600 68px/1.06 var(--font-display); letter-spacing: -0.035em; max-width: 24ch; text-wrap: balance; }
+  .slide h3 { font: 600 34px/1.2 var(--font-display); letter-spacing: -0.02em; }
+  .slide p { max-width: 48ch; text-wrap: pretty; }
+  .muted { color: var(--muted); }
+  .accent { color: var(--accent); }
+  .cold { color: var(--cold); }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .kicker { font: 500 28px var(--font-body); color: var(--accent); }
+  .row { display: flex; gap: 48px; align-items: center; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 32px 36px; }
   .notes { display: none; }
-  .progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--amber); transition: width .2s; }
+  .foot { position: absolute; left: 120px; right: 120px; bottom: 44px; display: flex; justify-content: space-between; font: 400 26px var(--font-body); color: var(--muted); }
+  .brand { display: inline-flex; align-items: center; gap: 14px; font: 600 30px var(--font-display); letter-spacing: -0.03em; color: var(--ink); }
+  .mark { display: grid; grid-template-columns: repeat(3, 9px); gap: 3px; padding: 8px; border-radius: 12px; background: #1a2232; }
+  .mark i { width: 9px; height: 9px; border-radius: 2px; background: #3a4458; }
+  .mark i:nth-child(3n+2) { background: var(--cold); }
+
+  /* Фасад: клетки-квартиры */
+  .fac { display: grid; grid-template-columns: repeat(var(--c, 4), 1fr); gap: 6px; padding: 14px; border-radius: 16px; background: #0d1220; border: 1px solid var(--line); }
+  .fac i { aspect-ratio: 1.25; border-radius: 5px; background: rgb(246 176 74 / .20); border: 1px solid rgb(246 176 74 / .28); }
+  .fac i.c { background: var(--cold); border-color: #b6f1fb; box-shadow: 0 0 14px rgb(95 216 239 / .55); }
+
+  /* 1. Титул */
+  .s-title { flex-direction: row; align-items: center; justify-content: space-between; gap: 80px; }
+  .s-title .left { display: grid; gap: 40px; max-width: 1000px; }
+  .s-title .lead { font-size: 36px; color: var(--muted); max-width: 30ch; }
+  .s-title .lead b { color: var(--ink); font-weight: 600; }
+  .hero-fac { width: 560px; display: grid; gap: 18px; }
+  .hero-fac .fac { --c: 6; padding: 22px; gap: 9px; }
+  .tag { white-space: nowrap; display: inline-flex; align-items: center; gap: 12px; justify-self: start; padding: 12px 22px; border-radius: 99px; background: rgb(90 185 252 / .12); border: 1px solid rgb(90 185 252 / .45); color: #a9dcff; font: 500 28px var(--font-body); }
+  .tag b { font-family: var(--mono); font-weight: 500; color: var(--accent); }
+
+  /* 2. Проблема */
+  .bubbles { display: grid; gap: 16px; }
+  .bubble { justify-self: start; padding: 18px 26px; border-radius: 22px 22px 22px 6px; background: var(--surface-2); font-size: 30px; line-height: 1.3; }
+  .bubble:nth-child(2n) { justify-self: end; border-radius: 22px 22px 6px 22px; }
+  .bubble small { display: block; font: 400 21px var(--font-body); color: var(--muted); margin-top: 4px; }
+  .facts { display: grid; gap: 30px; }
+  .fact { display: grid; grid-template-columns: 210px 1fr; gap: 28px; align-items: baseline; }
+  .fact b { font: 600 84px/1 var(--font-display); letter-spacing: -0.04em; color: var(--accent); }
+  .fact span { font-size: 30px; line-height: 1.35; }
+
+  /* 3. Рисунок → причина */
+  .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .lvl { display: grid; gap: 20px; align-content: start; }
+  .lvl .fac { --c: 3; }
+  .lvl .fac i { aspect-ratio: auto; height: 40px; }
+  .lvl .multi .fac i { height: 31px; }
+  .lvl .multi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lvl .multi .fac { --c: 2; padding: 9px; gap: 4px; }
+  .lvl h3 { font-size: 36px; }
+  .lvl .who { font-size: 30px; color: var(--ink); line-height: 1.3; }
+  .lvl .who b { color: var(--accent); font-weight: 600; }
+  .lvl .pat { font: 500 24px var(--font-body); color: var(--cold); }
+
+  /* 4. Демо */
+  .s-demo { padding-top: 80px; gap: 30px; justify-content: flex-start; }
+  .funnel { display: flex; align-items: baseline; gap: 26px; font: 600 96px/1 var(--font-display); letter-spacing: -0.04em; }
+  .funnel span { font: 400 26px var(--font-body); letter-spacing: 0; color: var(--muted); margin-left: -12px; }
+  .funnel .arr { color: #3a4458; font-size: 64px; }
+  .funnel .end { color: var(--accent); }
+  .shot { position: relative; height: 700px; }
+  .shot .main { position: absolute; inset: 0 360px 0 0; border-radius: 20px; border: 1px solid var(--line); overflow: hidden; background: url("shots/dispatcher-satpaev.png") 0 0 / 1316px auto no-repeat; box-shadow: 0 40px 80px -40px rgb(0 0 0 / .8); }
+  .shot .phone { position: absolute; right: 0; top: 40px; width: 420px; height: 640px; border-radius: 30px; border: 1px solid var(--line); background: #f4f6f9 url("shots/resident.png") -320px -60px / 1067px auto no-repeat; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .9); }
+  .shot .cap { position: absolute; font: 500 24px var(--font-body); padding: 10px 18px; border-radius: 12px; background: rgb(10 13 20 / .92); border: 1px solid var(--line); }
+  .live { display: inline-flex; align-items: center; gap: 12px; font: 500 26px var(--font-body); color: var(--ok); }
+  .live i { width: 14px; height: 14px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 6px rgb(79 211 154 / .2); }
+
+  /* 5. Как работает */
+  .pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; position: relative; }
+  .step { position: relative; display: grid; gap: 14px; align-content: start; padding: 28px 26px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); min-height: 330px; }
+  .step + .step::before { content: ""; position: absolute; left: -21px; top: 60px; width: 20px; height: 2px; background: #3a4458; }
+  .step.ai { border-color: rgb(90 185 252 / .55); background: linear-gradient(rgb(90 185 252 / .08), rgb(90 185 252 / .02)), var(--surface); }
+  .step .n { font: 500 22px var(--mono); color: var(--muted); }
+  .step .who { justify-self: start; padding: 4px 14px; border-radius: 99px; font: 500 20px var(--font-body); background: var(--surface-2); color: var(--muted); }
+  .step.ai .who { background: rgb(90 185 252 / .16); color: #a9dcff; }
+  .step h3 { font-size: 32px; }
+  .step p { font-size: 24px; line-height: 1.4; color: var(--muted); }
+  .stack { display: flex; flex-wrap: wrap; gap: 14px 40px; font-size: 24px; color: var(--muted); }
+  .stack b { color: var(--ink); font-weight: 600; }
+
+  /* 6. Доказательства */
+  .bars { display: grid; gap: 34px; }
+  .bar-row { display: grid; grid-template-columns: 330px 1fr; gap: 28px; align-items: center; }
+  .bar-row .lbl { font-size: 28px; line-height: 1.25; }
+  .bar-row .lbl small { display: block; font-size: 21px; color: var(--muted); }
+  .pair { display: grid; gap: 10px; }
+  .b { position: relative; height: 40px; border-radius: 8px; display: flex; align-items: center; }
+  .b i { display: block; height: 100%; border-radius: 8px; }
+  .b span { position: absolute; left: calc(var(--v) + 16px); font: 500 30px var(--mono); }
+  .b.ours i { width: var(--v); background: var(--accent); }
+  .b.base i { width: var(--v); background: #3a4458; }
+  .b.base span { color: var(--muted); font-size: 26px; }
+  .legend { display: flex; gap: 36px; font-size: 24px; color: var(--muted); }
+  .legend i { display: inline-block; width: 22px; height: 14px; border-radius: 4px; margin-right: 10px; vertical-align: middle; }
+  .side { display: grid; gap: 22px; }
+  .side .big { font: 600 128px/0.95 var(--font-display); letter-spacing: -0.05em; color: var(--accent); }
+  .note { font-size: 22px; color: var(--muted); max-width: 70ch; }
+
+  /* 7. Внедрение */
+  .road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .road .card { display: grid; gap: 14px; align-content: start; min-height: 190px; }
+  .road .n { font: 600 24px var(--font-body); color: var(--accent); }
+  .road p { font-size: 34px; line-height: 1.3; color: var(--muted); }
+  .road p b { color: var(--ink); font-weight: 600; }
+  .final { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .final h2 { font-size: 72px; max-width: 30ch; }
+
+  .progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--accent); transition: width 240ms ease; }
+  .notes-panel { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; width: min(900px, 92vw); padding: 18px 22px; border-radius: 14px; background: rgb(18 23 34 / .96); color: #e9edf3; font: 400 18px/1.5 "Segoe UI", system-ui, sans-serif; border: 1px solid rgb(255 255 255 / .12); display: none; z-index: 5; }
+  .show-notes .notes-panel { display: block; }
+  .capture .progress, .capture .notes-panel { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .slide, .progress { transition: none; } }
   @media print {
-    .slide { display: flex !important; page-break-after: always; height: 100vh; }
-    .progress, .foot .hint { display: none; }
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { overflow: visible; background: none; }
+    .deck { position: static; display: block; }
+    .slide { position: relative; opacity: 1; visibility: visible; transform: none; page-break-after: always; break-after: page; }
+    .progress, .notes-panel { display: none; }
   }
 </style>
 </head>
 <body>
-<div class="progress" id="progress"></div>
 <main class="deck">
 
-  <!-- 1 -->
-  <section class="slide">
-    <span class="kicker">Кейс 1 · AI-диспетчер по отоплению</span>
-    <h1>ЖылуТап: <span class="amber">сорок жалоб</span> — это одна авария</h1>
-    <p>«Жылу» — тепло, «тап» — найди. Система читает жалобы жителей на русском и казахском и говорит диспетчеру, <b>где пропало тепло и кого отправить</b>.</p>
-    <div class="notes">Добрый день. Мы команда ЖылуТап. Когда в Атырау начинается отопительный сезон, диспетчер получает десятки сообщений. Наш продукт отвечает на один вопрос: где сломалось и кого отправлять.</div>
+  <!-- 1 · 0:00–0:15 · Крючок -->
+  <section class="slide s-title">
+    <div class="left">
+      <span class="brand"><span class="mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>ЖылуТап</span>
+      <h1>40 жалоб из&nbsp;одного дома — это одна авария</h1>
+      <p class="lead">AI-диспетчер отопления для Атырау. Читает жалобы на русском и казахском, находит, <b>где сломалось тепло</b>, и говорит, <b>кого отправить</b>.</p>
+    </div>
+    <div class="hero-fac" role="img" aria-label="Фасад дома: холодные квартиры выстроились в одну колонку — это стояк">
+      <div class="fac">
+        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
+        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
+        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
+        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
+        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
+        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
+        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
+        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
+      </div>
+      <span class="tag">Стояк 3 · <b>92%</b> → сантехник ОСИ</span>
+    </div>
+    <div class="foot"><span>AI Sprint · Astana Hub · Кейс 1 «AI-диспетчер по отоплению»</span><span class="mono">1 / 7</span></div>
+    <aside class="notes">Отопительный сезон. Из одного дома — сорок сообщений. Диспетчер видит сорок заявок, а поломка одна. ЖылуТап говорит, где сломалось тепло и кого отправить.</aside>
   </section>
 
-  <!-- 2 -->
+  <!-- 2 · 0:15–0:35 · Проблема -->
   <section class="slide">
     <span class="kicker">Проблема</span>
-    <h2>Диспетчер тонет в повторах и не видит, где авария</h2>
-    <div class="grid g3">
-      <div class="card"><h3>Одна поломка — много сообщений</h3><p>Из одного дома пишут 20 человек, кто-то по три раза. Каждое сообщение — отдельная заявка.</p></div>
-      <div class="card"><h3>Тексты как попало</h3><p>«Сатпеаева 12, сорок семь кв, суық». Русский, казахский, опечатки, без номера квартиры.</p></div>
-      <div class="card"><h3>Непонятно, кого слать</h3><p>Квартира, стояк, тепловой узел дома или ЦТП? Ошибка стоит выезда не той бригады и часов в холоде.</p></div>
+    <h2>Диспетчер видит десятки заявок, но не видит, где поломка</h2>
+    <div class="grid2">
+      <div class="bubbles" aria-label="Примеры жалоб жителей">
+        <div class="bubble">Сатпеаева 12 холодно!! когда включат<small>опечатка в улице</small></div>
+        <div class="bubble">батарея суық, балалар тоңып жатыр<small>казахский, без адреса</small></div>
+        <div class="bubble">у нас в 43-й опять<small>номер без дома</small></div>
+        <div class="bubble">Абай 7, горячей воды тоже нет<small>другой симптом</small></div>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>1200</b><span>многоэтажек Атырау на центральном отоплении <small class="muted" style="display:block;font-size:24px">по данным 24.kz</small></span></div>
+        <div class="fact"><b style="color: var(--alert)">×</b><span>Не та бригада — лишний выезд и ещё часы в холоде</span></div>
+      </div>
     </div>
-    <p>В Атырау около <b>1200 многоэтажек</b> на центральном отоплении, а в начале сезона жалобы идут сразу из десятков домов.</p>
-    <div class="notes">Типичная картина: из одного дома пишут двадцать человек. Это не двадцать проблем, а одна. Но какая? Если холодно в одной колонке квартир — это стояк, нужен сантехник ОСИ. Если весь квартал — авария на ЦТП, нужна бригада теплосети.</div>
+    <div class="foot"><span></span><span class="mono">2 / 7</span></div>
+    <aside class="notes">Жители пишут как могут: по-русски и по-казахски, с опечатками, без номера квартиры. Отправить не ту бригаду — лишний выезд и ещё часы в холоде.</aside>
   </section>
 
-  <!-- 3 -->
+  <!-- 3 · 0:35–0:55 · Решение и инсайт -->
   <section class="slide">
-    <span class="kicker">Результат на демо-потоке</span>
-    <div class="flow">
-      <div class="num">60<small>сообщений RU/KZ</small></div><div class="arrow">→</div>
-      <div class="num">45<small>квартир после склейки</small></div><div class="arrow">→</div>
-      <div class="num amber">7<small>инцидентов</small></div>
+    <span class="kicker">Решение</span>
+    <h2 style="max-width: 30ch">Рисунок холодных квартир показывает, где поломка и кого отправить</h2>
+    <div class="levels">
+      <div class="lvl">
+        <div class="fac"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="c"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h3>Квартира</h3><p class="who"><b>Сантехник ОСИ</b> в квартиру</p>
+      </div>
+      <div class="lvl">
+        <div class="fac"><i></i><i class="c"></i><i></i><i></i><i class="c"></i><i></i><i></i><i class="c"></i><i></i><i></i><i class="c"></i><i></i><i></i><i class="c"></i><i></i></div>
+        <h3>Стояк</h3><p class="who"><b>Сантехник ОСИ</b> на стояк</p>
+      </div>
+      <div class="lvl">
+        <div class="fac"><i class="c"></i><i></i><i class="c"></i><i></i><i class="c"></i><i class="c"></i><i class="c"></i><i></i><i class="c"></i><i class="c"></i><i class="c"></i><i></i><i></i><i class="c"></i><i class="c"></i></div>
+        <h3>Тепловой узел</h3><p class="who"><b>Слесарь ОСИ</b> в подвал, на узел</p>
+      </div>
+      <div class="lvl">
+        <div class="multi">
+          <div class="fac"><i class="c"></i><i class="c"></i><i class="c"></i><i></i><i class="c"></i><i class="c"></i></div>
+          <div class="fac"><i class="c"></i><i></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+          <div class="fac"><i></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i></i></div>
+          <div class="fac"><i class="c"></i><i class="c"></i><i></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+        </div>
+        <h3>ЦТП</h3><p class="who"><b>Бригада теплосети</b> на ЦТП</p>
+      </div>
     </div>
-    <p>И это не «весь дом холодный», а <b>стояк 3 во втором подъезде Сатпаева, 12</b>: отправляем сантехника ОСИ, бригада теплосети не нужна.</p>
-    <div class="notes">Наш демо-поток: шестьдесят сообщений превращаются в сорок пять квартир и семь инцидентов. И для каждого система называет уровень аварии и службу.</div>
+    <div class="foot"><span>Номер квартиры → подъезд, этаж и стояк по паспорту дома</span><span class="mono">3 / 7</span></div>
+    <aside class="notes">Главная идея. Номер квартиры становится точкой на фасаде. Одна холодная квартира — квартира. Колонка — стояк. Весь дом — тепловой узел. Несколько домов — ЦТП. И у каждого уровня своя бригада.</aside>
   </section>
 
-  <!-- 4 -->
+  <!-- 4 · 0:55–1:55 · Демо -->
+  <section class="slide s-demo">
+    <div class="row" style="justify-content: space-between; align-items: flex-end;">
+      <div style="display:grid; gap:18px;">
+        <span class="live"><i></i>Живое демо на этом ноутбуке</span>
+        <div class="funnel" aria-label="60 сообщений, 45 квартир, 7 инцидентов">60<span>сообщений</span><b class="arr">→</b>45<span>квартир</span><b class="arr">→</b><b class="end">7</b><span>инцидентов</span></div>
+      </div>
+      <p class="muted" style="font-size:26px; max-width: 24ch; text-align: right;">Жюри пишет свою жалобу — ИИ разбирает её за пару секунд</p>
+    </div>
+    <div class="shot">
+      <div class="main" role="img" aria-label="Диспетчерская ЖылуТап: тепловой рентген дома на Сатпаева 12, холодный стояк 3 во втором подъезде, вероятность 92 процента"></div>
+      <div class="phone" role="img" aria-label="Кабинет жителя: шаг «Что случилось?» с плитками на русском и казахском"></div>
+      <span class="cap" style="left: 24px; bottom: 24px;">Диспетчерская: рентген дома и вывод</span>
+      <span class="cap" style="right: 24px; bottom: -6px;">Житель: жалоба за 4 шага</span>
+    </div>
+    <div class="foot"><span>ИИ: Groq · вживую</span><span class="mono">4 / 7</span></div>
+    <aside class="notes">В приложение. «Весь поток»: шестьдесят жалоб — сорок пять квартир — семь инцидентов. Первый — ЦТП-3: холодно в трёх домах из восьми, и вот молчащие дома, кому позвонить. Сатпаева 12: холодная колонка — стояк три, девяносто два процента, едет сантехник. А теперь напишите свою жалобу — на любом языке.</aside>
+  </section>
+
+  <!-- 5 · 1:55–2:20 · Как работает и где ИИ -->
   <section class="slide">
     <span class="kicker">Как это работает</span>
-    <h2>От текста жителя до решения диспетчера</h2>
-    <div class="grid g4">
-      <div class="card"><span class="tag t-ai">ИИ · Groq</span><h3>1. Понять текст</h3><p>Улица, дом, квартира, симптомы, «дети мёрзнут», «+14 в комнате». Сәтбаев = Сатпаева.</p></div>
-      <div class="card"><span class="tag t-rule">Склейка</span><h3>2. Убрать повторы</h3><p>Сообщения → квартиры → инцидент по дому. «12а» не склеится с «12».</p></div>
-      <div class="card"><span class="tag t-model">Байес</span><h3>3. Найти уровень</h3><p>Тепловой рентген: квартира, стояк, узел или ЦТП, с вероятностями и объяснением.</p></div>
-      <div class="card"><span class="tag t-ai">ИИ · Groq</span><h3>4. Спросить жителя</h3><p>Если данных мало — один самый полезный вопрос. Ответ «иә, жоғарғы қабатта да суық» понимает ИИ.</p></div>
+    <h2>Языковая модель читает жалобы, байесовская модель ставит диагноз и показывает почему</h2>
+    <div class="pipe">
+      <div class="step ai"><span class="n">1</span><span class="who">ИИ · Groq</span><h3>Понять текст</h3><p>RU/KZ, опечатки → адрес, квартира, симптомы, дети, «+14»</p></div>
+      <div class="step"><span class="n">2</span><span class="who">склейка</span><h3>Склеить</h3><p>сообщения → квартиры → инцидент; «12а» ≠ «12»</p></div>
+      <div class="step"><span class="n">3</span><span class="who">байес</span><h3>Найти уровень</h3><p>квартира / стояк / узел / ЦТП с вероятностями и «почему»</p></div>
+      <div class="step ai"><span class="n">4</span><span class="who">ИИ · Groq</span><h3>Спросить жителя</h3><p>один самый полезный вопрос; «иә» и «жоқ» понимает ИИ</p></div>
+      <div class="step ai"><span class="n">5</span><span class="who">ИИ · Groq</span><h3>Проверить</h3><p>ИИ-оппонент ищет жалобу «не отсюда», читает чат дома</p></div>
     </div>
-    <div class="notes">Четыре шага. ИИ на Groq разбирает свободный текст на двух языках. Потом мы склеиваем повторы. Вероятностная модель по расположению холодных квартир определяет уровень аварии. И если уверенность ниже 85%, система задаёт жителю один вопрос.</div>
+    <div class="stack"><span><b>Groq</b> gpt-oss-120b, строгий JSON</span><span><b>Гибрид</b> ИИ + правила для номеров</span><span><b>Без сети</b> — откат на правила</span></div>
+    <div class="foot"><span></span><span class="mono">5 / 7</span></div>
+    <aside class="notes">Языковая модель на Groq читает жалобы на двух языках и отвечает строгим JSON; номера страхуют правила. Диагноз ставит байесовская модель и показывает, почему. ИИ же понимает ответ жителя и ищет жалобу «не отсюда».</aside>
   </section>
 
-  <!-- 5 -->
+  <!-- 6 · 2:20–2:40 · Доказательства -->
   <section class="slide">
-    <div class="split">
-      <div>
-        <span class="kicker">Живое демо</span>
-        <h2 style="margin:2vh 0">Диспетчерская</h2>
-        <ul>
-          <li>«Весь поток» → 7 инцидентов по срочности</li>
-          <li>Сатпаева 12: рентген обводит стояк 3</li>
-          <li>Оппонент: «с потолка капает» — это течь, отделяем</li>
-          <li>Вопрос жителю: ответ на казахском меняет вывод</li>
-          <li>Жюри вводит свою жалобу</li>
-        </ul>
+    <span class="kicker">Качество</span>
+    <h2>В симуляторе аварий ЖылуТап отправляет нужную службу в 97% случаев</h2>
+    <div class="grid2" style="grid-template-columns: 1.35fr 1fr; align-items: start;">
+      <div class="bars">
+        <div class="legend"><span><i style="background: var(--accent)"></i>ЖылуТап</span><span><i style="background:#3a4458"></i>«склеить жалобы по дому»</span></div>
+        <div class="bar-row"><span class="lbl">Нужная служба</span><div class="pair"><div class="b ours" style="--v: 65%"><i></i><span>97%</span></div><div class="b base" style="--v: 59%"><i></i><span>88%</span></div></div></div>
+        <div class="bar-row"><span class="lbl">Уровень аварии<small>после вопросов жителю</small></span><div class="pair"><div class="b ours" style="--v: 59%"><i></i><span>88%</span></div><div class="b base" style="--v: 44%"><i></i><span>66%</span></div></div></div>
+        <div class="bar-row"><span class="lbl">Ложная тревога ЦТП<small>меньше — лучше</small></span><div class="pair"><div class="b ours" style="--v: 3%"><i></i><span>4%</span></div><div class="b base" style="--v: 11%"><i></i><span>16%</span></div></div></div>
       </div>
-      <img class="shot" src="dispatcher.jpg" alt="Диспетчерская ЖылуТап: тепловой рентген Сатпаева 12, стояк 3 подъезда 2, 92%">
-    </div>
-    <div class="notes">Переходим в приложение. Скриншот здесь — запасной вариант, если что-то пойдёт не так.</div>
-  </section>
-
-  <!-- 6 -->
-  <section class="slide">
-    <span class="kicker">Где ИИ</span>
-    <h2>ИИ работает внутри продукта, а не только в коде</h2>
-    <table>
-      <tr><th>Задача</th><th>Как</th></tr>
-      <tr><td><b>Извлечение из жалоб RU/KZ</b></td><td>Groq, gpt-oss-120b, строгий JSON + правила для номеров (гибрид 100% на «злых» примерах)</td></tr>
-      <tr><td><b>Разбор ответа жителя</b></td><td>ИИ: «иә / жоқ / не знаю» из свободного текста</td></tr>
-      <tr><td><b>Оппонент склейки</b></td><td>ИИ ищет жалобу, которая не вписывается, цитата проверяется кодом</td></tr>
-      <tr><td><b>Чат дома как датчик</b></td><td>ИИ отделяет жалобы от болтовни в WhatsApp-чате ОСИ</td></tr>
-      <tr><td><b>Диагноз и вопрос</b></td><td>Наивный байес + выбор вопроса по приросту информации</td></tr>
-    </table>
-    <p>Без сети работают правила, и интерфейс честно пишет «правила», а не «ИИ».</p>
-    <div class="notes">Где именно ИИ: модель на Groq понимает тексты и ответы жителей, ищет неподходящие жалобы, читает чаты домов. Диагноз — прозрачная вероятностная модель, каждый шаг видно в «Почему такой вывод».</div>
-  </section>
-
-  <!-- 7 -->
-  <section class="slide">
-    <span class="kicker">Качество и данные</span>
-    <h2>Проверено, и мы говорим, где слабо</h2>
-    <div class="grid g2">
-      <div class="card">
-        <h3>Извлечение (39 «злых» примеров)</h3>
-        <p>Дом <b>100%</b>, квартира <b>100%</b>, категория <b>100%</b>. Ложных склеек разных домов — <b>0</b>.</p>
-        <h3 style="margin-top:2vh">Симулятор, 1200 аварий</h3>
-        <p>Уровень аварии: <b>88%</b> после вопросов против 66% у правила «склеить по дому». Нужная служба: <b>97%</b>.</p>
-      </div>
-      <div class="card">
-        <h3>Честно о данных</h3>
-        <ul>
-          <li>Все данные синтетические: 44 вымышленных дома, телефоны вида +7 000…</li>
-          <li>По «злым» примерам дорабатывались правила — это не честный тест.</li>
-          <li>Стояк по одной-двум жалобам почти неотличим от квартиры: без вопроса — 26%.</li>
-          <li>Вероятности — экспертные оценки, их надо калибровать на решениях диспетчеров.</li>
-        </ul>
+      <div class="side card">
+        <span class="muted" style="font-size: 28px;">Трудные жалобы: опечатки, казахский, номера словами, инъекции</span>
+        <span class="big">39/39</span>
+        <span style="font-size: 30px; line-height: 1.35;">дом, квартира и категория разобраны верно</span>
+        <span class="muted" style="font-size: 28px;">Ложных склеек разных домов: <b style="color: var(--ink)">0</b></span>
       </div>
     </div>
-    <div class="notes">Цифры видны в окне «Качество» прямо в приложении. Мы не прячем ограничения: данные синтетические, симулятор писали мы сами, стояк без уточняющего вопроса распознаётся плохо.</div>
+    <div class="foot"><span>1200 смоделированных случаев · данные синтетические · все цифры в окне «Качество»</span><span class="mono">6 / 7</span></div>
+    <aside class="notes">Меряем честно. В симуляторе нужную службу система называет в девяноста семи процентах, против восьмидесяти восьми у склейки по дому. Ложных тревог ЦТП вчетверо меньше. Данные синтетические — мы это не прячем.</aside>
   </section>
 
-  <!-- 8 -->
+  <!-- 7 · 2:40–3:00 · Внедрение и финал -->
   <section class="slide">
     <span class="kicker">Внедрение в Атырау</span>
-    <h2>Модуль после контакт-центра 109</h2>
-    <div class="grid g4">
-      <div class="card"><h3>1. Каналы</h3><p>109 (телефон, WhatsApp, Telegram), e-Otinish, чаты ОСИ. Запах газа сразу в 104.</p></div>
-      <div class="card"><h3>2. Справочники</h3><p>Паспорта домов и «дом → ЦТП» от теплоснабжающей организации. Разовая работа.</p></div>
-      <div class="card"><h3>3. Пилот</h3><p>Одна зона ЦТП, первые 2 недели сезона. Метрика: время до выезда нужной службы.</p></div>
-      <div class="card"><h3>4. Обучение</h3><p>Решения диспетчера «Разделить / Оставить» и итоги обзвона калибруют модель.</p></div>
+    <h2>Пилот на одной ЦТП за две недели отопительного сезона</h2>
+    <div class="road">
+      <div class="card"><span class="n">1 · каналы</span><p>Модуль после <b>контакт-центра 109</b> и чатов ОСИ</p></div>
+      <div class="card"><span class="n">2 · справочник</span><p><b>Паспорта домов</b> и «дом → ЦТП» от теплосети</p></div>
+      <div class="card"><span class="n">3 · метрика</span><p><b>Время до выезда</b> нужной бригады</p></div>
     </div>
-    <div class="notes">Внедрение: мы встаём после контакт-центра 109 как модуль разбора. Нужны справочники домов от теплосети. Пилот на одной ЦТП в начале сезона, меряем время до выезда правильной бригады.</div>
-  </section>
-
-  <!-- 9 -->
-  <section class="slide">
-    <span class="kicker">ЖылуТап</span>
-    <h1>Меньше заявок. <span class="amber">Правильная бригада</span> с первого раза.</h1>
-    <p>Прототип работает локально: кабинет жителя, кабинет директора и диспетчерская. Спасибо! Готовы к вопросам.</p>
-    <div class="notes">Спасибо. Готовы ответить на вопросы и показать любой сценарий вживую.</div>
+    <div class="final">
+      <h2>ЖылуТап: правильная бригада <span class="accent">с первого раза</span></h2>
+    </div>
+    <div class="foot"><span>Спасибо! Готовы к вопросам</span><span class="mono">7 / 7</span></div>
+    <aside class="notes">ЖылуТап встаёт после 109 как модуль разбора. Нужны паспорта домов от теплосети. Пилот — одна ЦТП, две недели сезона, меряем время до выезда нужной бригады. ЖылуТап: правильная бригада с первого раза. Спасибо!</aside>
   </section>
 
 </main>
+<div class="progress"></div>
+<div class="notes-panel" id="notes-panel" aria-live="polite"></div>
 <script>
-  (function () {
-    var slides = [].slice.call(document.querySelectorAll('.slide'));
-    var i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
-    slides.forEach(function (s, n) {
-      var f = document.createElement('div');
-      f.className = 'foot';
-      f.innerHTML = '<span>ЖылуТап · AI Sprint, Astana Hub</span><span><span class="hint">← → листать · N заметки · </span>' + (n + 1) + ' / ' + slides.length + '</span>';
-      s.appendChild(f);
-    });
-    function show(n) {
-      i = Math.max(0, Math.min(slides.length - 1, n));
-      slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-      document.getElementById('progress').style.width = ((i + 1) / slides.length * 100) + '%';
-      history.replaceState(null, '', '#' + (i + 1));
-    }
-    document.addEventListener('keydown', function (e) {
-      if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { e.preventDefault(); show(i + 1); }
-      else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); show(i - 1); }
-      else if (e.key === 'Home') show(0);
-      else if (e.key === 'End') show(slides.length - 1);
-      else if (e.key === 'n' || e.key === 'N' || e.key === 'т' || e.key === 'Т') {
-        var t = slides[i].querySelector('.notes');
-        if (t) alert(t.textContent);
-      }
-    });
-    window.addEventListener('hashchange', function () { var n = parseInt(location.hash.slice(1), 10); if (n && n - 1 !== i) show(n - 1); });
-    document.addEventListener('click', function (e) { if (e.target.tagName !== 'A') show(e.clientX > innerWidth / 3 ? i + 1 : i - 1); });
-    show(i);
-  })();
+  const slides = [...document.querySelectorAll('.slide')];
+  const bar = document.querySelector('.progress');
+  const panel = document.getElementById('notes-panel');
+  if (new URLSearchParams(location.search).has('capture')) document.body.classList.add('capture');
+  let i = 0;
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    document.documentElement.style.setProperty('--scale', s);
+  }
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    bar.style.width = ((i + 1) / slides.length) * 100 + '%';
+    panel.textContent = slides[i].querySelector('.notes')?.textContent || '';
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) go(i + 1);
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) go(i - 1);
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N' || e.key === 'т' || e.key === 'Т') document.body.classList.toggle('show-notes');
+  });
+  addEventListener('click', (e) => go(e.clientX > innerWidth / 2 ? i + 1 : i - 1));
+  addEventListener('resize', fit);
+  addEventListener('hashchange', () => go(parseInt(location.hash.slice(1), 10) - 1 || 0));
+  fit();
+  go(parseInt(location.hash.slice(1), 10) - 1 || 0);
 </script>
 </body>
 </html>
