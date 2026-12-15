@@ -1,0 +1,26 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "zhylutap",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "zhylutap/src/server.js"
+      ],
+      "port": 3000,
+      "env": {
+        "ZHYLUTAP_DIRECTOR_INVITE": "demo-director-invite-2026",
+        "ZHYLUTAP_STORAGE": "C:/Users/Madi/AppData/Local/Temp/claude/s/811450156391/scratchpad/storage",
+        "ANTHROPIC_BASE_URL": ""
+      }
+    },
+    {
+      "name": "deck",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        ".claude/serve-deck.mjs"
+      ],
+      "port": 4010
+    }
+  ]
+}

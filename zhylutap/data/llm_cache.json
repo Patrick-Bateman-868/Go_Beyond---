@@ -1,0 +1,1199 @@
+{
+ "0e06e1aab8cf1fd20a5c85445e0c434c055aa894": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "Сатпаева",
+  "house": "12",
+  "apartment": 43,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "утром",
+  "summary_ru": "Батареи холодные с утра",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "832d96f58392819135aede637a69bf78776edde3": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "сатпаева",
+  "house": "12",
+  "apartment": 47,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "утром",
+  "summary_ru": "Батарея ледяная с утра",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "20b2e4c902f5068e9c9f614c71f779a63fe46d22": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "Сәтбаев",
+  "house": "12",
+  "apartment": 63,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "с ночи",
+  "summary_ru": "Батарея холодная с ночи",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "517aa27a957696f79d808d4ee674b8779830d204": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "Сатпаева д12",
+  "house": "12",
+  "apartment": 43,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "с 3 часов ночи",
+  "summary_ru": "Батареи холодные с 3 ночи",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "e8457a29e4f15aa54e1c7889047af85aae0bbe46": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "Сатпаева д12",
+  "house": "12",
+  "apartment": 55,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "со вчерашнего вечера",
+  "summary_ru": "Батарея ледяная со вчерашнего вечера",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "f721cdd38744eccd47bdb1975b4d4ca1e17a7b38": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "сатпаева",
+  "house": "12",
+  "apartment": 51,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "с ночи",
+  "summary_ru": "Отопления нет, дети мерзнут, горячая вода есть",
+  "missing": [],
+  "vulnerable": true,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "42995f9d2dc9e170f439f059686e0bdca9c4f007": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "сәтбаев",
+  "house": "12",
+  "apartment": 47,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "с ночи, с 3 часов",
+  "summary_ru": "Батарея холодная с 3 ночи",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "e93a93ae9f78e69b79918422859d2b8013ea3c4f": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "Сатпаева д12",
+  "house": "12",
+  "apartment": 67,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "утром",
+  "summary_ru": "Батарея ледяная с утра",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "79e6ab1b191b07e3855c399329f4469900a0b9de": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "улица Сатпаева",
+  "house": "12",
+  "apartment": 55,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Батареи холодные, температура +14",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": 14,
+  "whole_building": false
+ },
+ "553e9fca1a294ba05afea64ae84e6a0ea1e5ec07": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "Сатпаева",
+  "house": "12",
+  "apartment": 39,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Отопления нет, квартира 39",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "797bceb604da5c3c2fb2511377c838b82a4ab6c8": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "Сатпаева",
+  "house": "12",
+  "apartment": 59,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "утром",
+  "summary_ru": "Батарея ледяная с утра",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "4e85ec4475b777aadd4277e65734f03f33bdad18": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "Сатпаева 12",
+  "house": "12",
+  "apartment": 39,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Повторное сообщение, холодно",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "249de254db3979e0cbd22a9ff3c055707af48eb0": {
+  "lang": "ru",
+  "category": "leak",
+  "street": "Сатпаева",
+  "street_raw": "Сатпаева",
+  "house": "12",
+  "apartment": 9,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "leak"
+  ],
+  "onset": null,
+  "summary_ru": "Капает с потолка, течёт батарея",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "61e33c20becbe026ece90b81bf1e5465b5364246": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "ул. Сатпаева",
+  "house": "12",
+  "apartment": 67,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "airlock",
+   "noise"
+  ],
+  "onset": "с ночи",
+  "summary_ru": "Батареи холодные, верх горячий, низ холодный, булькает",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "94edd598783cad0a44e6e3a18fa726164c1512e8": {
+  "lang": "kk",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "Сәтбаев",
+  "house": "12",
+  "apartment": null,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Батареи не греются",
+  "missing": [
+   "apartment"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "9bbf71fb0d595e5b2dee2b7f21f6dedcc7ab0085": {
+  "lang": "kk",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "Сәтбаев көшесі",
+  "house": "12",
+  "apartment": 63,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Батареи мүлдем суық",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "272bcf4a77e85acab07840287e316348d28d0031": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "ул. Сатпаева",
+  "house": "12",
+  "apartment": 94,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "weak_heat",
+   "no_hot_water"
+  ],
+  "onset": "с утра",
+  "summary_ru": "Батареи тёплые, но горячей воды нет",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "5ac6a9f6f78b19be636c0c5bbeb40327dd6413ca": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Абая",
+  "street_raw": "Абай к-сі",
+  "house": "7",
+  "apartment": 100,
+  "floor": 7,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": "с 3 часов ночи",
+  "summary_ru": "Батарея холодная, отопления нет, горячей воды нет",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "5bb89f048a9628073aa705261ab553f3c4b96cb0": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Абая",
+  "street_raw": "Абай к-сі",
+  "house": "7",
+  "apartment": 106,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": null,
+  "summary_ru": "Жылу жоқ, балалар тоңып жатыр, ыстық су жоқ",
+  "missing": [],
+  "vulnerable": true,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "5e9a4adbd7f9936068c8bec097abd49368c454c6": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "улица Сатпаева",
+  "house": "12",
+  "apartment": 71,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Батареи холодные, температура +14",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": 14,
+  "whole_building": false
+ },
+ "5aacd6da90578df72e7d27e50b445cfbc6ea3b02": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Абая",
+  "street_raw": "абай",
+  "house": "7",
+  "apartment": 12,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": "с самого утра",
+  "summary_ru": "Батарея холодная, отопления нет, горячая вода пропала",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "c5be59363c474e362f634dfd3dd9ef60ebf59660": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Абая",
+  "street_raw": "Абая д7",
+  "house": "7",
+  "apartment": 26,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "weak_heat",
+   "no_hot_water"
+  ],
+  "onset": "с ночи",
+  "summary_ru": "Еле тёплые батареи, горячая вода пропала",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "725b3df6ea56a4fd816586f3d0e75d03f0ffc094": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "Сатпаева 12",
+  "house": "12",
+  "apartment": null,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Холод в квартире",
+  "missing": [
+   "apartment"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "28adbd1ab2656f87da9021054f8854c67dcf6d41": {
+  "lang": "kk",
+  "category": "heating",
+  "street": "Абая",
+  "street_raw": "Абай 7",
+  "house": "7",
+  "apartment": 26,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "кеше кештен бері",
+  "summary_ru": "Батарея холодная",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "031dcb2af322ba63089447f118858fe53e5a5672": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Абая",
+  "street_raw": "ул. Абая",
+  "house": "7",
+  "apartment": 63,
+  "floor": 7,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Нет тепла, 7 этаж",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "ed8547601af7fbb41cd76ca6698a230ecbff61e1": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Абая",
+  "street_raw": "Абая д7",
+  "house": "7",
+  "apartment": 70,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": null,
+  "summary_ru": "Нет тепла, горячей воды нет",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "3016fc63fbbcc0245ccc4b4e0ae0ea6dfd5feabc": {
+  "lang": "kk",
+  "category": "heating",
+  "street": "Абая",
+  "street_raw": "Абай к-сі",
+  "house": "7",
+  "apartment": 30,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": "таңертеңнен бері",
+  "summary_ru": "Батарея холодная, горячей воды нет",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "cf9c0558c7d791ff4102027e5632fb13cd71c233": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "курмангазы",
+  "house": "3",
+  "apartment": 72,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": "с ночи",
+  "summary_ru": "Батареи холодные, горячей воды нет",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "e3ef58ce2c65e3a452f8cfc69802f65ee8c88020": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "Курмангазы д3",
+  "house": "3",
+  "apartment": 88,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Нет тепла",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "671770f2c71695ae95b283df4c568fb7085eccca": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Абая",
+  "street_raw": "Абая д7",
+  "house": "7",
+  "apartment": 55,
+  "floor": 5,
+  "entrance": null,
+  "symptoms": [
+   "weak_heat",
+   "no_hot_water"
+  ],
+  "onset": "с 3 часов ночи",
+  "summary_ru": "Еле тёплые батареи, горячей воды нет",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "e5a0b585bf318c31b5487c5a735eed171026e6a6": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Абай",
+  "street_raw": "Абай",
+  "house": "7",
+  "apartment": 98,
+  "floor": 7,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "нет тепла, дети замерзают",
+  "missing": [],
+  "vulnerable": true,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "246cbf14b6b88536e2fd372f94c55d55dbd2f06f": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "Курмангазы",
+  "house": "3",
+  "apartment": 133,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": null,
+  "summary_ru": "нет тепла и горячей воды",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "ab12f945cbe4ca3d999f7b62a4c9736720fbe234": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "Құрманғазы",
+  "house": "5",
+  "apartment": 53,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "батареи холодные",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "7427d4f286e44fe9ff4127a762ae8b35d1b075eb": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Абай",
+  "street_raw": "Абай",
+  "house": "7",
+  "apartment": 99,
+  "floor": 7,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": null,
+  "summary_ru": "холодно, нет горячей воды",
+  "missing": [],
+  "vulnerable": true,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "c6da2599bde2b851c0a8b3f2661e95249f7deec0": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "курмангазы",
+  "house": "3",
+  "apartment": 5,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": null,
+  "summary_ru": "холодные батареи, нет горячей воды",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "7031c242dc5a61cd570da03f72083769de614ed6": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "Құрманғазы",
+  "house": "5",
+  "apartment": null,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "батареи холодные",
+  "missing": [
+   "apartment"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "62ce850ea927b5016a9f04d8afb9be8a155c4a0b": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "Курмангазы",
+  "house": "3",
+  "apartment": 80,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "түнгі сағат 3-тен бері",
+  "summary_ru": "холодные батареи, отопление нет",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "4493e9834bbfbcc03755fb6a59dd827ccace4d39": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "курмангазы",
+  "house": "5",
+  "apartment": 54,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "батареи ледяные",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "eaea1150e6c1341c08a6112b24f898ea2adaba1b": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": "Азаттық",
+  "house": "10",
+  "apartment": 21,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "жильцы без тепла, холодно",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "55bd257660567e9e31d8875a32b40bb312ceaa38": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "Курмангазы",
+  "house": "3",
+  "apartment": 37,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "с ночи",
+  "summary_ru": "отопление нет, дети мерзнут",
+  "missing": [],
+  "vulnerable": true,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "6c0e40f78459ecbe710b0ab4d1c625af29c914ba": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "Құрманғазы",
+  "house": "3",
+  "apartment": 76,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": "түннен бері",
+  "summary_ru": "батареи холодные, нет горячей воды",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "0a2dcbf1c009f8b7c5507d18d5ebe71c7855b03a": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "Курмангазы",
+  "house": "3",
+  "apartment": 6,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": null,
+  "summary_ru": "нет тепла и горячей воды",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "fe87428b85b376b4ed2140588935fbba0c8677b8": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "курмангазы",
+  "house": "5",
+  "apartment": 13,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": null,
+  "summary_ru": "нет тепла, горячей воды нет",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "55510874095c2d4702af43e0519d30d0082b40c5": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "курмангазы",
+  "house": "5",
+  "apartment": 8,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "с утра",
+  "summary_ru": "отопления нет, дети мерзнут",
+  "missing": [],
+  "vulnerable": true,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "941474a0f74338d63e0a43201233d5caae25883e": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "Курмангазы",
+  "house": "3",
+  "apartment": 90,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "weak_heat",
+   "no_hot_water"
+  ],
+  "onset": "с ночи",
+  "summary_ru": "еле тёплые батареи, нет горячей воды",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "7308fda354f82aa14b33caaa9e3f8cf418d791e0": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": "азаттық 10",
+  "house": "10",
+  "apartment": 124,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": null,
+  "summary_ru": "Холодно, нет горячей воды",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": true
+ },
+ "bf643c9b89f551e00982d2e15c96e204d2143718": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": "Азаттык",
+  "house": "10",
+  "apartment": 83,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "weak_heat"
+  ],
+  "onset": null,
+  "summary_ru": "Батареи еле тёплые",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "a4c93c15702d9854c14211a3f6d5a1b17f80c8df": {
+  "lang": "ru",
+  "category": "heating",
+  "street": null,
+  "street_raw": null,
+  "house": null,
+  "apartment": null,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Нет отопления второй день",
+  "missing": [
+   "address",
+   "apartment"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "01b3d56ef70cf3dc4849ce3f964dbf33a27acd26": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Курмангазы",
+  "street_raw": "Құрманғазы көшесі 5",
+  "house": "5",
+  "apartment": 31,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Нет тепла, холодно",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "31b81f5135a8710b4165cc013116dc62f51764e9": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": "Азаттық 10",
+  "house": "10",
+  "apartment": 102,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": "түннен бері",
+  "summary_ru": "Холодно, нет горячей воды",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "bddd8b451ee6ca144cd28ab0c34052f41ef569be": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": "азаттык 10",
+  "house": "10",
+  "apartment": 21,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Нет тепла",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "109a35cfded041ab827a0ab79096ced09a92bc6a": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": "ул. Азаттык 10",
+  "house": "10",
+  "apartment": 24,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Холодные батареи, +14",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": 14,
+  "whole_building": false
+ },
+ "6a6ae7cea4345272ec9f4b2a22e365f70590faa7": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Байтурсынова",
+  "street_raw": "Байтұрсынұлы 3",
+  "house": "3",
+  "apartment": 70,
+  "floor": 9,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "hot_water_ok"
+  ],
+  "onset": null,
+  "summary_ru": "Холодные батареи, горячая вода",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "56d67691219fa83ee1a6a3259588e68cf12066fd": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": "ул. Азаттык 10",
+  "house": "10",
+  "apartment": 120,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": "со вчерашнего вечера",
+  "summary_ru": "Нет тепла и горячей воды, дети мерзнут",
+  "missing": [],
+  "vulnerable": true,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "2b820ca4c4c04955e6a80f20fa91e339077a6976": {
+  "lang": "ru",
+  "category": "gas",
+  "street": "Махамбета",
+  "street_raw": "Махамбета 9",
+  "house": "9",
+  "apartment": null,
+  "floor": null,
+  "entrance": 2,
+  "symptoms": [],
+  "onset": null,
+  "summary_ru": "Запах газа в подъезде",
+  "missing": [
+   "apartment"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "70f28ebf9ade92fb91037d70aace36d6e6e6d712": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Жамбыла",
+  "street_raw": "Жамбыла 4",
+  "house": "4",
+  "apartment": 17,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "airlock"
+  ],
+  "onset": null,
+  "summary_ru": "Холодная батарея, шум",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "174df29a2f3d4faf3afb77241f5875e19c83c448": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": "Азаттык, 10",
+  "house": "10",
+  "apartment": 7,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": null,
+  "summary_ru": "Нет тепла и горячей воды",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "fb02844968f6cda4d237afb1ede820e3c69272d9": {
+  "lang": "ru",
+  "category": "heating",
+  "street": null,
+  "street_raw": null,
+  "house": null,
+  "apartment": null,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "weak_heat"
+  ],
+  "onset": null,
+  "summary_ru": "Батареи чуть тёплые, холодно",
+  "missing": [
+   "address",
+   "apartment"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "1490b8a0b17681be203eba2db2a1559ebe4365a3": {
+  "lang": "ru",
+  "category": "other",
+  "street": "Абая",
+  "street_raw": "Абая 3",
+  "house": "3",
+  "apartment": null,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [],
+  "onset": null,
+  "summary_ru": "Лифт не работает",
+  "missing": [
+   "apartment"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "6c485aa467667697a64866484a9788dce1ab30d6": {
+  "lang": "kk",
+  "category": "heating",
+  "street": null,
+  "street_raw": null,
+  "house": null,
+  "apartment": null,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Нет тепла, дети мерзнут",
+  "missing": [
+   "address",
+   "apartment"
+  ],
+  "vulnerable": true,
+  "indoor_temp": null,
+  "whole_building": true
+ },
+ "0c3ac5a83d21581e3d562ea8760d369b43271379": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Сатпаева",
+  "street_raw": "ул. Сатпаева",
+  "house": "12",
+  "apartment": 55,
+  "floor": 5,
+  "entrance": 2,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "түннен бері",
+  "summary_ru": "Холодные батареи, отопления нет",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": 15,
+  "whole_building": false
+ }
+}

@@ -1,0 +1,3 @@
+import http from "node:http"; import fs from "node:fs"; import path from "node:path";
+const root = path.resolve("presentation"); const types = { ".html": "text/html; charset=utf-8", ".jpg": "image/jpeg" };
+http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(new URL(q.url, "http://x").pathname === "/" ? "index.html" : new URL(q.url, "http://x").pathname)); if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { "Content-Type": types[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r); }).listen(process.env.PORT || 4010, "127.0.0.1");

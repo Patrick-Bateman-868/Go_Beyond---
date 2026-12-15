@@ -1,0 +1,451 @@
+{
+ "start": "2026-12-15T11:02:07.617Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 0,
+ "status": "done",
+ "history": [
+  {
+   "at": "2026-12-15T11:25:54.380Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 9,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false,
+   "decision": "block",
+   "reason": "9 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
+  },
+  {
+   "at": "2026-12-15T11:29:02.935Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 9,
+   "round": 0,
+   "reused": true,
+   "stopHookActive": false,
+   "decision": "allow",
+   "reason": "nothing changed since the last block; this stop is allowed once without a round (a question to the user)"
+  },
+  {
+   "at": "2026-12-15T11:29:59.845Z",
+   "mode": "done",
+   "status": "done",
+   "reason": "Да, отключи проверку (пользователь: проверка дизайна для слайдов презентации не нужна)",
+   "round": 0
+  },
+  {
+   "at": "2026-12-15T11:30:03.494Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T11:31:24.262Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "the user ended this build (gate.mjs --done); stop allowed",
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "C:\\Users\\Madi\\Downloads\\ZhyluTap-v2",
+  "kind": "software",
+  "start": "2026-12-15T11:02:07.617Z",
+  "by": "start.mjs"
+ },
+ "roundKey": "6f8dba951ae3d832:da39a3ee",
+ "roundFree": true,
+ "idleFree": true,
+ "blockKey": "6f8dba951ae3d832:da39a3ee",
+ "fp": "6f8dba951ae3d832",
+ "page": "presentation/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "main.deck > section.slide.on \"ЖылуТап: сорок жалоб — это одна авария\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main.deck > section.slide.on \"ЖылуТап: сорок жалоб — это одна авария\""
+    ]
+   },
+   {
+    "check": "cta",
+    "where": "main.deck > section.slide.on",
+    "msg": "the hero has no button (the nav's does not count)",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "main.deck > section.slide.on"
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "main.deck > section.slide.on > div.foot > span:nth-of-type(1) \"ЖылуТап · AI Sprint, Astana Hub\"",
+    "msg": "a caption, label or muted line in #56616e on #0d1117 reads 3:1 (needs 4.5:1); 3 like it, like \"← → листать · N заметк\", \"← → листать · N заметк\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "main.deck > section.slide.on > div.foot > span:nth-of-type(1) \"ЖылуТап · AI Sprint, Astana Hub\""
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "main.deck > section.slide.on \"ЖылуТап: сорок жалоб — это одна авария\"",
+    "msg": "61% of the section is empty: 224px above its first content, 208px of empty rows between its content, 7% beside content that covers under half the container, in its 792px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "main.deck > section.slide.on \"ЖылуТап: сорок жалоб — это одна авария\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#progress",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#progress"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main.deck > section.slide.on \"Кейс 1 · AI-диспетчер по отоплению ЖылуТ\"",
+    "msg": "the section needs exactly one in-flow child .wrap (it has 3 in-flow children, 0 .wrap) (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main.deck > section.slide.on \"Кейс 1 · AI-диспетчер по отоплению ЖылуТ\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main.deck > section.slide.on > div.foot \"ЖылуТап · AI Sprint, Astana Hub← → листа\"",
+    "msg": "a child of section 1 beside its .wrap is no valid background layer: not img, picture, video or canvas; does not span the screen from 0 to 1440px; z-index auto, not 0; a hero layer with neither alt nor aria-hidden=\"true\" (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main.deck > section.slide.on > div.foot \"ЖылуТап · AI Sprint, Astana Hub← → листа\""
+    ]
+   },
+   {
+    "check": "container",
+    "where": "page",
+    "msg": "no .wrap",
+    "fix": "put the content in one .wrap",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "container"
+    ],
+    "wheres": [
+     "page"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-headline",
+    "where": "main.deck > section.slide.on > h1 \"ЖылуТап: сорок жалоб — это одна авария\"",
+    "msg": "\"ЖылуТап: сорок жалоб — это одна авария\": no category known to check it against (pass --category, or write the <title> as \"Name: what it is for whom\")",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hole",
+    "where": "main.deck > section.slide.on \"ЖылуТап: сорок жалоб — это одна авария\"",
+    "msg": "an empty hole 612x261px inside the section (29% of the screen's height), with content above and below it",
+    "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "page-meta",
+    "where": "head \"ЖылуТап — AI-диспетчер отопления · питч\"",
+    "msg": "no <meta name=\"description\">: a search result and a shared link show a scrap of the page instead",
+    "fix": "write a <title> \"Name: what it is for whom or where\" and a one-sentence description in other words (starter.html)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:title, og:description, og:image, twitter:card, an icon, theme-color: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-em-dash",
+    "msg": "15 em dashes in the body (budget 2)",
+    "fix": "use a comma, a colon, parentheses or a full stop where each is natural (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x2",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x2: \"60 / 45 / 7\", \"100% / 100% / 100% / ...\"",
+    "exact": false
+   },
+   {
+    "check": "copy-eyebrows",
+    "msg": "9 eyebrow or kicker labels",
+    "fix": "one or two a page; a heading that names the thing needs no label over it (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 44,
+   "layout": 19
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "main.deck > section.slide.on \"ЖылуТап: сорок жалоб — это одна авария\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main.deck > section.slide.on \"ЖылуТап: сорок жалоб — это одна авария\""
+   ]
+  },
+  {
+   "check": "cta",
+   "where": "main.deck > section.slide.on",
+   "msg": "the hero has no button (the nav's does not count)",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "main.deck > section.slide.on"
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "main.deck > section.slide.on > div.foot > span:nth-of-type(1) \"ЖылуТап · AI Sprint, Astana Hub\"",
+   "msg": "a caption, label or muted line in #56616e on #0d1117 reads 3:1 (needs 4.5:1); 3 like it, like \"← → листать · N заметк\", \"← → листать · N заметк\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "main.deck > section.slide.on > div.foot > span:nth-of-type(1) \"ЖылуТап · AI Sprint, Astana Hub\""
+   ]
+  },
+  {
+   "check": "empty-area",
+   "where": "main.deck > section.slide.on \"ЖылуТап: сорок жалоб — это одна авария\"",
+   "msg": "61% of the section is empty: 224px above its first content, 208px of empty rows between its content, 7% beside content that covers under half the container, in its 792px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "main.deck > section.slide.on \"ЖылуТап: сорок жалоб — это одна авария\""
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#progress",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#progress"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main.deck > section.slide.on \"Кейс 1 · AI-диспетчер по отоплению ЖылуТ\"",
+   "msg": "the section needs exactly one in-flow child .wrap (it has 3 in-flow children, 0 .wrap) (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main.deck > section.slide.on \"Кейс 1 · AI-диспетчер по отоплению ЖылуТ\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main.deck > section.slide.on > div.foot \"ЖылуТап · AI Sprint, Astana Hub← → листа\"",
+   "msg": "a child of section 1 beside its .wrap is no valid background layer: not img, picture, video or canvas; does not span the screen from 0 to 1440px; z-index auto, not 0; a hero layer with neither alt nor aria-hidden=\"true\" (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main.deck > section.slide.on > div.foot \"ЖылуТап · AI Sprint, Astana Hub← → листа\""
+   ]
+  },
+  {
+   "check": "container",
+   "where": "page",
+   "msg": "no .wrap",
+   "fix": "put the content in one .wrap",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "container"
+   ],
+   "wheres": [
+    "page"
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 7,
+ "at": "2026-12-15T11:29:59.846Z",
+ "session": "6e7de0b8-1303-4464-9e80-c4c4a09076e0",
+ "doneReason": "Да, отключи проверку (пользователь: проверка дизайна для слайдов презентации не нужна)"
+}
