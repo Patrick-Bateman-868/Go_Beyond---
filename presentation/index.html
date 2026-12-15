@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ЖылуТап — AI-диспетчер отопления · питч 3 минуты</title>
+<title>Jilu.ai · ЖылуТап — Go Beyond · питч 3 минуты</title>
 <!--
-  Презентация на 7 слайдов, 3:00. ← → Пробел — листать, N — текст выступающего, #3 — открыть слайд 3.
-  Печать / «Сохранить как PDF» — по слайду на страницу. ?capture — без служебных элементов (для видео).
-  Тайминг: 0:00 · 0:15 · 0:35 · 0:55 (живое демо до 1:55) · 1:55 · 2:20 · 2:40 → 3:00.
+  Объединённая презентация команды Go Beyond: 10 слайдов на 3:00 + 3 слайда приложения для вопросов (A1–A3).
+  ← → Пробел — листать, N — текст выступающего, #3 — открыть слайд 3. Печать / PDF — по слайду на страницу.
+  Тайминг: 0:00 · 0:12 · 0:27 · 0:42 · 0:55 · 1:05 · 1:20 (демо до 2:15) · 2:15 · 2:35 · 2:47 → 3:00.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,6 +146,51 @@
   .final { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
   .final h2 { font-size: 72px; max-width: 30ch; }
 
+
+  /* Объединённая версия: фото команды, кадрирование из слайдов PDF */
+  .crop { background-image: var(--img); background-repeat: no-repeat; background-size: calc(1920px * var(--k)) calc(1080px * var(--k)); background-position: calc(var(--x) * -1px * var(--k)) calc(var(--y) * -1px * var(--k)); width: calc(var(--w) * 1px * var(--k)); height: calc(var(--h) * 1px * var(--k)); border-radius: 24px; flex: none; }
+  .s-cover .left { max-width: 900px; }
+  .s-cover h1 { font-size: 96px; }
+  .team { font-size: 30px; color: var(--muted); white-space: nowrap; }
+  .team b { color: var(--ink); font-weight: 600; }
+  .cover-photo { position: relative; box-shadow: 0 40px 80px -40px rgb(0 0 0 / .9); }
+  .cover-photo .tag { position: absolute; left: 24px; bottom: 24px; background: rgb(10 13 20 / .88); }
+  .s-split { flex-direction: row; align-items: center; gap: 72px; }
+  .split-text { display: grid; gap: 36px; align-content: center; }
+  .split-text h2 { font-size: 60px; }
+  .nums { display: grid; gap: 26px; }
+  .nums div { display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: baseline; }
+  .nums b { font: 600 76px/1 var(--font-display); letter-spacing: -0.04em; color: var(--accent); }
+  .nums b.alert { color: var(--alert); }
+  .nums span { font-size: 30px; line-height: 1.35; }
+  .timeline { list-style: none; padding: 0; display: grid; gap: 26px; }
+  .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: baseline; }
+  .timeline b { font: 600 64px/1 var(--font-display); letter-spacing: -0.04em; color: var(--alert); }
+  .timeline span { font-size: 30px; line-height: 1.35; }
+  .s-map { padding: 0; justify-content: flex-start; }
+  .map-media { border-radius: 0; }
+  .map-card { position: absolute; left: 120px; right: 120px; bottom: 96px; display: grid; gap: 22px; padding: 40px 48px; border-radius: 28px; background: rgb(10 13 20 / .9); border: 1px solid var(--line); backdrop-filter: blur(6px); }
+  .map-card h2 { font-size: 58px; max-width: 32ch; }
+  .roles { display: flex; align-items: center; gap: 22px; font: 600 32px var(--font-display); }
+  .roles span { display: grid; gap: 2px; padding: 14px 22px; border-radius: 16px; background: var(--surface-2); }
+  .roles small { font: 400 22px var(--font-body); color: var(--muted); }
+  .roles i { font-style: normal; color: var(--accent); font-size: 40px; }
+  .algo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .algo .col { display: grid; gap: 16px; align-content: start; }
+  .algo .phase { font: 600 30px var(--font-display); color: var(--ink); }
+  .algo .step { min-height: 300px; }
+  .algo .step + .step::before { display: none; }
+  .algo .src { font-size: 24px; color: var(--muted); }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 28px; }
+  .cmp th { text-align: left; font: 600 24px var(--font-body); color: var(--muted); padding: 0 18px 14px; border-bottom: 1px solid var(--line); }
+  .cmp td { padding: 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cmp td:first-child { color: var(--muted); }
+  .cmp td:last-child { color: var(--ink); }
+  .cmp td:last-child b { color: var(--accent); font-weight: 600; }
+  .tech { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .tech .card { display: grid; gap: 10px; }
+  .tech h3 { font-size: 34px; color: var(--accent); }
+  .tech p { font-size: 27px; line-height: 1.4; color: var(--muted); max-width: none; }
   .progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--accent); transition: width 240ms ease; }
   .notes-panel { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; width: min(900px, 92vw); padding: 18px 22px; border-radius: 14px; background: rgb(18 23 34 / .96); color: #e9edf3; font: 400 18px/1.5 "Segoe UI", system-ui, sans-serif; border: 1px solid rgb(255 255 255 / .12); display: none; z-index: 5; }
   .show-notes .notes-panel { display: block; }
@@ -163,34 +208,57 @@
 <body>
 <main class="deck">
 
-  <!-- 1 · 0:00–0:15 · Крючок -->
-  <section class="slide s-title">
+  <!-- 1 · 0:00–0:12 · Титул: команда Go Beyond -->
+  <section class="slide s-title s-cover">
     <div class="left">
-      <span class="brand"><span class="mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>ЖылуТап</span>
-      <h1>40 жалоб из&nbsp;одного дома — это одна авария</h1>
+      <span class="brand"><span class="mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Jilu.ai · ЖылуТап</span>
+      <h1>40 жалоб из&nbsp;одного дома&nbsp;— это одна авария</h1>
       <p class="lead">AI-диспетчер отопления для Атырау. Читает жалобы на русском и казахском, находит, <b>где сломалось тепло</b>, и говорит, <b>кого отправить</b>.</p>
+      <p class="team">Команда <b>Go Beyond</b> · Мади, Улан, Тимур</p>
     </div>
-    <div class="hero-fac" role="img" aria-label="Фасад дома: холодные квартиры выстроились в одну колонку — это стояк">
-      <div class="fac">
-        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
-        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
-        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
-        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
-        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
-        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
-        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
-        <i></i><i></i><i></i><i class="c"></i><i></i><i></i>
-      </div>
+    <div class="cover-photo crop" style="--img: url('source/team-p01.jpg'); --x: 1002; --y: 158; --w: 903; --h: 904; --k: .92;" role="img" aria-label="Новый жилой комплекс в Атырау">
       <span class="tag">Стояк 3 · <b>92%</b> → сантехник ОСИ</span>
     </div>
-    <div class="foot"><span>AI Sprint · Astana Hub · Кейс 1 «AI-диспетчер по отоплению»</span><span class="mono">1 / 7</span></div>
-    <aside class="notes">Отопительный сезон. Из одного дома — сорок сообщений. Диспетчер видит сорок заявок, а поломка одна. ЖылуТап говорит, где сломалось тепло и кого отправить.</aside>
+    <div class="foot"><span>AI Sprint · Astana Hub · Кейс 1 «AI-диспетчер по отоплению»</span><span class="mono">1 / 10</span></div>
+    <aside class="notes">Мы команда Go Beyond, проект Jilu.ai — ЖылуТап. Когда из одного дома приходит сорок жалоб, это одна авария. Наш AI-диспетчер говорит, где сломалось тепло и кого туда отправить.</aside>
   </section>
 
-  <!-- 2 · 0:15–0:35 · Проблема -->
+  <!-- 2 · 0:12–0:27 · Контекст: износ сетей -->
+  <section class="slide s-split">
+    <div class="split-media crop" style="--img: url('source/team-p02.jpg'); --x: 0; --y: 0; --w: 1015; --h: 628; --k: .84;" role="img" aria-label="Тепловой узел: трубы, задвижки, теплообменник"></div>
+    <div class="split-text">
+      <span class="kicker">Контекст</span>
+      <h2>Тепловые сети изношены, и аварии будут случаться</h2>
+      <div class="nums">
+        <div><b>48%</b><span>средний износ теплосетей Казахстана, ноябрь 2026</span></div>
+        <div><b>59%</b><span>средний износ ТЭЦ, 10 станций в критической зоне</span></div>
+        <div><b class="alert">68%</b><span>износ тепловых сетей Атырау. Сети построены в 1967 году</span></div>
+      </div>
+    </div>
+    <div class="foot"><span>Открытые данные о модернизации инфраструктуры; Атырау — СМИ, 2022</span><span class="mono">2 / 10</span></div>
+    <aside class="notes">Теплосети Казахстана изношены почти наполовину, а в Атырау — на шестьдесят восемь процентов, многие построены в шестьдесят седьмом году. Аварии неизбежны. Вопрос — как быстро найти, где именно.</aside>
+  </section>
+
+  <!-- 3 · 0:27–0:42 · Кейс: Нурсая -->
+  <section class="slide s-split s-case">
+    <div class="split-media crop" style="--img: url('source/team-p03.jpg'); --x: 0; --y: 330; --w: 1325; --h: 732; --k: .62;" role="img" aria-label="Порыв магистрального трубопровода, пар из траншеи. Фото: sitv.ru"></div>
+    <div class="split-text">
+      <span class="kicker">26 декабря 2022, Атырау</span>
+      <h2>Один порыв на магистрали&nbsp;— 87 многоэтажек без тепла</h2>
+      <ul class="timeline">
+        <li><b>11:30</b><span>подачу тепла остановили из-за порыва магистрального трубопровода</span></li>
+        <li><b>87</b><span>домов в мкр Нурсая, на Нарынбаева и Маденова, и школа № 40</span></li>
+        <li><b>15</b><span>сотрудников «Атырауских тепловых сетей» и 5 единиц техники</span></li>
+      </ul>
+    </div>
+    <div class="foot"><span>Фото: sitv.ru</span><span class="mono">3 / 10</span></div>
+    <aside class="notes">Двадцать шестое декабря двадцать второго года. Один порыв на магистрали — и восемьдесят семь многоэтажек Нурсая без тепла. В такой день диспетчеру пишут сотни жителей.</aside>
+  </section>
+
+  <!-- 4 · 0:42–0:55 · Проблема -->
   <section class="slide">
     <span class="kicker">Проблема</span>
-    <h2>Диспетчер видит десятки заявок, но не видит, где поломка</h2>
+    <h2>Диспетчер видит сотни заявок, но не видит, где поломка</h2>
     <div class="grid2">
       <div class="bubbles" aria-label="Примеры жалоб жителей">
         <div class="bubble">Сатпеаева 12 холодно!! когда включат<small>опечатка в улице</small></div>
@@ -199,17 +267,29 @@
         <div class="bubble">Абай 7, горячей воды тоже нет<small>другой симптом</small></div>
       </div>
       <div class="facts">
-        <div class="fact"><b>1200</b><span>многоэтажек Атырау на центральном отоплении <small class="muted" style="display:block;font-size:24px">по данным 24.kz</small></span></div>
+        <div class="fact"><b>4</b><span>уровня, где пропадает тепло: квартира, стояк, узел дома, ЦТП</span></div>
         <div class="fact"><b style="color: var(--alert)">×</b><span>Не та бригада — лишний выезд и ещё часы в холоде</span></div>
       </div>
     </div>
-    <div class="foot"><span></span><span class="mono">2 / 7</span></div>
-    <aside class="notes">Жители пишут как могут: по-русски и по-казахски, с опечатками, без номера квартиры. Отправить не ту бригаду — лишний выезд и ещё часы в холоде.</aside>
+    <div class="foot"><span></span><span class="mono">4 / 10</span></div>
+    <aside class="notes">Жители пишут как могут: два языка, опечатки, без номера квартиры. Тепло пропадает на четырёх уровнях, и у каждого своя бригада. Отправить не ту — лишний выезд и часы в холоде.</aside>
   </section>
 
-  <!-- 3 · 0:35–0:55 · Решение и инсайт -->
+  <!-- 5 · 0:55–1:05 · Идея команды: единая платформа -->
+  <section class="slide s-map">
+    <div class="map-media crop" style="--img: url('source/team-p04.jpg'); --x: 230; --y: 0; --w: 1395; --h: 725; --k: 1.377;" role="img" aria-label="Спутниковая карта Атырау с жилыми комплексами"></div>
+    <div class="map-card">
+      <span class="kicker">Идея</span>
+      <h2>Единая городская платформа: жители, жилые комплексы и диспетчер</h2>
+      <div class="roles"><span>Житель<small>жалоба за 4 шага</small></span><i>→</i><span>Директор ЖК<small>фасад и статистика</small></span><i>→</i><span>Диспетчер<small>кого отправить</small></span></div>
+    </div>
+    <div class="foot"><span></span><span class="mono">5 / 10</span></div>
+    <aside class="notes">Наша идея — единая городская платформа: житель, жилой комплекс и диспетчер в одной системе. Житель сообщает, директор видит свой дом, диспетчер — всю сеть.</aside>
+  </section>
+
+  <!-- 6 · 1:05–1:20 · Инсайт -->
   <section class="slide">
-    <span class="kicker">Решение</span>
+    <span class="kicker">Как находим поломку</span>
     <h2 style="max-width: 30ch">Рисунок холодных квартир показывает, где поломка и кого отправить</h2>
     <div class="levels">
       <div class="lvl">
@@ -231,52 +311,62 @@
           <div class="fac"><i></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i></i></div>
           <div class="fac"><i class="c"></i><i class="c"></i><i></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
         </div>
-        <h3>ЦТП</h3><p class="who"><b>Бригада теплосети</b> на ЦТП</p>
+        <h3>ЦТП / магистраль</h3><p class="who"><b>Бригада теплосети</b> — как в Нурсае</p>
       </div>
     </div>
-    <div class="foot"><span>Номер квартиры → подъезд, этаж и стояк по паспорту дома</span><span class="mono">3 / 7</span></div>
-    <aside class="notes">Главная идея. Номер квартиры становится точкой на фасаде. Одна холодная квартира — квартира. Колонка — стояк. Весь дом — тепловой узел. Несколько домов — ЦТП. И у каждого уровня своя бригада.</aside>
+    <div class="foot"><span>Номер квартиры → подъезд, этаж и стояк по паспорту дома</span><span class="mono">6 / 10</span></div>
+    <aside class="notes">Главная идея. Номер квартиры — точка на фасаде. Одна холодная квартира — квартира. Колонка — стояк. Весь дом — узел. Много домов сразу — ЦТП или магистраль, как в Нурсае. И у каждого уровня своя бригада.</aside>
   </section>
 
-  <!-- 4 · 0:55–1:55 · Демо -->
+  <!-- 7 · 1:20–2:15 · Демо -->
   <section class="slide s-demo">
     <div class="row" style="justify-content: space-between; align-items: flex-end;">
       <div style="display:grid; gap:18px;">
         <span class="live"><i></i>Живое демо на этом ноутбуке</span>
         <div class="funnel" aria-label="60 сообщений, 45 квартир, 7 инцидентов">60<span>сообщений</span><b class="arr">→</b>45<span>квартир</span><b class="arr">→</b><b class="end">7</b><span>инцидентов</span></div>
       </div>
-      <p class="muted" style="font-size:26px; max-width: 24ch; text-align: right;">Жюри пишет свою жалобу — ИИ разбирает её за пару секунд</p>
+      <p class="muted" style="font-size:28px; max-width: 22ch; text-align: right;">Напишите свою жалобу — ИИ разберёт её за пару секунд</p>
     </div>
     <div class="shot">
-      <div class="main" role="img" aria-label="Диспетчерская ЖылуТап: тепловой рентген дома на Сатпаева 12, холодный стояк 3 во втором подъезде, вероятность 92 процента"></div>
+      <div class="main" role="img" aria-label="Диспетчерская: тепловой рентген дома на Сатпаева 12, холодный стояк 3 во втором подъезде, 92 процента"></div>
       <div class="phone" role="img" aria-label="Кабинет жителя: шаг «Что случилось?» с плитками на русском и казахском"></div>
       <span class="cap" style="left: 24px; bottom: 24px;">Диспетчерская: рентген дома и вывод</span>
       <span class="cap" style="right: 24px; bottom: -6px;">Житель: жалоба за 4 шага</span>
     </div>
-    <div class="foot"><span>ИИ: Groq · вживую</span><span class="mono">4 / 7</span></div>
-    <aside class="notes">В приложение. «Весь поток»: шестьдесят жалоб — сорок пять квартир — семь инцидентов. Первый — ЦТП-3: холодно в трёх домах из восьми, и вот молчащие дома, кому позвонить. Сатпаева 12: холодная колонка — стояк три, девяносто два процента, едет сантехник. А теперь напишите свою жалобу — на любом языке.</aside>
+    <div class="foot"><span>ИИ: Groq · вживую</span><span class="mono">7 / 10</span></div>
+    <aside class="notes">В приложение. «Весь поток»: шестьдесят жалоб — сорок пять квартир — семь инцидентов. Первый — ЦТП-3: холодно в трёх домах из восьми, вот молчащие дома, кому позвонить. Сатпаева 12: холодная колонка — стояк три, девяносто два процента, едет сантехник. А теперь напишите свою жалобу — на любом языке.</aside>
   </section>
 
-  <!-- 5 · 1:55–2:20 · Как работает и где ИИ -->
+  <!-- 8 · 2:15–2:35 · Алгоритм решения (команда) + технология -->
   <section class="slide">
-    <span class="kicker">Как это работает</span>
-    <h2>Языковая модель читает жалобы, байесовская модель ставит диагноз и показывает почему</h2>
-    <div class="pipe">
-      <div class="step ai"><span class="n">1</span><span class="who">ИИ · Groq</span><h3>Понять текст</h3><p>RU/KZ, опечатки → адрес, квартира, симптомы, дети, «+14»</p></div>
-      <div class="step"><span class="n">2</span><span class="who">склейка</span><h3>Склеить</h3><p>сообщения → квартиры → инцидент; «12а» ≠ «12»</p></div>
-      <div class="step"><span class="n">3</span><span class="who">байес</span><h3>Найти уровень</h3><p>квартира / стояк / узел / ЦТП с вероятностями и «почему»</p></div>
-      <div class="step ai"><span class="n">4</span><span class="who">ИИ · Groq</span><h3>Спросить жителя</h3><p>один самый полезный вопрос; «иә» и «жоқ» понимает ИИ</p></div>
-      <div class="step ai"><span class="n">5</span><span class="who">ИИ · Groq</span><h3>Проверить</h3><p>ИИ-оппонент ищет жалобу «не отсюда», читает чат дома</p></div>
+    <span class="kicker">Алгоритм решения</span>
+    <h2>Принять, разобрать, связать: ИИ на каждом шаге</h2>
+    <div class="algo">
+      <div class="col">
+        <span class="phase">1 · Принятие жалобы</span>
+        <div class="step ai"><span class="who">ИИ · Groq</span><h3>Понять текст</h3><p>RU/KZ, опечатки → адрес, квартира, симптомы, дети, «+14»</p></div>
+        <p class="src">Кабинет жителя · 109 · чаты ОСИ</p>
+      </div>
+      <div class="col">
+        <span class="phase">2 · Категоризация</span>
+        <div class="step"><span class="who">склейка + байес</span><h3>Найти уровень</h3><p>сообщения → квартиры → инцидент; квартира / стояк / узел / ЦТП с «почему»</p></div>
+        <p class="src">ИИ-оппонент ищет жалобу «не отсюда»</p>
+      </div>
+      <div class="col">
+        <span class="phase">3 · Установление связи</span>
+        <div class="step ai"><span class="who">ИИ · Groq</span><h3>Спросить и отправить</h3><p>один вопрос жителю — ИИ понимает «иә» и «жоқ»; кого отправить; обзвон молчащих домов</p></div>
+        <p class="src">Сантехник ОСИ или бригада теплосети</p>
+      </div>
     </div>
-    <div class="stack"><span><b>Groq</b> gpt-oss-120b, строгий JSON</span><span><b>Гибрид</b> ИИ + правила для номеров</span><span><b>Без сети</b> — откат на правила</span></div>
-    <div class="foot"><span></span><span class="mono">5 / 7</span></div>
-    <aside class="notes">Языковая модель на Groq читает жалобы на двух языках и отвечает строгим JSON; номера страхуют правила. Диагноз ставит байесовская модель и показывает, почему. ИИ же понимает ответ жителя и ищет жалобу «не отсюда».</aside>
+    <div class="stack"><span><b>Groq</b> gpt-oss-120b, строгий JSON</span><span><b>Гибрид</b>: номера страхуют правила</span><span><b>Без сети</b> — откат на правила</span></div>
+    <div class="foot"><span></span><span class="mono">8 / 10</span></div>
+    <aside class="notes">Наш алгоритм в три шага. Принятие: языковая модель на Groq понимает жалобу на двух языках. Категоризация: склейка и байесовская модель находят уровень и объясняют почему. Связь: один вопрос жителю — ИИ понимает «иә» — и система говорит, кого отправить.</aside>
   </section>
 
-  <!-- 6 · 2:20–2:40 · Доказательства -->
+  <!-- 9 · 2:35–2:47 · Качество -->
   <section class="slide">
     <span class="kicker">Качество</span>
-    <h2>В симуляторе аварий ЖылуТап отправляет нужную службу в 97% случаев</h2>
+    <h2>В симуляторе аварий&nbsp;— нужная служба в 97% случаев</h2>
     <div class="grid2" style="grid-template-columns: 1.35fr 1fr; align-items: start;">
       <div class="bars">
         <div class="legend"><span><i style="background: var(--accent)"></i>ЖылуТап</span><span><i style="background:#3a4458"></i>«склеить жалобы по дому»</span></div>
@@ -291,11 +381,11 @@
         <span class="muted" style="font-size: 28px;">Ложных склеек разных домов: <b style="color: var(--ink)">0</b></span>
       </div>
     </div>
-    <div class="foot"><span>1200 смоделированных случаев · данные синтетические · все цифры в окне «Качество»</span><span class="mono">6 / 7</span></div>
+    <div class="foot"><span>1200 смоделированных случаев · данные синтетические · все цифры в окне «Качество»</span><span class="mono">9 / 10</span></div>
     <aside class="notes">Меряем честно. В симуляторе нужную службу система называет в девяноста семи процентах, против восьмидесяти восьми у склейки по дому. Ложных тревог ЦТП вчетверо меньше. Данные синтетические — мы это не прячем.</aside>
   </section>
 
-  <!-- 7 · 2:40–3:00 · Внедрение и финал -->
+  <!-- 10 · 2:47–3:00 · Внедрение и финал -->
   <section class="slide">
     <span class="kicker">Внедрение в Атырау</span>
     <h2>Пилот на одной ЦТП за две недели отопительного сезона</h2>
@@ -305,10 +395,54 @@
       <div class="card"><span class="n">3 · метрика</span><p><b>Время до выезда</b> нужной бригады</p></div>
     </div>
     <div class="final">
-      <h2>ЖылуТап: правильная бригада <span class="accent">с первого раза</span></h2>
+      <h2>Jilu.ai: правильная бригада <span class="accent">с первого раза</span></h2>
+      <span class="team">Go Beyond · Мади, Улан, Тимур</span>
     </div>
-    <div class="foot"><span>Спасибо! Готовы к вопросам</span><span class="mono">7 / 7</span></div>
-    <aside class="notes">ЖылуТап встаёт после 109 как модуль разбора. Нужны паспорта домов от теплосети. Пилот — одна ЦТП, две недели сезона, меряем время до выезда нужной бригады. ЖылуТап: правильная бригада с первого раза. Спасибо!</aside>
+    <div class="foot"><span>Спасибо! Готовы к вопросам</span><span class="mono">10 / 10</span></div>
+    <aside class="notes">Внедрение: модуль после 109, паспорта домов от теплосети, пилот на одной ЦТП две недели, меряем время до выезда нужной бригады. Jilu.ai — правильная бригада с первого раза. Спасибо!</aside>
+  </section>
+
+  <!-- Приложение для вопросов (после «Спасибо», в 3 минуты не входит) -->
+  <section class="slide">
+    <span class="kicker">Для вопросов · отличия</span>
+    <h2>Склеить жалобы умеют многие. Мы говорим, где поломка и кого отправить</h2>
+    <table class="cmp">
+      <tr><th>Типичный подход</th><th>Что делает</th><th>Jilu.ai</th></tr>
+      <tr><td>Контакт-центр 109, e-Otinish</td><td>каждое обращение — отдельная заявка</td><td>60 жалоб → 7 инцидентов</td></tr>
+      <tr><td>CRM и хелпдески</td><td>считают и распределяют заявки</td><td><b>уровень поломки</b> и <b>нужная бригада</b></td></tr>
+      <tr><td>«Склеить по дому»</td><td>одна куча на адрес</td><td>стояк ≠ ЦТП: 88% против 66%</td></tr>
+      <tr><td>Классификатор-«чёрный ящик»</td><td>категория без объяснений</td><td>вероятности и каждый шаг вывода</td></tr>
+      <tr><td>Только входящие жалобы</td><td>видят тех, кто написал</td><td><b>молчащие дома</b> и кому позвонить</td></tr>
+      <tr><td>Один язык, шаблоны</td><td>ломаются на казахском и опечатках</td><td>RU, KZ, смесь, латиница, «сорок семь»</td></tr>
+    </table>
+    <div class="foot"><span>Внутренности конкретных систем мы не проверяли — это типичные подходы</span><span class="mono">A1</span></div>
+    <aside class="notes">Если спросят про конкурентов: склеить похожие жалобы умеют многие, а мы говорим, где поломка в сети и какую бригаду отправить, и видим молчащие дома.</aside>
+  </section>
+
+  <section class="slide">
+    <span class="kicker">Для вопросов · технологии</span>
+    <h2>Что внутри и где работает ИИ</h2>
+    <div class="tech">
+      <div class="card"><h3>ИИ (Groq)</h3><p>gpt-oss-120b, ответ строго по JSON-схеме. Разбор жалоб RU/KZ, понимание ответов жителей, ИИ-оппонент, разбор чата дома. Запасные модели при лимите</p></div>
+      <div class="card"><h3>Диагноз</h3><p>Наивный байес по рисунку холодных квартир, симптомам, соседним домам, обзвону и ответам жителей. Вопрос жителю — по максимуму прироста информации</p></div>
+      <div class="card"><h3>Платформа</h3><p>Node.js, без фреймворков. Кабинеты жителя и директора, вход по ролям, пароли scrypt. Карта OpenStreetMap. SVG-рентген дома</p></div>
+      <div class="card"><h3>Надёжность</h3><p>Гибрид: номера и симптомы страхуют правила. Без сети работают правила, интерфейс пишет «правила», а не «ИИ». Инъекции уходят на проверку</p></div>
+    </div>
+    <div class="foot"><span>Код: GitHub, репозиторий команды</span><span class="mono">A2</span></div>
+    <aside class="notes">Если спросят про технологии: языковая модель на Groq с JSON-схемой, байесовский диагноз, Node.js без фреймворков, гибрид с правилами и офлайн-режим.</aside>
+  </section>
+
+  <section class="slide">
+    <span class="kicker">Для вопросов · данные и ограничения</span>
+    <h2>Данные синтетические&nbsp;— и мы это не прячем</h2>
+    <div class="tech">
+      <div class="card"><h3>Данные</h3><p>44 вымышленных дома на 6 ЦТП, 60 жалоб по сценариям, чат дома, 39 трудных примеров. Телефоны вида +7 000…, персональных данных нет</p></div>
+      <div class="card"><h3>Проверка</h3><p>Симулятор 1200 аварий, сравнение со «склейкой по дому», устойчивость к искажению параметров. Все цифры — в окне «Качество»</p></div>
+      <div class="card"><h3>Ограничения</h3><p>Вероятности — экспертные оценки, нужна калибровка на решениях диспетчеров. Справочник домов Атырау не подтверждён. Голос пока вводит оператор</p></div>
+      <div class="card"><h3>Дальше</h3><p>Пилот на одной ЦТП, паспорта домов от теплосети, распознавание речи (Whisper), калибровка по разметке «Разделить / Оставить»</p></div>
+    </div>
+    <div class="foot"><span></span><span class="mono">A3</span></div>
+    <aside class="notes">Если спросят про данные: всё синтетическое, мы это говорим прямо. Ограничения — экспертные вероятности и неподтверждённый справочник домов. Следующий шаг — пилот.</aside>
   </section>
 
 </main>

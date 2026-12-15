@@ -1521,5 +1521,86 @@
   "vulnerable": false,
   "indoor_temp": null,
   "whole_building": false
+ },
+ "68c435bcc4b3af8e8ff9ab164e5830e402d2dffa": {
+  "lang": "ru",
+  "category": "heating",
+  "street": null,
+  "street_raw": "Сатпеаева",
+  "house": null,
+  "apartment": 40,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Холодно в квартире",
+  "missing": [
+   "address"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "b09e48186359e9b327b0cf641c8b5cea3b2a9a18": {
+  "lang": "ru",
+  "category": "heating",
+  "street": null,
+  "street_raw": "Сатпеаева",
+  "house": "12а",
+  "apartment": 40,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "холодно в квартире",
+  "missing": [
+   "address"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "0ee85b675dd1e0ce13467e184fa378e9d682c118": {
+  "lang": "ru",
+  "category": "leak",
+  "street": "Абая",
+  "street_raw": "ул. Абая",
+  "house": "3",
+  "apartment": 39,
+  "floor": 3,
+  "entrance": 3,
+  "symptoms": [
+   "leak"
+  ],
+  "onset": null,
+  "summary_ru": "Течет вода, капает, холодно",
+  "missing": [],
+  "vulnerable": true,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "417ccecc8d04e95eabc758f3250b4d0e1d9cccdc": {
+  "lang": "ru",
+  "category": "leak",
+  "street": "Сатпаева",
+  "street_raw": "Сатпаева",
+  "house": "16",
+  "apartment": 53,
+  "floor": 4,
+  "entrance": 3,
+  "symptoms": [
+   "leak",
+   "no_hot_water"
+  ],
+  "onset": null,
+  "summary_ru": "Нет горячей воды, дети, пожилые",
+  "missing": [],
+  "vulnerable": true,
+  "indoor_temp": null,
+  "whole_building": false
  }
 }
