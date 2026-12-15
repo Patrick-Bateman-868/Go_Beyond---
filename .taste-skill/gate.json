@@ -75,6 +75,14 @@
    "decision": "allow",
    "reason": "the user ended this build (gate.mjs --done); stop allowed",
    "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T11:47:45.115Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "the user ended this build (gate.mjs --done); stop allowed",
+   "stopHookActive": false
   }
  ],
  "max": 3,
