@@ -1,0 +1,88 @@
+/* ЖылуТап — токены.
+   Нейтрали: холодный серо-голубой (hue 250), как сталь труб и штукатурка панельных домов.
+   Акцент: приглушённая сталь-синий. Он нарочно не красный и не зелёный,
+   чтобы не спорить со статусами «есть жалоба» / «нет жалоб».
+   Светлая и тёмная темы считаются отдельно, тёмная не инверсия. */
+
+:root {
+  color-scheme: light dark;
+
+  --font: "Onest", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Поверхности */
+  --bg:        light-dark(oklch(0.975 0.004 240), oklch(0.170 0.010 250));
+  --surface:   light-dark(oklch(0.995 0.002 240), oklch(0.215 0.012 250));
+  --surface-2: light-dark(oklch(0.955 0.006 240), oklch(0.245 0.013 250));
+  --side:      light-dark(oklch(0.955 0.006 240), oklch(0.195 0.011 250));
+  --line:      light-dark(oklch(0.895 0.008 245), oklch(0.320 0.013 250));
+  --line-strong: light-dark(oklch(0.800 0.010 245), oklch(0.420 0.014 250));
+
+  /* Текст */
+  --ink:   light-dark(oklch(0.250 0.015 250), oklch(0.930 0.008 250));
+  --muted: light-dark(oklch(0.470 0.015 250), oklch(0.800 0.012 250));
+
+  /* Акцент */
+  --accent:     light-dark(oklch(0.460 0.115 250), oklch(0.760 0.105 250));
+  --accent-ink: light-dark(oklch(0.990 0.005 250), oklch(0.180 0.030 250));
+  --accent-soft: color-mix(in oklch, var(--accent) 11%, var(--surface));
+  --accent-bar: light-dark(oklch(0.620 0.120 250), oklch(0.640 0.110 250));
+  --focus: var(--accent);
+
+  /* Статус: нет жалоб */
+  --ok-fill: light-dark(oklch(0.950 0.045 150), oklch(0.300 0.055 150));
+  --ok-line: light-dark(oklch(0.600 0.125 150), oklch(0.620 0.110 150));
+  --ok-ink:  light-dark(oklch(0.380 0.104 150), oklch(0.880 0.080 150));
+
+  /* Статус: есть жалоба */
+  --alert:      light-dark(oklch(0.540 0.188 25), oklch(0.580 0.185 25));
+  --alert-ink:  light-dark(oklch(0.990 0 0),     oklch(0.990 0 0));
+  --alert-text: light-dark(oklch(0.460 0.182 25), oklch(0.800 0.120 25));
+  --alert-soft: light-dark(oklch(0.950 0.028 25), oklch(0.290 0.060 25));
+
+  /* Трубы на схеме */
+  --pipe: light-dark(oklch(0.860 0.010 245), oklch(0.350 0.013 250));
+
+  /* Рентген подъезда: «негатоскоп», одинаковый в обеих темах.
+     Дом рисуется спектральными голубыми линиями сквозь полупрозрачное стекло. */
+  --x-bg-1: oklch(0.270 0.035 245);
+  --x-bg-2: oklch(0.170 0.030 250);
+  --x-frame: oklch(0.350 0.030 245);
+  --x-grid: oklch(0.80 0.05 220 / 0.07);
+  --x-line: oklch(0.82 0.07 215 / 0.78);
+  --x-line-mid: oklch(0.82 0.07 215 / 0.42);
+  --x-line-faint: oklch(0.82 0.07 215 / 0.17);
+  --x-glass-hi: oklch(0.82 0.07 215 / 0.10);
+  --x-glass-lo: oklch(0.82 0.07 215 / 0.03);
+  --x-glass-win: oklch(0.88 0.06 215 / 0.10);
+  --x-side-hi: oklch(0.82 0.07 215 / 0.12);
+  --x-side-lo: oklch(0.82 0.07 215 / 0.04);
+  --x-roof-hi: oklch(0.82 0.07 215 / 0.16);
+  --x-roof-lo: oklch(0.82 0.07 215 / 0.06);
+  --x-plinth: oklch(0.82 0.07 215 / 0.10);
+  --x-basement: oklch(0.22 0.030 245 / 0.85);
+  --x-node: oklch(0.30 0.040 230);
+  --x-text: oklch(0.93 0.020 220);
+  --x-muted: oklch(0.80 0.035 225);
+  --x-flow: oklch(0.84 0.110 205);
+  --x-ok: oklch(0.80 0.150 155);
+  --x-ok-fill: oklch(0.80 0.150 155 / 0.13);
+  --x-ok-line: oklch(0.80 0.150 155 / 0.55);
+  --x-ok-ink: oklch(0.88 0.120 155);
+  --x-alert: oklch(0.66 0.200 25);
+  --x-alert-hi: oklch(0.58 0.200 25);
+  --x-alert-lo: oklch(0.46 0.170 25);
+  --x-alert-text: oklch(0.80 0.130 25);
+  --x-amber: oklch(0.86 0.130 80);
+
+  /* Размеры и ритм (шаг 4px) */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+
+  --shadow-pop: 0 1px 2px oklch(0.2 0.02 250 / 0.12), 0 12px 32px oklch(0.2 0.02 250 / 0.18);
+}
+
+.theme-dark  { color-scheme: dark; }
+.theme-light { color-scheme: light; }
