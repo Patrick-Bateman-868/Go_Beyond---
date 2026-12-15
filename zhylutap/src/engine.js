@@ -26,8 +26,46 @@ export function matchBuilding(ext, ref) {
   return ref.buildings.find((b) => b.street === st.street.id && b.house === String(ext.house).trim()) || null;
 }
 
+// ---------- «временный дом»: адрес разобран, а в справочнике такого дома нет ----------
+// Жалобы склеиваются по нормализованной улице и номеру дома. Фасад не рисуется (нет паспорта дома),
+// ЦТП неизвестна. «Сатпаева 12а» при наличии в справочнике только «Сатпаева 12» станет отдельным временным
+// домом: ложная склейка двух домов хуже дубля.
+const KZ2RU = { ә: "а", ғ: "г", қ: "к", ң: "н", ө: "о", ұ: "у", ү: "у", һ: "х", і: "и" };
+export function streetKey(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[әғқңөұүһі]/g, (c) => KZ2RU[c])
+    .replace(/^(ул\.?|улица)\s*/, "")
+    .replace(/\s*(кошеси|к-си)$/, "")
+    .replace(/(ова|ева|ина|ына)$/, (m) => m.slice(0, -1))
+    .replace(/[^а-яa-z0-9]+/g, "");
+}
+export function tempBuildingFor(ext, ref) {
+  if (!ext || !ext.house || !(ext.street || ext.street_raw)) return null;
+  if (!["heating", "leak"].includes(ext.category)) return null;
+  const known = ext.street ? findStreet(ext.street, ref.streets) : null;
+  const name = known ? known.street.ru : String(ext.street_raw).trim();
+  const label = name.charAt(0).toUpperCase() + name.slice(1);
+  const house = String(ext.house).trim().toLowerCase();
+  return {
+    id: `tmp:${known ? known.street.id : streetKey(name)}:${house}`,
+    street: known ? known.street.id : null,
+    house,
+    label_ru: `${known ? "ул. " : ""}${label}, ${house}`,
+    label_kz: `${label}, ${house}`,
+    ctp: "ЦТП не известна",
+    entrances: 0, floors: 0, apts_per_floor: 0, apartments: 0,
+    propensity: 0.2,
+    temp: true,
+    temp_note: known
+      ? `Улица ${known.street.ru} есть в справочнике, а дома ${house} нет. Проверьте номер, литеру или корпус.`
+      : `Улицы «${label}» нет в справочнике. Жалобы склеены по адресу, паспорта дома нет: схема не строится.`,
+  };
+}
+
 export function aptPosition(b, apt) {
-  if (!b || !apt || apt < 1 || apt > b.apartments) return null;
+  if (!b || b.temp || !apt || apt < 1 || apt > b.apartments) return null;
   const perEntr = b.floors * b.apts_per_floor;
   const entrance = Math.floor((apt - 1) / perEntr) + 1;
   const within = (apt - 1) % perEntr;
@@ -63,8 +101,13 @@ export function compute(raw, ref, P = DEFAULT_PARAMS) {
   const callbacks = raw.callbacks || {};
   const resolutions = raw.resolutions || [];
   const B = Object.fromEntries(ref.buildings.map((b) => [b.id, b]));
+  const T = {}; // временные дома этого состояния
   const msgs = raw.messages.map((m) => {
-    const b = m.ext ? matchBuilding(m.ext, ref) || (m.forceBuilding ? B[m.forceBuilding] : null) : null;
+    let b = m.ext ? matchBuilding(m.ext, ref) || (m.forceBuilding ? B[m.forceBuilding] : null) : null;
+    if (!b && m.ext) {
+      const t = tempBuildingFor(m.ext, ref);
+      if (t) b = T[t.id] ||= B[t.id] = t;
+    }
     const out = { ...m, building: b ? b.id : null };
     if (b) {
       const r = [...resolutions].reverse().find((r) => inScope(r, b) && m.ts <= r.ts);
@@ -104,8 +147,12 @@ export function compute(raw, ref, P = DEFAULT_PARAMS) {
       h.links.push({ msg: m.id, why, total: 9.0 });
       h.messages.push(m.id);
     } else {
-      const key = `${m.building}#?${m.id}`;
-      households[key] = { key, building: m.building, apartment: null, messages: [m.id], phones: new Set(m.phone ? [m.phone] : []), links: [] };
+      // без номера квартиры: повторы с одного телефона — один житель, а не несколько квартир
+      const key = m.phone ? `${m.building}#?tel:${m.phone}` : `${m.building}#?${m.id}`;
+      if (households[key]) {
+        households[key].links.push({ msg: m.id, why: [{ field: "адрес", w: 3.0, note: "тот же дом" }, { field: "телефон", w: 6.0, note: "тот же номер" }], total: 9.0 });
+        households[key].messages.push(m.id);
+      } else households[key] = { key, building: m.building, apartment: null, messages: [m.id], phones: new Set(m.phone ? [m.phone] : []), links: [] };
     }
   }
   const M = Object.fromEntries(msgs.map((m) => [m.id, m]));
@@ -115,12 +162,18 @@ export function compute(raw, ref, P = DEFAULT_PARAMS) {
     h.categories = [...new Set(exts.map((e) => e.category))];
     h.cold = h.symptoms.some((s) => COLD_SYMPTOMS.has(s));
     h.leak = h.categories.includes("leak");
-    h.whole_building = exts.some((e) => e.whole_building);
+    // «во всём доме холодно»: от председателя ОСИ при обзвоне (диспетчер) или из текста жителя — разный вес
+    h.whole_building = h.messages.some((id) => M[id].ext?.whole_building && M[id].ext_source === "dispatcher");
+    h.whole_building_text = h.messages.some((id) => M[id].ext?.whole_building && M[id].ext_source !== "dispatcher");
+    h.entrance = exts.map((e) => e.entrance).find((x) => x != null) ?? null;
+    h.floor = exts.map((e) => e.floor).find((x) => x != null) ?? null;
     h.vulnerable = exts.some((e) => e.vulnerable);
     const temps = exts.map((e) => e.indoor_temp).filter((x) => typeof x === "number");
     h.indoor_temp = temps.length ? Math.min(...temps) : null;
     h.hw = h.symptoms.includes("no_hot_water") ? "gone" : h.symptoms.includes("hot_water_ok") ? "ok" : null;
     h.pos = h.apartment ? aptPosition(B[h.building], h.apartment) : null;
+    // ни номера квартиры, ни телефона: неизвестно, тот же это житель или другой — считаем отдельно
+    h.unnumbered = !h.apartment && h.phones.size === 0;
     h.phones = [...h.phones];
     h.split = raw.splits.includes(h.key);
     const first = M[h.messages[0]];
@@ -147,7 +200,7 @@ export function compute(raw, ref, P = DEFAULT_PARAMS) {
   // дом «целиком холодный» — кандидат на аварию выше по сети
   const wideByCtp = {};
   for (const inc of Object.values(incidents)) {
-    if (inc.split_from) continue;
+    if (inc.split_from || B[inc.building].temp) continue;
     const p = inc.local.posterior;
     const wide = (p.ITP + p.CTP >= P.ctp.wide && inc.local.n_cold >= 1) || callbacks[inc.building] === "cold";
     inc.wide = wide;
@@ -193,10 +246,14 @@ export function compute(raw, ref, P = DEFAULT_PARAMS) {
   // --- финальная диагностика с учётом соседей по ЦТП ---
   for (const inc of Object.values(incidents)) {
     const b = B[inc.building];
-    const nbWide = (wideByCtp[b.ctp] || []).filter((id) => id !== inc.building).length;
-    const ctpConfirmed = raw.notices.some((n) => n.type === "ctp" && n.ctp === b.ctp);
-    const nbWarm = ctps[b.ctp].warm.length;
-    inc.dx = diagnose(inc, households, b, raw.answers[inc.id] || {}, { nbWide, nbWarm, ctpConfirmed, ctp: b.ctp, reopened: inc.reopened }, P, QS);
+    let nb = null;
+    if (!b.temp) {
+      const nbWide = (wideByCtp[b.ctp] || []).filter((id) => id !== inc.building).length;
+      const ctpConfirmed = raw.notices.some((n) => n.type === "ctp" && n.ctp === b.ctp);
+      const nbWarm = ctps[b.ctp].warm.length;
+      nb = { nbWide, nbWarm, ctpConfirmed, ctp: b.ctp, reopened: inc.reopened };
+    }
+    inc.dx = diagnose(inc, households, b, raw.answers[inc.id] || {}, nb, P, QS);
     inc.challenge = challengeRules(inc, households, M, raw.kept);
     if (raw.llmChallenges[inc.id] && !raw.kept.includes(raw.llmChallenges[inc.id].household)) inc.challenge_llm = raw.llmChallenges[inc.id];
     inc.confirmed = raw.notices.some((n) => (n.type === "building" && n.building === inc.building && !inc.split_from) || (n.type === "ctp" && n.ctp === b.ctp && !inc.split_from));
@@ -210,7 +267,7 @@ export function compute(raw, ref, P = DEFAULT_PARAMS) {
     const cat = m.ext?.category;
     if (cat === "chatter") m.status = "ignored";
     else if (cat === "gas") m.status = "urgent_other";
-    else if (cat === "other") m.status = "not_heating";
+    else if (cat === "other") m.status = m.ext.review ? "needs_review" : "not_heating";
     else if (!m.building) m.status = "needs_address";
     else if (m.resolved_by) m.status = "resolved";
     if (m.status !== "queued") continue;
@@ -230,15 +287,18 @@ export function compute(raw, ref, P = DEFAULT_PARAMS) {
 
   const counts = {
     messages: msgs.length,
-    households: Object.values(households).filter((h) => h.categories.some((c) => c === "heating" || c === "leak")).length,
+    households: Object.values(households).filter((h) => !h.unnumbered && h.categories.some((c) => c === "heating" || c === "leak")).length,
+    households_unnumbered: Object.values(households).filter((h) => h.unnumbered && h.categories.some((c) => c === "heating" || c === "leak")).length,
     incidents: Object.keys(incidents).length,
     queue: msgs.filter((m) => !["absorbed", "ignored", "resolved"].includes(m.status)).length,
     resolved: msgs.filter((m) => m.status === "resolved").length,
     absorbed: msgs.filter((m) => m.status === "absorbed").length,
     needs_address: msgs.filter((m) => m.status === "needs_address").length,
+    needs_review: msgs.filter((m) => m.status === "needs_review").length,
+    temp_buildings: Object.keys(T).length,
   };
   for (const h of Object.values(households)) delete h.phones;
-  return { messages: msgs, households, incidents, ctps, counts, notices: raw.notices, resolutions, callbacks };
+  return { messages: msgs, households, incidents, ctps, counts, notices: raw.notices, resolutions, callbacks, temp_buildings: Object.values(T) };
 }
 
 function inScope(r, b) {
@@ -322,10 +382,25 @@ function diagnose(inc, households, b, answers, nb, P, QS) {
       if (topOnly) push("Холодно в основном на верхних этажах — похоже на нехватку давления", L.top_only);
     }
   } else if (coldHs.length) {
-    push("Номера квартир неизвестны — узор на фасаде не построить", [1, 1, 1, 1]);
+    // Номеров квартир нет: узор не построить, но число жалоб и подъезды/этажи из текста — тоже свидетельство.
+    // Пять жалоб из одного дома — это не «одна квартира».
+    const k = coldHs.length;
+    const known = coldHs.filter((h) => h.apartment).length;
+    const ents = new Set(coldHs.map((h) => h.entrance).filter((x) => x != null));
+    const floors = new Set(coldHs.map((h) => h.floor).filter((x) => x != null));
+    if (b.temp && known) {
+      // дом вне справочника: номера квартир есть, а паспорта (подъезды × этажи) нет — считаем квартиры
+      const lbl = `${known} ${known === 1 ? "квартира" : known < 5 ? "квартиры" : "квартир"} в доме вне справочника — паспорта нет, узор не построить`;
+      push(lbl, known >= 3 ? L.unknown_many : known === 2 ? L.unknown_two : L.single);
+    } else if (ents.size >= 2) push(`Из текста: холодно в разных подъездах (${[...ents].sort().join(", ")}) — это уровень всего дома`, k >= 3 ? L.spread_many : L.spread_two);
+    else if (ents.size === 1 && floors.size >= 2) push(`Из текста: подъезд ${[...ents][0]}, разные этажи (${[...floors].sort((a, b) => a - b).join(", ")}) — стояк или узел`, L.entrance_floors);
+    else if (k >= 3) push(`${k} жалоб из дома без номеров квартир — на одну квартиру не похоже`, L.unknown_many);
+    else if (k === 2) push("Две жалобы из дома без номеров квартир", L.unknown_two);
+    else push("Номер квартиры неизвестен — узор на фасаде не построить", [1, 1, 1, 1]);
   }
 
   if (hs.some((h) => h.whole_building)) push("Председатель ОСИ по телефону: холодно во всём доме", L.osi_whole_building);
+  else if (hs.some((h) => h.whole_building_text)) push("Житель пишет: холодно во всём доме", L.resident_whole_building);
 
   // 2) симптомы из сообщений = уже известные ответы на вопросы
   const known = { ...answers };
@@ -393,6 +468,9 @@ function diagnose(inc, households, b, answers, nb, P, QS) {
     top_only: topOnly,
     n_cold: coldHs.length,
     cells,
+    // данных мало: квартир без номера больше, чем с номером, или номеров нет совсем
+    need_apartments: !b.temp && coldHs.length > 0 && cells.length < coldHs.length / 2,
+    temp_building: !!b.temp,
     question: kind === "heating" ? question : null,
     question_alternatives: cands.slice(1, 3),
     action,

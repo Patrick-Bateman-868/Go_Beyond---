@@ -10,12 +10,14 @@ const RU_WORDS = /(?<![а-яёәғқңөұүһіa-z])(нет|батаре|хол
 const SYM = {
   cold_radiators: [/[хx][оа]лодн/i, /ледян/i, /колотун/i, /как л[её]д/i, /не гре(ет|ют)/i, /жылу берілме/i, /жылу берілмей/i, /нет тепла/i, /нет отоплен/i, /отоплени[яе]? нет/i, /отаплени/i, /суық/i, /салқын/i, /жылу жоқ/i, /жылымайды/i, /тоңып/i, /мерзн/i, /мёрзн/i, /холод/i,
     // латиница: «suyk», «jylu jok», «holodno», «batarei holodnye»
-    /(?<![a-z])su[iyı][kq](?![a-z])/i, /(?<![a-z])salq[iy]n|salkyn/i, /(?<![a-z])[jz]h?ylu\s*[jz]h?o[kq](?![a-z])/i, /(?<![a-z])k?holod/i, /net\s+tepla/i],
-  weak_heat: [/еле т[её]пл/i, /чуть т[её]пл/i, /чуть жив/i, /еле жив/i, /жылымайды/i],
+    /(?<![a-z])su[iyı][kq](?![a-z])/i, /(?<![a-z])salq[iy]n|salkyn/i, /(?<![a-z])[jz]h?ylu\s*[jz]h?o[kq](?![a-z])/i, /(?<![a-z])k?holod/i, /net\s+tepla/i,
+    // бытовые формулировки: «не топят», «замерзаем», «тепла нет вообще», «батареялар суып қалды»
+    /не\s+топ(ят|ит|ят\S*)/i, /замерза/i, /тепла\s+(вообще\s+|совсем\s+)?нет/i, /нет\s+(вообще\s+|совсем\s+)?тепла/i, /суып/i, /мұздап/i, /тоңамыз|тоңдық/i],
+  weak_heat: [/еле т[её]пл/i, /чуть т[её]пл/i, /чуть жив/i, /еле жив/i, /еле дыш/i, /чуть дыш/i, /жылымайды/i, /әзер жылы/i],
   no_hot_water: [/горяч\S* вод\S* (тоже |также )?нет/i, /нет горяч/i, /горячая вода пропала/i, /горячей воды нет/i, /ыстық су( да)? жоқ/i],
   hot_water_ok: [/горячая вода (при этом )?есть/i, /горячая вода ид[её]т/i, /ыстық су бар/i],
   airlock: [/журчит/i, /булька/i, /верх\S* (горяч|т[её]пл)\S*.{0,12}низ\S* холодн/i, /сверху т[её]пл.{0,10}снизу холодн/i, /жоғарғы жағы жылы/i],
-  leak: [/теч[её]т/i, /теч[ьи]/i, /капает/i, /вода на полу/i, /топит/i, /ағып/i, /прорвал/i, /хлещет/i, /прорыв/i],
+  leak: [/теч[её]т/i, /теч[ьи]/i, /капает/i, /вода на полу/i, /(?<!не\s)топ(ит|ят)(?![а-я])/i, /ағып/i, /прорвал/i, /хлещет/i, /прорыв/i],
   noise: [/гудит/i, /шумит/i, /стучит/i],
 };
 const GAS = [/(?:^|[^а-яёәғқңөұүһі])газ/i, /иіс шығ/i];
@@ -23,6 +25,8 @@ const OTHER = [/лифт/i, /(?<![а-яёәғқңөұүһіa-z])свет(?![а-�
 // уязвимые жители — повышают приоритет (словарь из предметной области, не из тестовых наборов)
 const VULNERABLE = [/реб[её]н/i, /(?<![а-яёәғқңөұүһіa-z])дет(и|ей|ям)(?![а-яёәғқңөұүһіa-z])/i, /младен/i, /грудн/i, /новорожд/i, /пожил/i, /бабушк/i, /дедушк/i, /старик/i, /инвалид/i, /лежач/i, /беремен/i, /(?<![а-яёәғқңөұүһіa-z])бала(?![а-яёәғқңөұүһіa-z])/i, /балалар/i, /нәресте/i, /қарт/i, /егде/i, /мүгедек/i, /жүкті/i, /(?<![а-яёәғқңөұүһі])балам/i,
   /(?<![a-z])(rebenok|rebyonok|deti|detey|babushk|dedushk|pozhil|bala|balalar|invalid)/i];
+// «во всём доме холодно» — свидетельство уровня дома (не одной квартиры)
+const WHOLE_BUILDING = [/во\s+вс[её]м\s+доме/i, /по\s+всему\s+дому/i, /весь\s+дом/i, /у\s+всех\s+в\s+доме/i, /во\s+всех\s+квартирах/i, /бүкіл\s+үй/i, /барлық\s+пәтер/i, /үйдің\s+бәрі/i];
 const CHATTER = [/собрани/i, /ключ/i, /машин/i, /коляск/i, /^👍$/];
 
 export function detectLang(text) {
@@ -49,6 +53,23 @@ export function findStreet(text, streets) {
   return best;
 }
 
+// Улица, которой нет в справочнике: «Жубанова 5, кв 3». Нужна, чтобы такие жалобы всё равно склеились
+// во «временный дом» (engine.js), а не потерялись со статусом «нужен адрес».
+const NOT_STREET = new Set(["добрый", "доброе", "здравствуйте", "здравсвуйте", "здраствуйте", "сәлем", "салем", "привет", "дом", "дома", "квартира", "квартире", "кв", "подъезд", "подъезде", "этаж", "этаже", "улица", "мкр", "город", "атырау", "батарея", "батареи", "часов", "часа", "дней", "дня", "сутки", "суток", "минут", "градусов", "градуса", "человек", "детей", "тоже", "уже", "около", "примерно", "номер", "пәтер", "үй", "үйде", "қабат", "кіреберіс", "сағат", "күн", "күннен", "градус", "плюс", "минус", "всего", "только", "после", "через"]);
+export function guessStreet(text) {
+  const re = /(?:^|[\s,.(«"])(ул\.?\s*|улица\s+|көшесі\s+)?([а-яёәғқңөұүһіa-z][а-яёәғқңөұүһіa-z-]{3,})\s*(?:көшесі|к-сі)?[\s,]*(?:дом|д\.|үй)?\s*№?\s*(\d{1,3})(?:\s*-?\s*([абвг])(?![а-яёәғқңөұүһі]))?(?:\s*\/\s*(\d{1,3}))?(?![\d])(?!\s*-?\s*(?:этаж|қабат|подъезд|кіреберіс|градус|°|час|сағат|минут|дн|күн|сут|чел))/giu;
+  for (const m of text.matchAll(re)) {
+    const word = m[2];
+    const low = word.toLowerCase();
+    if (NOT_STREET.has(low)) continue;
+    const capital = word[0] !== low[0];
+    const looksLikeStreet = /(ова|ева|ёва|ина|ына|ого|ая|ский|ұлы|улы|бая|ова-|ев)$/.test(low);
+    if (!m[1] && !capital && !looksLikeStreet) continue;
+    return { raw: word, house: m[3] + (m[4] || "") + (m[5] ? "/" + m[5] : "") };
+  }
+  return null;
+}
+
 export function extractRules(text, ctx) {
   const { streets, defaultBuilding } = ctx;
   const t = text;
@@ -69,15 +90,21 @@ export function extractRules(text, ctx) {
     indoor_temp: null,
   };
   // температура в квартире: «+13 в комнате», «14 градусов»
-  const tm = t.match(/\+\s?(\d{1,2})(?!\d)(?!\s*(?:кв|этаж|қабат|пәтер))/i) || t.match(/(\d{1,2})\s*(?:градус|°|гр\.)/i);
+  // «+7 701 123 45 67» — телефон, а не +7 °C: после числа не должно идти ещё цифр
+  const tm = t.match(/\+\s?(\d{1,2})(?![\d\s()\-]*\d{2})(?!\s*(?:кв|этаж|қабат|пәтер))/i) || t.match(/(\d{1,2})\s*(?:градус|°|гр\.)/i);
   if (tm && +tm[1] >= 5 && +tm[1] <= 24) out.indoor_temp = +tm[1];
   out.vulnerable = VULNERABLE.some((r) => r.test(t));
+  out.whole_building = WHOLE_BUILDING.some((r) => r.test(t));
   // категория
   const hasHeat = Object.entries(SYM).some(([k, rs]) => k !== "leak" && rs.some((r) => r.test(t))) || (out.indoor_temp !== null && out.indoor_temp <= 18);
   if (GAS.some((r) => r.test(t))) out.category = "gas";
   else if (SYM.leak.some((r) => r.test(t))) out.category = "leak";
   else if (!hasHeat && OTHER.some((r) => r.test(t))) out.category = "other";
-  else if (!hasHeat) out.category = defaultBuilding ? "chatter" : "other";
+  else if (!hasHeat) {
+    out.category = defaultBuilding ? "chatter" : "other";
+    // ни слова про отопление и ни слова про другое (лифт, свет): правила не уверены — пусть посмотрит диспетчер
+    if (!defaultBuilding) out.review = true;
+  }
   if (defaultBuilding && CHATTER.some((r) => r.test(t)) && !hasHeat) out.category = "chatter";
 
   // симптомы
@@ -115,8 +142,14 @@ export function extractRules(text, ctx) {
       if (h) out.house = h[1];
     }
   } else {
-    const m = norm(t).match(/(?:дом|д\.)\s*(\d{1,3})/);
-    if (m) out.house = m[1];
+    const g = defaultBuilding ? null : guessStreet(t);
+    if (g) {
+      out.street_raw = g.raw;
+      out.house = g.house;
+    } else {
+      const m = norm(t).match(/(?:дом|д\.)\s*(\d{1,3})/);
+      if (m) out.house = m[1];
+    }
   }
   if (!out.street && defaultBuilding) {
     out.street = defaultBuilding.streetRu;
@@ -154,7 +187,7 @@ export function extractRules(text, ctx) {
   const on = t.match(/(с ночи|со вчерашнего вечера|с утра|с самого утра|уже второй день|второй день|с \d+ часов ночи|түннен бері|кеше кештен бері|таңертеңнен бері|екі күн болды|түнгі сағат \d+-тен бері)/i);
   if (on) out.onset = on[1];
 
-  if (!out.street || !out.house) out.missing.push("address");
+  if (!(out.street || out.street_raw) || !out.house) out.missing.push("address");
   if (out.apartment == null) out.missing.push("apartment");
   const symRu = { cold_radiators: "холодные батареи", weak_heat: "слабо греют", no_hot_water: "нет горячей воды", hot_water_ok: "горячая вода есть", airlock: "признаки воздушной пробки", leak: "течь", noise: "шум" };
   out.summary_ru =

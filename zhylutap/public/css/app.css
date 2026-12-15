@@ -178,6 +178,7 @@ code { font-size: .92em; padding: 1px 5px; border-radius: 4px; background: var(-
 .msg-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
 .st { font-weight: 600; white-space: nowrap; }
 .st-needs_address, .st-urgent_other { color: var(--alert-text); }
+.st-needs_review { color: var(--accent-text); font-weight: 700; }
 .st-absorbed, .st-resolved { color: var(--ok-text); }
 .msg-text { font-size: var(--fs-sm); line-height: 1.45; text-wrap: pretty; overflow-wrap: anywhere; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
@@ -189,6 +190,7 @@ code { font-size: .92em; padding: 1px 5px; border-radius: 4px; background: var(-
 .t-alert { background: var(--alert-soft); color: var(--alert-text); border-color: color-mix(in oklch, var(--alert) 25%, transparent); font-weight: 600; }
 .t-leak { color: var(--leak); }
 .t-hw { color: var(--hw); }
+.t-warn { background: var(--accent-soft); color: var(--accent-text); border-color: color-mix(in oklch, var(--accent) 30%, transparent); font-weight: 600; }
 .t-ok { background: var(--ok-soft); color: var(--ok-text); border-color: color-mix(in oklch, var(--ok) 25%, transparent); }
 .clarify { margin-top: 10px; padding: 10px; border-radius: var(--r-sm); background: var(--accent-soft); border: 1px dashed color-mix(in oklch, var(--accent) 45%, transparent); }
 .clarify p { font-size: var(--fs-xs); color: var(--muted); margin-bottom: 8px; }
@@ -226,6 +228,8 @@ input::placeholder, textarea::placeholder { color: color-mix(in oklch, var(--mut
 .banner-alert .ic { color: var(--alert-text); }
 .banner-ok { background: var(--ok-soft); color: var(--ink); border-left: 3px solid var(--ok); margin-bottom: 12px; }
 .banner-ok .ic { color: var(--ok-text); }
+.banner-warn { background: var(--accent-soft); color: var(--ink); border-left: 3px solid var(--accent); margin-top: 12px; }
+.banner-warn .ic { color: var(--accent-text); }
 .inc-head + .banner { margin: -6px 0 18px; }
 
 .stage-grid { display: grid; gap: 20px; align-items: start; }
@@ -330,6 +334,15 @@ input::placeholder, textarea::placeholder { color: color-mix(in oklch, var(--mut
 .xr-title { display: inline-flex; align-items: center; gap: 6px; color: var(--x-text); font-weight: 700; }
 .xr-title .ic { color: var(--x-flow); }
 .xr-svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* Дом вне справочника: список квартир вместо рентгена */
+.xt-note { margin: 4px 4px 12px; font-size: var(--fs-sm); color: var(--x-text); text-wrap: pretty; }
+.xt-list { display: grid; gap: 6px; margin: 0 4px 4px; }
+.xt-row { display: grid; grid-template-columns: 92px 1fr; gap: 2px 12px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--x-frame); color: var(--x-text); }
+.xt-row[data-state="cold"] { border-color: var(--x-cold); background: oklch(0.75 0.12 220 / 0.10); }
+.xt-row b { font-weight: 700; }
+.xt-st { font-size: var(--fs-xs); color: var(--x-muted); align-self: center; }
+.xt-row q { grid-column: 1 / -1; font-size: var(--fs-sm); color: var(--x-muted); quotes: "«" "»"; }
+.kpi-plus { margin-left: 2px; font-size: 0.6em; font-weight: 600; color: var(--muted); }
 .xr-stage.is-focus .xr-svg { max-height: min(66vh, 600px); margin-inline: auto; }
 /* Переключатель «весь дом / подъезд» на негатоскопе */
 .xr-view { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 4px 10px; }

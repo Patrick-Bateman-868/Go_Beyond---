@@ -28,5 +28,11 @@
  {"text":"Жамбыл 4 үй 8 пәтер жылу жоқ +14","truth":{"building":"B14","apartment":8,"category":"heating","lang":"kk","vulnerable":false}},
  {"text":"Isatay 22 kv 15 holodno, rebenok malenkiy","truth":{"building":"B30","apartment":15,"category":"heating","lang":"ru","vulnerable":true}},
  {"text":"Азаттык 12, 3-подъезд, 5 этаж, суық","truth":{"building":"B22","apartment":null,"category":"heating","lang":"mixed","vulnerable":false}},
- {"text":"Байтурсынова 3 кв 5 холодно с ночи","truth":{"building":"B26","apartment":5,"category":"heating","lang":"ru","vulnerable":false}}
+ {"text":"Байтурсынова 3 кв 5 холодно с ночи","truth":{"building":"B26","apartment":5,"category":"heating","lang":"ru","vulnerable":false}},
+ {"text":"Абая 7 кв 3, не топят","truth":{"building":"B07","apartment":3,"category":"heating","lang":"ru","vulnerable":false}},
+ {"text":"Сатпаева 12 кв 5 замерзаем","truth":{"building":"B01","apartment":5,"category":"heating","lang":"ru","vulnerable":false}},
+ {"text":"Махамбета 15 кв 3 тепла нет вообще","truth":{"building":"B11","apartment":3,"category":"heating","lang":"ru","vulnerable":false}},
+ {"text":"Курмангазы 5, кв 2, батареи еле дышат","truth":{"building":"B18","apartment":2,"category":"heating","lang":"ru","vulnerable":false}},
+ {"text":"Абая 7, 12 пәтер, батареялар суып қалды","truth":{"building":"B07","apartment":12,"category":"heating","lang":"kk","vulnerable":false}},
+ {"text":"Абая 7 кв 12 лифт не работает, звоните +7 701 123 45 67","truth":{"building":"B07","apartment":12,"category":"other","lang":"ru","vulnerable":false}}
 ]

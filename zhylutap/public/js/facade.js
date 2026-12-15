@@ -295,11 +295,27 @@
     return out + '</div>';
   }
 
+  /* Дом вне справочника: паспорта нет, рентген не строится — честный список квартир */
+  function mountTemp(el, inc, S, b, hs) {
+    var items = hs.slice().sort(function (a, c) { return (a.apartment || 9999) - (c.apartment || 9999); }).map(function (h) {
+      var st = cellState(h, inc), last = S.msgById[h.messages[h.messages.length - 1]] || {};
+      var ru = { warm: 'жалоба не про холод', cold: 'нет тепла', leak: 'течь', hw: 'нет горячей воды', split: 'отделена' }[st];
+      return '<li class="xt-row" data-state="' + st + '"><b>' + (h.apartment ? 'кв. ' + h.apartment : 'без номера') + '</b>' +
+        '<span class="xt-st">' + esc(ru) + (h.messages.length > 1 ? ', ' + Z.pl(h.messages.length, Z.F.msg) : '') + '</span>' +
+        '<q lang="' + (h.lang === 'kk' ? 'kk' : 'ru') + '">' + esc(last.text || '') + '</q></li>';
+    }).join('');
+    el.innerHTML = '<div class="xray xr-temp">' +
+      '<div class="xr-head"><span class="xr-title">' + Z.icon('therm', 14) + 'Дом вне справочника</span><span>паспорта дома нет</span></div>' +
+      '<p class="xt-note">' + esc(b.temp_note) + ' Жалобы всё равно склеены в один инцидент по адресу «' + esc(b.label_ru) + '».</p>' +
+      '<ul class="xt-list">' + items + '</ul></div>';
+  }
+
   function mount(el, inc, S, o) {
     o = o || {};
     Z.popover.hide(true);
     var b = S.ref.byId[inc.building];
     var hs = Object.keys(S.households).map(function (k) { return S.households[k]; }).filter(function (h) { return h.building === inc.building; });
+    if (b.temp) { mountTemp(el, inc, S, b, hs); return; }
     var noApt = hs.filter(function (h) { return !h.apartment; }).length;
     var only = chosen[inc.building] != null ? chosen[inc.building] : defaultView(inc, b);
     if (only > b.entrances) only = 0;

@@ -23,7 +23,7 @@ const useLLM = process.argv.includes("--llm");
 
 let exts;
 if (useLLM) {
-  initLLM();
+  await initLLM();
   if (!llmStatus().enabled) {
     console.error(`ИИ недоступен: ${llmStatus().reason}`);
     process.exit(1);

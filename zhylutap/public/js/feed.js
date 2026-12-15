@@ -2,7 +2,7 @@
 (function () {
   var Z = (window.Z = window.Z || {});
   var esc = Z.esc, icon = Z.icon;
-  var STATUS = { queued: 'в очереди', absorbed: 'в аварии', needs_address: 'нужен адрес', urgent_other: 'газ → 104', not_heating: 'не отопление', ignored: 'не жалоба', resolved: 'закрыто ремонтом' };
+  var STATUS = { queued: 'в очереди', absorbed: 'в аварии', needs_address: 'нужен адрес', urgent_other: 'газ → 104', not_heating: 'не отопление', ignored: 'не жалоба', resolved: 'закрыто ремонтом', needs_review: 'проверить вручную' };
   var LANG = { ru: 'рус', kk: 'қаз', mixed: 'қаз+рус' };
 
   Z.incSort = function (a, b) {
@@ -23,7 +23,7 @@
     return '<li><button type="button" class="inc" data-inc="' + esc(inc.id) + '" aria-current="' + (sel ? 'true' : 'false') + '">' +
       Z.pictogram(Z.kindOf(inc)) +
       '<span class="inc-main"><span class="inc-name">' + esc(Z.short(b.label_ru)) + (inc.split_from ? ' <small>отделено</small>' : '') + '</span>' +
-      '<span class="inc-sub">' + Z.pl(inc.households.length, ['кв.', 'кв.', 'кв.']) + ', ' + inc.messages.length + ' сообщ., ' + esc(b.ctp) + '</span>' +
+      '<span class="inc-sub">' + Z.aptCount(inc, S).text + ', ' + inc.messages.length + ' сообщ., ' + esc(b.ctp) + '</span>' +
       (flags.length ? '<span class="flags">' + flags.join('') + '</span>' : '') + '</span>' +
       '<span class="inc-dx" data-kind="' + (heat ? dx.best : 'OTHER') + '"><b>' + esc(label) + '</b>' + (heat ? '<span>' + Z.pct(dx.confidence) + '</span><i class="conf" style="--w:' + (dx.confidence * 100).toFixed(0) + '%"></i>' : '') + '</span>' +
       '</button></li>';
@@ -46,6 +46,7 @@
     if (e.vulnerable) t.push('<span class="tag t-alert">' + icon('child', 12) + 'уязвимые</span>');
     if (typeof e.indoor_temp === 'number') t.push('<span class="tag t-cold">+' + e.indoor_temp + ' °C дома</span>');
     if (b) t.push('<span class="tag t-addr">' + esc(Z.short(b.label_ru)) + (e.apartment ? ', кв. ' + e.apartment : '') + '</span>');
+    if (b && b.temp) t.push('<span class="tag t-warn" title="' + esc(b.temp_note) + '">дом вне справочника</span>');
     else if (e.category === 'heating') t.push('<span class="tag t-alert">адрес не найден</span>');
     (e.symptoms || []).forEach(function (s) {
       if (s === 'hot_water_ok') return;
@@ -63,10 +64,11 @@
     if (m.status === 'needs_address' && e && e.street && e.house)
       q = kk ? e.street + ' ' + e.house + ' үйі анықтамалықта жоқ. Үй нөмірін, литерін немесе корпусын нақтылаңызшы.' : 'Дома «' + e.street + ' ' + e.house + '» нет в справочнике. Уточните номер дома, литеру или корпус.';
     else if (m.status === 'needs_address') q = kk ? 'Мекенжайыңызды нақтылаңызшы: көше, үй, пәтер нөмірі.' : 'Уточните, пожалуйста, адрес: улица, дом, квартира.';
+    else if (m.status === 'needs_review') q = 'Правила не поняли, про что это сообщение. Если про отопление, допишите со слов жителя, что случилось.';
     else if (m.status === 'queued' && m.ext && m.ext.category === 'heating' && !m.ext.whole_building && hh && !hh.apartment) q = kk ? 'Пәтер нөміріңізді жазыңызшы.' : 'Уточните, пожалуйста, номер квартиры.';
     if (!q) return '';
     return '<form class="clarify" data-msg="' + esc(m.id) + '"><p><b>' + esc(q) + '</b> Ответ жителя вводит диспетчер или он приходит в чат.</p>' +
-      '<div class="row"><label class="sr" for="cl-' + esc(m.id) + '">Ответ жителя</label><input id="cl-' + esc(m.id) + '" type="text" autocomplete="off" placeholder="' + (m.status === 'needs_address' ? 'напр. Исатая 22 кв 15' : 'напр. кв 15') + '">' +
+      '<div class="row"><label class="sr" for="cl-' + esc(m.id) + '">Ответ жителя</label><input id="cl-' + esc(m.id) + '" type="text" autocomplete="off" placeholder="' + (m.status === 'needs_address' ? 'напр. Исатая 22 кв 15' : m.status === 'needs_review' ? 'напр. батареи холодные' : 'напр. кв 15') + '">' +
       '<button type="submit" class="btn btn-primary btn-sm">Уточнить</button></div></form>';
   }
 

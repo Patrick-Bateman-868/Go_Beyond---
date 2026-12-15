@@ -40,7 +40,7 @@
     return '<header class="inc-head">' +
       '<div class="inc-title"><p class="kicker">' + esc(b.ctp) + ', первая жалоба в ' + Z.time(inc.first_ts) + (inc.split_from ? ', отделённая' : '') + '</p>' +
       '<h1 id="inc-title" tabindex="-1">' + esc(b.label_ru) + '</h1>' +
-      '<p class="inc-facts"><span lang="kk">' + esc(b.label_kz) + '</span><span><b>' + Z.pl(inc.households.length, Z.F.apt) + '</b> из ' + Z.pl(inc.messages.length, Z.F.msg) + '</span></p>' +
+      '<p class="inc-facts"><span lang="kk">' + esc(b.label_kz) + '</span><span><b>' + (function (c) { return c.n ? Z.pl(c.n, Z.F.apt) + (c.u ? ' +' + c.u + ' без номера' : '') : Z.pl(c.u, ['жалоба', 'жалобы', 'жалоб']) + ' без номера квартиры'; })(Z.aptCount(inc, S)) + '</b> из ' + Z.pl(inc.messages.length, Z.F.msg) + '</span></p>' +
       prioChips(inc.priority) + '</div>' +
       '<div class="inc-actions">' + brief(inc) + act + '</div></header>' + reopened;
   }
@@ -66,6 +66,7 @@
       '<div class="dx-row"><div><p class="kicker">Диагноз ИИ: где сломалось</p><h2 class="dx-title" id="dx-title">' + esc(Z.kindTitle(inc)) + '</h2></div>' +
       '<div class="dx-conf"><b>' + Z.pct(dx.confidence) + '</b>уверенность</div></div>' +
       '<div class="dispatch"><div class="dispatch-who">' + icon('wrench', 18) + esc(dx.action.who) + '</div><p>' + esc(dx.action.text) + '</p></div>' +
+      (dx.need_apartments ? '<p class="banner banner-warn">' + icon('warn', 16) + '<span>Мало данных: у большинства жалоб нет номера квартиры. Вывод сделан по числу жалоб и подъездам из текста. Спросите номер квартиры, тогда появится узор на рентгене.</span></p>' : '') +
       '<h3 class="sec-h">Вероятности по уровням сети, от ЦТП до квартиры</h3>' +
       '<ul class="hyps">' + hyps + '</ul>' +
       (before ? '<p class="hint">Пунктир — вероятности до ответа жителя.</p>' : '') + '</section>';

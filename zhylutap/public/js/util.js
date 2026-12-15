@@ -83,4 +83,10 @@
     btn.innerHTML = '<span class="spin" aria-hidden="true"></span>' + (label ? '<span>' + Z.esc(label) + '</span>' : '');
     return function () { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = old; };
   };
+  /* Квартиры инцидента: сообщения без номера квартиры и без телефона не выдаём за отдельные квартиры */
+  Z.aptCount = function (inc, S) {
+    var n = 0, u = 0;
+    inc.households.forEach(function (k) { var h = S.households[k]; if (h && h.unnumbered) u++; else n++; });
+    return { n: n, u: u, text: n ? Z.pl(n, ['кв.', 'кв.', 'кв.']) + (u ? ' +' + u + ' без номера' : '') : Z.pl(u, ['жалоба', 'жалобы', 'жалоб']) + ' без номера кв.' };
+  };
 })();

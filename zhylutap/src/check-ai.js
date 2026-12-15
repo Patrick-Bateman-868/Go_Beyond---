@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { initLLM, llmStatus, extractBatch, parseAnswer } from "./llm.js";
 
 const ref = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "buildings.json"), "utf8"));
-initLLM();
+await initLLM();
 const s = llmStatus();
 if (!s.enabled) {
   console.error(`ИИ недоступен: ${s.reason}`);

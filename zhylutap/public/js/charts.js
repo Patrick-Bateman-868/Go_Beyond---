@@ -28,7 +28,7 @@
       if (i >= 0 && i < 12) hours[i].n++;
     });
     var crews = byKind.CTP + byKind.ITP + byKind.RISER + byKind.APT;
-    return { messages: S.counts.messages, apartments: S.counts.households, incidents: incs.length, crews: crews, byKind: byKind, langs: langs, hours: hours };
+    return { messages: S.counts.messages, apartments: S.counts.households, unnumbered: S.counts.households_unnumbered || 0, incidents: incs.length, crews: crews, byKind: byKind, langs: langs, hours: hours };
   };
 
   /* Воронка склейки: сообщения → квартиры → инциденты */
@@ -42,7 +42,7 @@
     }
     return '<ol class="funnel" aria-label="Склейка жалоб">' +
       row(s.messages, Z.plural(s.messages, Z.F.msg) + ' жителей', false) +
-      row(s.apartments, Z.plural(s.apartments, Z.F.apt) + ' после склейки повторов', false) +
+      row(s.apartments, Z.plural(s.apartments, Z.F.apt) + ' после склейки повторов' + (s.unnumbered ? ' (и ещё ' + s.unnumbered + ' без номера)' : ''), false) +
       row(s.incidents, Z.plural(s.incidents, Z.F.inc) + ' по домам', false) +
       row(s.crews, Z.plural(s.crews, ['выезд', 'выезда', 'выездов']) + ': авария ЦТП — один выезд на все дома', true) + '</ol>';
   };

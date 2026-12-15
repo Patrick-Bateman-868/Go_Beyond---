@@ -7,7 +7,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { compute, QUESTIONS, HYP_RU, matchBuilding } from "./engine.js";
 import { extractRules, parseAnswerRules } from "./rules.js";
-import { initLLM, llmStatus, extractBatch, parseAnswer, challengeIncident } from "./llm.js";
+import { initLLM, llmStatus, extractBatch, parseAnswer, challengeIncident, FAST, SLOW } from "./llm.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(here, "..");
@@ -32,16 +32,47 @@ const B = Object.fromEntries(ref.buildings.map((b) => [b.id, b]));
 const STREET = Object.fromEntries(ref.streets.map((s) => [s.id, s]));
 const Q = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 
-initLLM();
+await initLLM();
 
 // ---------- кэш ответов модели (чтобы демо не ждало повторных вызовов) ----------
 const CACHE_FILE = path.join(DATA, "llm_cache.json");
-let cache = fs.existsSync(CACHE_FILE) ? JSON.parse(fs.readFileSync(CACHE_FILE, "utf8")) : {};
-const saveCache = () => fs.writeFileSync(CACHE_FILE, JSON.stringify(cache, null, 1));
+// Повреждённый кэш (сервер упал во время записи) не должен мешать запуску: откладываем его в сторону и начинаем заново.
+let cache = {};
+if (fs.existsSync(CACHE_FILE)) {
+  try {
+    cache = JSON.parse(fs.readFileSync(CACHE_FILE, "utf8"));
+  } catch (e) {
+    const bad = `${CACHE_FILE}.broken-${Date.now()}`;
+    fs.renameSync(CACHE_FILE, bad);
+    console.error(`Кэш ИИ повреждён, отложен в ${path.basename(bad)}; начинаю с пустого.`);
+  }
+}
+// запись через временный файл: при падении посередине старый кэш остаётся целым
+const saveCache = () => {
+  const tmp = `${CACHE_FILE}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(cache, null, 1));
+  fs.renameSync(tmp, CACHE_FILE);
+};
+
+// Ограничение вызовов ИИ: каждый стоит денег, а сервер можно открыть в сеть (HOST=0.0.0.0).
+// Сверх лимита запрос разбирается правилами, и это видно в интерфейсе.
+const LLM_PER_MIN = Number(process.env.ZHYLUTAP_LLM_PER_MIN || 30);
+const llmCalls = [];
+function llmBudget() {
+  const now = Date.now();
+  while (llmCalls.length && now - llmCalls[0] > 60_000) llmCalls.shift();
+  if (llmCalls.length >= LLM_PER_MIN) {
+    lastErrors.push(`${new Date().toISOString()} лимит ${LLM_PER_MIN} вызовов ИИ в минуту: разобрано правилами`);
+    return false;
+  }
+  llmCalls.push(now);
+  return true;
+}
+const isLocal = (req) => ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req?.socket?.remoteAddress);
 const keyOf = (text, def) => crypto.createHash("sha1").update(`${def ? def.streetRu + " " + def.house + "|" : ""}${text}`).digest("hex");
 
 const lastErrors = [];
-async function extractMany(texts, def = null) {
+async function extractMany(texts, def = null, reqOpts = SLOW) {
   const results = new Array(texts.length).fill(null);
   const miss = [];
   texts.forEach((t, i) => {
@@ -52,8 +83,9 @@ async function extractMany(texts, def = null) {
   if (miss.length && llmStatus().enabled) {
     for (let s = 0; s < miss.length; s += 15) {
       const part = miss.slice(s, s + 15);
+      if (!llmBudget()) break;
       try {
-        const got = await extractBatch(part.map((i) => texts[i]), ref.streets, def);
+        const got = await extractBatch(part.map((i) => texts[i]), ref.streets, def, reqOpts);
         if (got)
           part.forEach((i, j) => {
             if (got[j]) {
@@ -108,7 +140,8 @@ function view(extra = {}) {
   const msgs = v.messages.map(({ truth, ...m }) => m);
   return {
     llm: { ...llmStatus(), precompute: pre, errors: lastErrors.slice(-3) },
-    ref: { buildings: ref.buildings, streets: ref.streets },
+    // временные дома (адрес разобран, а в справочнике дома нет) приходят вместе со справочником
+    ref: { buildings: [...ref.buildings, ...v.temp_buildings], streets: ref.streets },
     hyp_ru: HYP_RU,
     stream: { pos: st.streamPos, total: STREAM.length },
     chat_sample: { text: CHAT_SAMPLE, building: CHAT_META.building, label: CHAT_META.label },
@@ -118,6 +151,10 @@ function view(extra = {}) {
     ...extra,
   };
 }
+// дом из справочника или временный дом текущего состояния
+function buildingOf(id) {
+  return B[id] || compute(st, ref).temp_buildings.find((b) => b.id === id) || null;
+}
 function event(text) {
   st.events.push({ ts: lastTs(), text });
 }
@@ -125,7 +162,9 @@ function event(text) {
 // ---------- API ----------
 const routes = {
   "GET /api/state": async () => view(),
-  "POST /api/reset": async () => {
+  "POST /api/reset": async (body, req) => {
+    // сброс демо — только с компьютера, где запущен сервер, даже если сервер открыт в сеть
+    if (!isLocal(req)) throw new Error("сброс демо доступен только на компьютере с сервером");
     reset();
     return view();
   },
@@ -140,7 +179,7 @@ const routes = {
   "POST /api/ingest": async (body) => {
     const text = String(body.text || "").trim().slice(0, 1000);
     if (!text) throw new Error("пустое сообщение");
-    const [ex] = await extractMany([text]);
+    const [ex] = await extractMany([text], null, FAST);
     const id = `L${String(st.liveSeq++).padStart(3, "0")}`;
     st.messages.push({ id, ts: addMinutes(lastTs(), 1), channel: String(body.channel || "Живой ввод").slice(0, 40), phone: body.phone ? String(body.phone).slice(0, 30) : null, text, ext: ex.ext, ext_source: ex.source });
     event(`Новая жалоба ${id} (${ex.source === "llm" ? "ИИ" : "правила"})`);
@@ -150,7 +189,7 @@ const routes = {
     const m = st.messages.find((x) => x.id === body.id);
     if (!m) throw new Error("нет сообщения");
     const combined = `${m.text} ${String(body.text || "").trim()}`;
-    const [ex] = await extractMany([combined]);
+    const [ex] = await extractMany([combined], null, FAST);
     m.text_original = m.text_original || m.text;
     m.text = combined;
     m.ext = ex.ext;
@@ -164,7 +203,7 @@ const routes = {
     const before = compute(st, ref).incidents[body.incident]?.dx?.posterior;
     let parsed = null;
     let source = "rules";
-    if (llmStatus().enabled) {
+    if (llmStatus().enabled && llmBudget()) {
       try {
         parsed = await parseAnswer(q.ru, String(body.text || ""));
         if (parsed) source = "llm";
@@ -187,8 +226,9 @@ const routes = {
     const id = `N${++st.seq}`;
     if (body.type === "ctp") st.notices.push({ id, type: "ctp", ctp: body.ctp, label: `Авария ${body.ctp}` });
     else {
-      if (!B[body.building]) throw new Error("нет дома");
-      st.notices.push({ id, type: "building", building: body.building, label: `${B[body.building].label_ru}: ${String(body.label || "подтверждено").slice(0, 60)}` });
+      const bb = buildingOf(body.building);
+      if (!bb) throw new Error("нет дома");
+      st.notices.push({ id, type: "building", building: body.building, label: `${bb.label_ru}: ${String(body.label || "подтверждено").slice(0, 60)}` });
     }
     const absorbed = compute(st, ref).messages.filter((m) => m.absorbed_by === id).length;
     event(`Подтверждено: ${st.notices[st.notices.length - 1].label}. Поглощено сообщений: ${absorbed}`);
@@ -219,7 +259,7 @@ const routes = {
       if (!ref.buildings.some((b) => b.ctp === body.ctp)) throw new Error("нет такой ЦТП");
       r = { id, type: "ctp", ctp: body.ctp, label: `ремонт ${body.ctp}` };
     } else {
-      const b = B[body.building];
+      const b = buildingOf(body.building);
       if (!b) throw new Error("нет дома");
       r = { id, type: "building", building: b.id, label: `ремонт: ${b.label_ru}` };
     }
@@ -247,13 +287,14 @@ const routes = {
     const inc = v.incidents[body.incident];
     if (!inc) throw new Error("нет инцидента");
     if (!llmStatus().enabled) return view({ challenge_result: { source: "rules", note: "ИИ недоступен — показан оппонент на правилах" } });
+    if (!llmBudget()) return view({ challenge_result: { source: "rules", note: "лимит вызовов ИИ в минуту — показан оппонент на правилах" } });
     const items = inc.households
       .filter((k) => !st.kept.includes(k))
       .map((k) => {
         const h = v.households[k];
         return { key: k, apartment: h.apartment, position: h.pos ? `подъезд ${h.pos.entrance}, этаж ${h.pos.floor}, позиция ${h.pos.col + 1}` : "", texts: h.messages.map((id) => v.messages.find((m) => m.id === id).text) };
       });
-    const summary = `${B[inc.building].label_ru}; диагноз: ${HYP_RU[inc.dx.best]} (${Math.round(inc.dx.confidence * 100)}%); ${inc.dx.action.text}`;
+    const summary = `${buildingOf(inc.building).label_ru}; диагноз: ${HYP_RU[inc.dx.best]} (${Math.round(inc.dx.confidence * 100)}%); ${inc.dx.action.text}`;
     try {
       const r = await challengeIncident(summary, items);
       if (r && r.found && r.household && v.households[r.household]) {
@@ -361,7 +402,7 @@ const server = http.createServer(async (req, res) => {
       }
     }
     try {
-      const out = await routes[key](body);
+      const out = await routes[key](body, req);
       res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
       res.end(JSON.stringify(out));
     } catch (e) {

@@ -10,7 +10,9 @@
     Z.$('#kpis').innerHTML =
       '<li><b>' + c.messages + '</b><span>' + Z.plural(c.messages, Z.F.msg) + '</span></li>' +
       '<li aria-hidden="true" class="kpi-arrow">' + icon('chevron', 14) + '</li>' +
-      '<li><b>' + c.households + '</b><span>' + Z.plural(c.households, Z.F.apt) + '</span></li>' +
+      // сообщения без номера квартиры и без телефона — неизвестно, один это житель или разные: отдельный счётчик
+      '<li' + (c.households_unnumbered ? ' title="Ещё ' + c.households_unnumbered + ' сообщ. без номера квартиры и телефона: возможно, это те же жители"' : '') + '><b>' + c.households +
+      (c.households_unnumbered ? '<small class="kpi-plus">+' + c.households_unnumbered + '?</small>' : '') + '</b><span>' + Z.plural(c.households, Z.F.apt) + '</span></li>' +
       '<li aria-hidden="true" class="kpi-arrow">' + icon('chevron', 14) + '</li>' +
       '<li class="kpi-lead"><b>' + incN + '</b><span>' + Z.plural(incN, Z.F.inc) + '</span></li>' +
       '<li class="kpi-sep" aria-hidden="true"></li>' +
