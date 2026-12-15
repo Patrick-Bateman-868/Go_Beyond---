@@ -319,6 +319,11 @@ export function mergeWithRules(llm, text, ctx) {
   if (out.apartment == null && r.apartment != null && typeof out.house === "string" && out.house.includes("/") && r.house && !r.house.includes("/")) {
     out.house = r.house;
   }
+  // Улица от ИИ принимается, только если она точно из справочника («Аба́й» с ударением — нет): иначе берём улицу правил.
+  if (out.street != null && !(ctx.streets || []).some((s) => s.ru === out.street)) {
+    out.street_raw = out.street_raw || out.street;
+    out.street = r.street ?? null;
+  }
   for (const k of ADDR_FIELDS) if (out[k] == null && r[k] != null) out[k] = r[k];
   if (r.review) {
     out.review = true;

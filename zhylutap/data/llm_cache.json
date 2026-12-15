@@ -1195,5 +1195,331 @@
   "vulnerable": false,
   "indoor_temp": 15,
   "whole_building": false
+ },
+ "912b6363dee1db5bf064b494a10b6244c001528f": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Аба́й",
+  "street_raw": "Абай",
+  "house": "7",
+  "apartment": 31,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "түннен бері",
+  "summary_ru": "Нет тепла в квартире",
+  "missing": [],
+  "vulnerable": true,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "248584b32db077b280f45cbc7d320f4280ed0726": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": 12,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Батареи ледяные",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "93c39ada86a3c8ffefba723343c32eab0cf9d36e": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": 47,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": "Түннен бері",
+  "summary_ru": "Холодно с ночи",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "bb6a9fda3ac547f60e98ca8e8ee4b53f418ccba1": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": null,
+  "floor": null,
+  "entrance": 3,
+  "symptoms": [
+   "cold_radiators",
+   "no_hot_water"
+  ],
+  "onset": null,
+  "summary_ru": "Холодно, нет горячей воды",
+  "missing": [
+   "apartment"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "25ec8d82e20fc454eed6c59cd87f6a505de38e80": {
+  "lang": "ru",
+  "category": "other",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": null,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [],
+  "onset": null,
+  "summary_ru": "Ключ от подвала",
+  "missing": [
+   "address",
+   "apartment"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "ea45307e9818a54722a583f2433f66d4626913e7": {
+  "lang": "ru",
+  "category": "chatter",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": 12,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [],
+  "onset": null,
+  "summary_ru": "Вопрос о звонке",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "4e5d33c359bfc1a33ca4cdd754e9b00d8427b1a6": {
+  "lang": "kk",
+  "category": "chatter",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": 47,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [],
+  "onset": null,
+  "summary_ru": "Никто не звонил",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "29cf022ffe409ebddb6ac12672d234d8af5f435f": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": 61,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Пожилой, холодные батареи",
+  "missing": [],
+  "vulnerable": true,
+  "indoor_temp": 15,
+  "whole_building": false
+ },
+ "495fd8294ad9e0b3e4b047362408b62b5c82d679": {
+  "lang": "ru",
+  "category": "other",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": null,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [],
+  "onset": null,
+  "summary_ru": "Мусоровоз не проезжает",
+  "missing": [
+   "address",
+   "apartment"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "f1213738e89c45d864d57c4ac360e2932d24ff63": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": 28,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "no_hot_water"
+  ],
+  "onset": null,
+  "summary_ru": "Нет горячей воды, ребёнок",
+  "missing": [],
+  "vulnerable": true,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "5a786c94e837dde5b0a949fef4c276d6b03e5114": {
+  "lang": "ru",
+  "category": "chatter",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": null,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [],
+  "onset": null,
+  "summary_ru": "Собрание по крыше",
+  "missing": [
+   "address",
+   "apartment"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "5ac61dc30c77e522cae004aeccaccf832fe6619c": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": null,
+  "floor": null,
+  "entrance": 3,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Холодно, вопрос о собрании",
+  "missing": [
+   "apartment"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "89d255ea7ddf0ca631740bf47ef444bf7375e432": {
+  "lang": "kk",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": 5,
+  "floor": 1,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Батарея холодная, 1 этаж",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "b316b3f3208883b3f49402de6abab96d9aac515b": {
+  "lang": "ru",
+  "category": "chatter",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": 12,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [],
+  "onset": null,
+  "summary_ru": "👍",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "8a77ac6d101d5f53e44ea84cbb54604adfa93d00": {
+  "lang": "ru",
+  "category": "chatter",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": null,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [],
+  "onset": null,
+  "summary_ru": "Продажа детской коляски",
+  "missing": [
+   "address",
+   "apartment"
+  ],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "dd60b57bc43f4888f848cdfa06dbca21c6577d48": {
+  "lang": "mixed",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": "Азаттық 12",
+  "house": "12",
+  "apartment": 47,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "Соседний дом тоже холодный",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
+ },
+ "1b042b821330a27c43447da84d6557620548a339": {
+  "lang": "ru",
+  "category": "heating",
+  "street": "Азаттык",
+  "street_raw": null,
+  "house": "14",
+  "apartment": 61,
+  "floor": null,
+  "entrance": null,
+  "symptoms": [
+   "cold_radiators"
+  ],
+  "onset": null,
+  "summary_ru": "нет отопления в квартире",
+  "missing": [],
+  "vulnerable": false,
+  "indoor_temp": null,
+  "whole_building": false
  }
 }
