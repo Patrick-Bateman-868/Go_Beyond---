@@ -17,7 +17,7 @@
   /* Короткий вывод в шапке: виден сразу, даже когда карточка диагноза ниже рентгена */
   function brief(inc) {
     var dx = inc.dx, heat = dx.kind === 'heating';
-    return '<div class="dx-brief">' + Z.pictogram(Z.kindOf(inc)) + '<div><span>Диагноз ИИ</span><b>' + esc(Z.kindTitle(inc)) + (heat ? ' <em>' + Z.pct(dx.confidence) + '</em>' : '') + '</b>' +
+    return '<div class="dx-brief">' + Z.pictogram(Z.kindOf(inc)) + '<div><span>Вероятная причина</span><b>' + esc(Z.kindTitle(inc)) + (heat ? ' <em>' + Z.pct(dx.confidence) + '</em>' : '') + '</b>' +
       '<span>' + esc(dx.action.who) + '</span></div></div>';
   }
 
@@ -48,7 +48,7 @@
   function verdict(inc, S, ans) {
     var dx = inc.dx;
     if (dx.kind !== 'heating') {
-      return '<section class="card verdict" aria-labelledby="dx-title"><p class="kicker">Диагноз ИИ</p>' +
+      return '<section class="card verdict" aria-labelledby="dx-title"><p class="kicker">Вероятная причина</p>' +
         '<h2 class="dx-title" id="dx-title">' + (dx.kind === 'leak' ? 'Течь, не отопление' : 'Нет горячей воды') + '</h2>' +
         '<div class="dispatch"><div class="dispatch-who">' + icon('wrench', 18) + esc(dx.action.who) + '</div><p>' + esc(dx.action.text) + '</p></div></section>';
     }
@@ -63,7 +63,7 @@
         '<span class="hyp-p">' + Z.pct(p) + '</span></li>';
     }).join('');
     return '<section class="card verdict" aria-labelledby="dx-title">' +
-      '<div class="dx-row"><div><p class="kicker">Диагноз ИИ: где сломалось</p><h2 class="dx-title" id="dx-title">' + esc(Z.kindTitle(inc)) + '</h2></div>' +
+      '<div class="dx-row"><div><p class="kicker">Где сломалось: вероятная причина</p><h2 class="dx-title" id="dx-title">' + esc(Z.kindTitle(inc)) + '</h2></div>' +
       '<div class="dx-conf"><b>' + Z.pct(dx.confidence) + '</b>уверенность</div></div>' +
       '<div class="dispatch"><div class="dispatch-who">' + icon('wrench', 18) + esc(dx.action.who) + '</div><p>' + esc(dx.action.text) + '</p></div>' +
       (dx.need_apartments ? '<p class="banner banner-warn">' + icon('warn', 16) + '<span>Мало данных: у большинства жалоб нет номера квартиры. Вывод сделан по числу жалоб и подъездам из текста. Спросите номер квартиры, тогда появится узор на рентгене.</span></p>' : '') +
@@ -89,7 +89,7 @@
       '<h3 class="sec-h" id="ask-title">' + icon('sparkle', 15) + 'Один вопрос жителю</h3>' + done +
       '<p class="ask-q" lang="' + (kk ? 'kk' : 'ru') + '">' + esc(kk ? q.kz : q.ru) + '</p>' +
       '<p class="ask-alt" lang="' + (kk ? 'ru' : 'kk') + '">' + esc(kk ? q.ru : q.kz) + '</p>' +
-      '<p class="ask-why">Выбран вероятностной моделью: убирает ' + String(Math.round(q.gain * 100) / 100).replace('.', ',') + ' бита неопределённости, больше любого из ' + Z.pl(alts, Z.F.q) + '.</p>' +
+      '<p class="ask-why" title="Прирост информации: ' + String(Math.round(q.gain * 100) / 100).replace('.', ',') + ' бит">' + (alts > 1 ? 'Из ' + alts + ' возможных вопросов этот лучше всего отделяет одну причину от другой: ответ сразу покажет, кого отправлять.' : 'Ответ на этот вопрос сразу покажет, кого отправлять.') + '</p>' +
       '<div class="ask-fork"><div><span>Если «да»</span><b>' + esc(Z.KINDS[y].label) + ' ' + Z.pct(q.if_yes[y]) + '</b></div><div><span>Если «нет»</span><b>' + esc(Z.KINDS[nn].label) + ' ' + Z.pct(q.if_no[nn]) + '</b></div></div>' +
       '<form class="ask-form" data-q="' + esc(q.id) + '"><label class="sr" for="ask-text">Ответ жителя своими словами</label>' +
       '<input id="ask-text" type="text" autocomplete="off" placeholder="Ответ жителя своими словами: «иә, жоғарғы қабатта да суық»">' +

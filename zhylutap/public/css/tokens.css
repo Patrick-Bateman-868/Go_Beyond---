@@ -1,105 +1,110 @@
-/* ЖылуТап — токены дизайна.
-   Основа — токены фронтенда команды (сталь, hue 250: трубы и штукатурка панельных домов). Расширены так:
-   · Акцент — латунь (hue 70–80): латунные вентили и задвижки на стояках. Тёплый, но не спорит с «холодом» и «тревогой».
-   · Холод (hue 230–240) — квартира без тепла. Это главный статус продукта, поэтому у него свой цвет, а не красный.
-   · Тревога (hue 25) — только то, что срочно: авария ЦТП, уязвимые жители, повтор после ремонта, газ.
-   · Норма (hue 150) — подтверждено, тепло, сделано.
-   Тёмная тема считается отдельно, не инверсия. Все пары текст/фон проверены (WCAG AA и APCA). */
+/* ЖылуТап — дизайн-система диспетчерской, версия 2.
+   Палитра «Night and sky blue» (раздача taste-skill для software): почти чёрный фон пульта, голубой — только действия и фокус.
+   Смысловые цвета данных отдельно от акцента интерфейса:
+   · лёд (циан, hue ~205)  — квартира без тепла, главный статус продукта;
+   · янтарь (hue ~70)       — тепло идёт, поток в трубах;
+   · коралл (hue ~28)       — срочно: авария ЦТП, уязвимые жители, повтор после ремонта, газ;
+   · зелень (hue ~155)      — подтверждено, сделано.
+   Цифры — DM Mono с табличными цифрами: данные читаются столбцами.
+   По умолчанию тёмная тема (пульт ночью); светлая — кнопкой в шапке. */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  --font: "Onest", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "Instrument Sans", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* Поверхности */
-  --bg:          light-dark(oklch(0.972 0.005 250), oklch(0.165 0.012 255));
-  --surface:     light-dark(oklch(0.995 0.002 250), oklch(0.205 0.014 255));
-  --surface-2:   light-dark(oklch(0.952 0.007 250), oklch(0.245 0.015 255));
-  --rail:        light-dark(oklch(0.960 0.006 250), oklch(0.185 0.013 255));
-  --line:        light-dark(oklch(0.900 0.008 250), oklch(0.300 0.014 255));
-  --line-strong: light-dark(oklch(0.820 0.010 250), oklch(0.400 0.015 255));
+  --bg:          light-dark(#eef0f3, #0a0d14);
+  --surface:     light-dark(#ffffff, #121722);
+  --surface-2:   light-dark(#e6e9ee, #192030);
+  --rail:        light-dark(#f5f6f8, #0d111a);
+  --line:        light-dark(rgb(11 12 14 / .10), rgb(233 237 243 / .08));
+  --line-strong: light-dark(rgb(11 12 14 / .20), rgb(233 237 243 / .17));
 
   /* Текст */
-  --ink:   light-dark(oklch(0.240 0.020 255), oklch(0.930 0.008 250));
-  --muted: light-dark(oklch(0.470 0.018 255), oklch(0.800 0.015 250));
+  --ink:   light-dark(#0b0c0e, #e9edf3);
+  --muted: light-dark(#545a66, #8f98a8);
 
-  /* Акцент: латунь */
-  --accent:      light-dark(oklch(0.470 0.095 70), oklch(0.800 0.110 80));
-  --accent-ink:  light-dark(oklch(0.990 0.010 80), oklch(0.190 0.030 75));
-  --accent-text: light-dark(oklch(0.450 0.100 70), oklch(0.820 0.110 80));
-  --accent-soft: color-mix(in oklch, var(--accent) 12%, var(--surface));
-  --accent-bar:  light-dark(oklch(0.700 0.090 75), oklch(0.600 0.090 75));
-  --focus:       light-dark(oklch(0.470 0.095 70), oklch(0.850 0.110 80));
+  /* Акцент: голубой, только действия, фокус, выбор */
+  --accent:      light-dark(#0b63b0, #5ab9fc);
+  --accent-ink:  light-dark(#ffffff, #07111d);
+  --accent-text: light-dark(#0a5799, #7ec8fd);
+  --accent-soft: color-mix(in srgb, var(--accent) 13%, var(--surface));
+  --accent-bar:  light-dark(#9cc3e6, #2d5f88);
+  --focus:       light-dark(#0b63b0, #8fd0ff);
 
-  /* Холод: квартира без тепла */
-  --cold:      light-dark(oklch(0.560 0.140 240), oklch(0.700 0.120 232));
-  --cold-text: light-dark(oklch(0.460 0.130 240), oklch(0.800 0.100 230));
-  --cold-soft: light-dark(oklch(0.945 0.030 235), oklch(0.290 0.050 240));
+  /* Лёд: квартира без тепла */
+  --cold:      light-dark(#0a8fb0, #5fd8ef);
+  --cold-text: light-dark(#07708a, #8ae4f5);
+  --cold-soft: color-mix(in srgb, var(--cold) 14%, var(--surface));
 
-  /* Тревога */
-  --alert:      light-dark(oklch(0.530 0.190 25), oklch(0.620 0.180 25));
-  --alert-ink:  oklch(0.990 0 0);
-  --alert-text: light-dark(oklch(0.500 0.190 25), oklch(0.800 0.120 25));
-  --alert-soft: light-dark(oklch(0.950 0.028 25), oklch(0.290 0.060 25));
+  /* Коралл: срочно */
+  --alert:      light-dark(#cf3b2b, #ff6f5e);
+  --alert-ink:  #ffffff;
+  --alert-text: light-dark(#b2301f, #ff9a8c);
+  --alert-soft: color-mix(in srgb, var(--alert) 14%, var(--surface));
 
-  /* Норма */
-  --ok:      light-dark(oklch(0.560 0.120 150), oklch(0.700 0.120 150));
-  --ok-text: light-dark(oklch(0.420 0.100 150), oklch(0.800 0.120 150));
-  --ok-soft: light-dark(oklch(0.950 0.040 150), oklch(0.290 0.050 150));
+  /* Зелень: сделано */
+  --ok:      light-dark(#16865a, #4fd39a);
+  --ok-text: light-dark(#0f6e49, #7ee3b6);
+  --ok-soft: color-mix(in srgb, var(--ok) 13%, var(--surface));
 
-  /* Течь (вода) и горячая вода */
-  --leak: light-dark(oklch(0.560 0.100 195), oklch(0.760 0.100 195));
-  --hw:   light-dark(oklch(0.600 0.130 300), oklch(0.760 0.110 300));
+  /* Янтарь: тепло */
+  --heat:      light-dark(#b86b00, #f6b04a);
+  --heat-text: light-dark(#8f5300, #f8c276);
+  --heat-soft: color-mix(in srgb, var(--heat) 13%, var(--surface));
 
-  /* «Тепловой рентген»: тёмный негатоскоп в обеих темах.
-     Тепло в квартире — тусклый янтарь (как на тепловизоре), холод — яркий лёд. */
-  --x-bg-1: oklch(0.255 0.040 252);
-  --x-bg-2: oklch(0.160 0.032 256);
-  --x-frame: oklch(0.340 0.035 250);
-  --x-grid: oklch(0.80 0.05 225 / 0.06);
-  --x-line: oklch(0.82 0.06 225 / 0.70);
-  --x-line-mid: oklch(0.82 0.06 225 / 0.36);
-  --x-line-faint: oklch(0.82 0.06 225 / 0.15);
-  --x-glass-hi: oklch(0.82 0.06 225 / 0.09);
-  --x-glass-lo: oklch(0.82 0.06 225 / 0.02);
-  --x-side-hi: oklch(0.82 0.06 225 / 0.11);
-  --x-side-lo: oklch(0.82 0.06 225 / 0.03);
-  --x-roof-hi: oklch(0.82 0.06 225 / 0.15);
-  --x-roof-lo: oklch(0.82 0.06 225 / 0.05);
-  --x-basement: oklch(0.20 0.030 250 / 0.90);
-  --x-node: oklch(0.29 0.040 240);
-  --x-text: oklch(0.930 0.020 220);
-  --x-muted: oklch(0.780 0.035 230);
-  --x-flow: oklch(0.800 0.140 62);
-  --x-warm-1: oklch(0.560 0.120 58 / 0.40);
-  --x-warm-2: oklch(0.380 0.080 45 / 0.26);
-  --x-warm-line: oklch(0.780 0.120 65 / 0.35);
-  --x-cold: oklch(0.860 0.100 225);
-  --x-cold-hi: oklch(0.900 0.080 220);
-  --x-cold-lo: oklch(0.620 0.150 240);
-  --x-cold-ink: oklch(0.180 0.040 250);
-  --x-leak: oklch(0.780 0.120 195);
-  --x-hw: oklch(0.760 0.120 300);
-  --x-alert: oklch(0.680 0.190 25);
-  --x-alert-text: oklch(0.820 0.120 25);
-  --x-amber: oklch(0.860 0.130 80);
+  /* Течь и горячая вода */
+  --leak: light-dark(#0f7f86, #4cc7cf);
+  --hw:   light-dark(#b0447a, #f08cbc);
 
-  /* Размеры и ритм: шаг 4px, модульная шкала 1.25 */
-  --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 17.5px; --fs-xl: 22px; --fs-2xl: 27px; --fs-3xl: 34px;
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 14px;
-  --r-xl: 18px;
-  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  /* Тепловой рентген: чертёж на тёмном стекле в обеих темах */
+  --x-bg-1: #111826;
+  --x-bg-2: #0a0e16;
+  --x-frame: rgb(233 237 243 / .10);
+  --x-grid: rgb(126 200 253 / .05);
+  --x-line: rgb(150 205 245 / .62);
+  --x-line-mid: rgb(150 205 245 / .30);
+  --x-line-faint: rgb(150 205 245 / .13);
+  --x-glass-hi: rgb(150 205 245 / .08);
+  --x-glass-lo: rgb(150 205 245 / .02);
+  --x-side-hi: rgb(150 205 245 / .10);
+  --x-side-lo: rgb(150 205 245 / .03);
+  --x-roof-hi: rgb(150 205 245 / .14);
+  --x-roof-lo: rgb(150 205 245 / .05);
+  --x-basement: rgb(10 14 22 / .92);
+  --x-node: #1a2436;
+  --x-text: #e9edf3;
+  --x-muted: #9aa6b8;
+  --x-flow: #f6b04a;
+  --x-warm-1: rgb(246 176 74 / .30);
+  --x-warm-2: rgb(180 100 30 / .16);
+  --x-warm-line: rgb(246 176 74 / .30);
+  --x-cold: #5fd8ef;
+  --x-cold-hi: #b6f1fb;
+  --x-cold-lo: #1d8fb4;
+  --x-cold-ink: #06141c;
+  --x-leak: #4cc7cf;
+  --x-hw: #f08cbc;
+  --x-alert: #ff6f5e;
+  --x-alert-text: #ffab9f;
+  --x-amber: #5ab9fc;
+
+  /* Шкала: шаг 4px; текст, который читают, не мельче 14px */
+  --fs-xs: 12.5px; --fs-sm: 14px; --fs-md: 15px; --fs-lg: 18px; --fs-xl: 22px; --fs-2xl: 28px; --fs-3xl: 36px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-enter: cubic-bezier(.22, 1, .36, 1);
   --ease-in: cubic-bezier(.4, 0, 1, 1);
 
-  --shadow-1: 0 1px 0 oklch(1 0 0 / 0.6) inset, 0 1px 2px oklch(0.25 0.03 255 / 0.06), 0 8px 24px -16px oklch(0.25 0.03 255 / 0.18);
-  --shadow-pop: 0 1px 2px oklch(0.2 0.02 250 / 0.12), 0 16px 40px oklch(0.2 0.02 250 / 0.22);
+  --shadow-1: none;
+  --shadow-pop: 0 24px 64px -24px rgb(0 0 0 / .55), 0 0 0 1px var(--line-strong);
 }
 
 .theme-dark  { color-scheme: dark; }
 .theme-light { color-scheme: light; }
-.theme-dark, .theme-dark body { --shadow-1: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 10px 28px -18px oklch(0 0 0 / 0.7); }
-@media (prefers-color-scheme: dark) {
-  :root:not(.theme-light) { --shadow-1: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 10px 28px -18px oklch(0 0 0 / 0.7); }
-}
+.theme-light { --shadow-pop: 0 24px 64px -28px rgb(11 12 14 / .28), 0 0 0 1px var(--line-strong); }

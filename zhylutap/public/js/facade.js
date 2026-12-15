@@ -197,17 +197,17 @@
     var box = null, tag = '';
     if (stackInView) {
       box = [cx(pl.stack.entrance, pl.stack.col) + 1, Y0, CW - 2, F * FH];
-      tag = 'ИИ: стояк ' + (pl.stack.col + 1) + ', подъезд ' + pl.stack.entrance;
+      tag = 'Причина: стояк ' + (pl.stack.col + 1) + ', подъезд ' + pl.stack.entrance;
     } else if (pl.topFrom) {
       box = [X0, Y0, FW, (F - pl.topFrom + 1) * FH];
-      tag = 'ИИ: этажи ' + pl.topFrom + '–' + F + ', не хватает давления';
+      tag = 'Причина: этажи ' + pl.topFrom + '–' + F + ', не хватает давления';
     } else if (pl.best === 'ITP') {
-      box = [X0, Y0, FW, F * FH]; tag = 'ИИ: весь дом, тепловой узел';
+      box = [X0, Y0, FW, F * FH]; tag = 'Причина: весь дом, тепловой узел';
     } else if (pl.best === 'CTP') {
-      box = [X0, Y0, FW, F * FH]; tag = 'ИИ: весь дом, причина на ' + b.ctp;
+      box = [X0, Y0, FW, F * FH]; tag = 'Причина: весь дом, причина на ' + b.ctp;
     } else if (pl.best === 'APT' && inc.dx.cells && inc.dx.cells.length === 1 && ents.indexOf(inc.dx.cells[0].entrance) >= 0) {
       var one = inc.dx.cells[0];
-      box = [cx(one.entrance, one.col) + 3, fy(one.floor) + 1, CW - 4, FH - 2]; tag = 'ИИ: квартира ' + one.apt;
+      box = [cx(one.entrance, one.col) + 3, fy(one.floor) + 1, CW - 4, FH - 2]; tag = 'Причина: квартира ' + one.apt;
     }
     if (box) {
       var bx = box[0] - 2, by = box[1] - 2, bw = box[2] + 4, bh = box[3] + 4, k = Math.min(10, bh / 3);
@@ -234,7 +234,7 @@
     if (!h) return '<div class="pop-ok"><b>Квартира ' + apt + '</b><br><span>' + where + '. Жалоб нет: тепло, судя по молчанию.</span></div>';
     var msgs = h.messages.map(function (id) { return S.msgById[id]; }).filter(Boolean);
     var last = msgs[msgs.length - 1] || {}, x = last.ext || {};
-    var src = { llm: 'ИИ (Claude)', dispatcher: 'диспетчер' }[last.ext_source] || 'правила';
+    var src = { llm: 'ИИ (' + (Z.state.llm.label || 'модель') + ')', dispatcher: 'диспетчер' }[last.ext_source] || 'правила';
     var hw = h.hw === 'gone' ? 'нет' : h.hw === 'ok' ? 'есть' : 'не сказано';
     var links = h.links && h.links.length
       ? '<p class="pop-foot"><b>' + Z.pl(h.messages.length, Z.F.msg) + '</b> склеены в одну квартиру: ' +
@@ -260,7 +260,7 @@
       '<li><span class="xsw xsw-vuln"></span>Уязвимые жители</li>' +
       '<li><span class="xsw-line flow"></span>Тепло идёт</li>' +
       '<li><span class="xsw-line dead"></span>Стояк без тепла</li>' +
-      '<li><span class="xsw xsw-aim"></span>Выделил ИИ</li></ul>';
+      '<li><span class="xsw xsw-aim"></span>Вероятная причина</li></ul>';
   }
 
   function patternText(dx) {

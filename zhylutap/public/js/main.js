@@ -22,7 +22,7 @@
     if (S.llm.enabled) {
       var p = S.llm.precompute;
       ai.dataset.state = 'on';
-      ai.innerHTML = '<span class="ai-dot" aria-hidden="true"></span><span>ИИ<span class="ai-x">: Claude</span>' + (p.running ? ', ' + p.done + '/' + p.total : '') + '</span>';
+      ai.innerHTML = '<span class="ai-dot" aria-hidden="true"></span><span>ИИ<span class="ai-x">: ' + esc(S.llm.label || '') + '</span>' + (p.running ? ', ' + p.done + '/' + p.total : '') + '</span>';
       ai.title = 'Модель ' + S.llm.model;
     } else {
       ai.dataset.state = 'off';
@@ -56,6 +56,10 @@
     Z.network.render(Z.$('#network'), S, ui);
     Z.network.renderSummary(Z.$('#summary'), S);
     Z.network.renderLog(Z.$('#log'), S);
+    if (Z.motion) {
+      Z.motion.kpis();
+      if (ui.animate) Z.motion.stage(Z.$('#stage'));
+    }
   }
 
   /* ---------- вызов API: новое состояние, отметка свежих сообщений ---------- */
@@ -106,7 +110,7 @@
     var c = document.documentElement.classList;
     if (c.contains('theme-dark')) return 'dark';
     if (c.contains('theme-light')) return 'light';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'dark'; // пульт по умолчанию тёмный; светлая тема — только по кнопке
   }
   function paintThemeBtn() {
     var dark = effectiveTheme() === 'dark';
@@ -262,13 +266,18 @@
     api.state().then(function (d) {
       Z.state = Z.index(d);
       render();
+      if (Z.motion) Z.motion.boot();
       // пока идёт фоновая подготовка ИИ — обновляем индикатор
       var poll = setInterval(function () {
         if (!Z.state.llm.enabled || !Z.state.llm.precompute.running) return clearInterval(poll);
         api.state().then(function (s) { Z.state.llm = s.llm; renderTop(); });
       }, 2000);
-    }).catch(function () {
-      Z.$('#stage').innerHTML = '<div class="empty"><h1>Нет связи с сервером</h1><p>Запустите бэкенд: <code>npm start</code> в папке zhylutap, затем обновите страницу.</p></div>';
+    }).catch(function (e) {
+      if (e && (e.status === 401 || e.status === 403)) {
+        Z.$('#stage').innerHTML = '<div class="empty"><h1>Диспетчерская доступна директору</h1><p>Войдите в кабинет директора, и эта страница откроется с данными.</p><p><a class="btn btn-primary" href="/?view=admin&next=dispatcher">Войти как директор</a></p></div>';
+        return;
+      }
+      Z.$('#stage').innerHTML = '<div class="empty"><h1>Нет связи с сервером</h1><p>Запустите сервер: <code>npm start</code> в папке zhylutap, затем обновите страницу.</p></div>';
     });
   }
 

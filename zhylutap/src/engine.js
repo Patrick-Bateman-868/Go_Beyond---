@@ -44,10 +44,10 @@ export function streetSuggestion(ext, ref) {
   return { street: s.ru, house, building: b ? b.id : null, label: `${s.ru}, ${house}` };
 }
 
-export function tempBuildingFor(ext, ref) {
+export function tempBuildingFor(ext, ref, residentReport = false) {
   if (!ext || !ext.house || !(ext.street || ext.street_raw)) return null;
-  if (!["heating", "leak"].includes(ext.category)) return null;
-  if (streetSuggestion(ext, ref)) return null;
+  if (!residentReport && !["heating", "leak"].includes(ext.category)) return null;
+  if (!residentReport && streetSuggestion(ext, ref)) return null;
   const known = ext.street ? findStreet(ext.street, ref.streets) : null;
   const name = known ? known.street.ru : String(ext.street_raw).trim();
   const label = name.charAt(0).toUpperCase() + name.slice(1);
@@ -107,9 +107,9 @@ export function compute(raw, ref, P = DEFAULT_PARAMS) {
   const B = Object.fromEntries(ref.buildings.map((b) => [b.id, b]));
   const T = {}; // временные дома этого состояния
   const msgs = raw.messages.map((m) => {
-    let b = m.ext ? matchBuilding(m.ext, ref) || (m.forceBuilding ? B[m.forceBuilding] : null) : null;
+    let b = m.ext ? (m.forceBuilding ? B[m.forceBuilding] : null) || matchBuilding(m.ext, ref) : null;
     if (!b && m.ext) {
-      const t = tempBuildingFor(m.ext, ref);
+      const t = tempBuildingFor(m.ext, ref, !!m.owner);
       if (t) b = T[t.id] ||= B[t.id] = t;
     }
     const out = { ...m, building: b ? b.id : null };

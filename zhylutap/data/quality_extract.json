@@ -1,6 +1,6 @@
 {
  "rules:generated": {
-  "at": "2026-12-15T08:34:27.537Z",
+  "at": "2026-12-15T10:59:33.749Z",
   "mode": "правила",
   "set": "generated",
   "n": 60,
@@ -26,12 +26,12 @@
   }
  },
  "rules:holdout": {
-  "at": "2026-12-15T08:34:27.601Z",
+  "at": "2026-12-15T10:59:33.879Z",
   "mode": "правила",
   "set": "holdout",
   "n": 16,
   "building": [
-   15,
+   16,
    16
   ],
   "apartment": [
@@ -56,7 +56,7 @@
   }
  },
  "rules:holdout2": {
-  "at": "2026-12-15T08:34:27.665Z",
+  "at": "2026-12-15T10:59:34.009Z",
   "mode": "правила",
   "set": "holdout2",
   "n": 20,
@@ -86,7 +86,7 @@
   }
  },
  "rules:evil": {
-  "at": "2026-12-15T08:34:27.735Z",
+  "at": "2026-12-15T11:19:04.296Z",
   "mode": "правила",
   "set": "evil",
   "n": 39,
@@ -95,11 +95,11 @@
    39
   ],
   "apartment": [
-   35,
+   36,
    36
   ],
   "category": [
-   38,
+   39,
    39
   ],
   "vulnerable": [
@@ -122,9 +122,52 @@
    ]
   },
   "merge": {
-   "tp": 7,
+   "tp": 10,
    "fp": 0,
-   "fn": 3,
+   "fn": 0,
+   "cross_building_false": 0
+  }
+ },
+ "llm:evil": {
+  "at": "2026-12-15T11:11:39.418Z",
+  "mode": "ИИ Groq (openai/gpt-oss-120b)",
+  "set": "evil",
+  "n": 39,
+  "building": [
+   39,
+   39
+  ],
+  "apartment": [
+   36,
+   36
+  ],
+  "category": [
+   39,
+   39
+  ],
+  "vulnerable": [
+   3,
+   3,
+   0
+  ],
+  "by_lang": {
+   "ru": [
+    28,
+    28
+   ],
+   "mixed": [
+    2,
+    2
+   ],
+   "kk": [
+    9,
+    9
+   ]
+  },
+  "merge": {
+   "tp": 10,
+   "fp": 0,
+   "fn": 0,
    "cross_building_false": 0
   }
  }

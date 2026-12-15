@@ -4,9 +4,10 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { createAccounts } from "./accounts.js";
 import { fileURLToPath } from "node:url";
 import { compute, QUESTIONS, HYP_RU, matchBuilding } from "./engine.js";
-import { extractRules, parseAnswerRules } from "./rules.js";
+import { extractRules, parseAnswerRules, mergeWithRules } from "./rules.js";
 import { initLLM, llmStatus, extractBatch, parseAnswer, challengeIncident, FAST, SLOW } from "./llm.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -30,6 +31,13 @@ const CHAT_SAMPLE = fs.readFileSync(path.join(DATA, "house_chat_azattyk14.txt"),
 const CHAT_META = JSON.parse(fs.readFileSync(path.join(DATA, "house_chat_meta.json"), "utf8"));
 const B = Object.fromEntries(ref.buildings.map((b) => [b.id, b]));
 const STREET = Object.fromEntries(ref.streets.map((s) => [s.id, s]));
+const STORAGE = path.resolve(process.env.ZHYLUTAP_STORAGE || path.join(ROOT, "storage"));
+fs.mkdirSync(STORAGE, {recursive:true, mode:0o700});
+const readStore = (name, fallback) => { const file=path.join(STORAGE,name); return fs.existsSync(file)?JSON.parse(fs.readFileSync(file,"utf8")):fallback; };
+const writeStore = (name, data) => { const file=path.join(STORAGE,name);fs.writeFileSync(file+".tmp",JSON.stringify(data),{mode:0o600});fs.renameSync(file+".tmp",file); };
+const registry=readStore("registry.json",{streets:[],buildings:[],locations:{}});
+for(const street of registry.streets){ref.streets.push(street);STREET[street.id]=street;}
+for(const building of registry.buildings){ref.buildings.push(building);B[building.id]=building;}
 const Q = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 
 await initLLM();
@@ -56,7 +64,7 @@ const saveCache = () => {
 
 // Ограничение вызовов ИИ: каждый стоит денег, а сервер можно открыть в сеть (HOST=0.0.0.0).
 // Сверх лимита запрос разбирается правилами, и это видно в интерфейсе.
-const LLM_PER_MIN = Number(process.env.ZHYLUTAP_LLM_PER_MIN || 30);
+const LLM_PER_MIN = Number(process.env.ZHYLUTAP_LLM_PER_MIN || 8);
 const llmCalls = [];
 function llmBudget() {
   const now = Date.now();
@@ -76,7 +84,9 @@ const isLocal = (req) =>
 // Удалённым клиентам (HOST=0.0.0.0 или туннель) изменения разрешены только с токеном; без токена — только просмотр.
 // Токен: ZHYLUTAP_TOKEN или случайный, печатается при запуске.
 const TOKEN = process.env.ZHYLUTAP_TOKEN || crypto.randomBytes(6).toString("hex");
-const canWrite = (req) => isLocal(req) || req.headers["x-zhylutap-token"] === TOKEN;
+const INVITE=process.env.ZHYLUTAP_DIRECTOR_INVITE || crypto.randomBytes(16).toString("hex");
+const accounts=createAccounts(STORAGE,INVITE);
+const canWrite = req => accounts.user(req)?.role === "director";
 const keyOf = (text, def) => crypto.createHash("sha1").update(`${def ? def.streetRu + " " + def.house + "|" : ""}${text}`).digest("hex");
 
 const lastErrors = [];
@@ -85,7 +95,7 @@ async function extractMany(texts, def = null, reqOpts = SLOW) {
   const miss = [];
   texts.forEach((t, i) => {
     const c = cache[keyOf(t, def)];
-    if (c) results[i] = { ext: c, source: "llm" };
+    if (c) results[i] = { ext: mergeWithRules(c, t, { streets: ref.streets, defaultBuilding: def }), source: "llm" };
     else miss.push(i);
   });
   if (miss.length && llmStatus().enabled) {
@@ -99,7 +109,7 @@ async function extractMany(texts, def = null, reqOpts = SLOW) {
             if (got[j]) {
               const { i: _drop, ...ext } = got[j];
               cache[keyOf(texts[i], def)] = ext;
-              results[i] = { ext, source: "llm" };
+              results[i] = { ext: mergeWithRules(ext, texts[i], { streets: ref.streets, defaultBuilding: def }), source: "llm" };
             }
           });
       } catch (e) {
@@ -134,6 +144,7 @@ function reset() {
   st = { messages: [], answers: {}, answerLog: [], splits: [], kept: [], notices: [], resolutions: [], callbacks: {}, llmChallenges: {}, streamPos: 0, liveSeq: 1, seq: 0, events: [] };
 }
 reset();
+st=readStore("state.json",st);
 
 function lastTs() {
   const ts = [...st.messages.map((m) => m.ts), ...st.resolutions.map((r) => r.ts)].sort();
@@ -149,7 +160,7 @@ function view(extra = {}) {
   return {
     llm: { ...llmStatus(), precompute: pre, errors: lastErrors.slice(-3) },
     // временные дома (адрес разобран, а в справочнике дома нет) приходят вместе со справочником
-    ref: { buildings: [...ref.buildings, ...v.temp_buildings], streets: ref.streets },
+    ref: { buildings: [...ref.buildings, ...v.temp_buildings].map(b=>({...b,location:registry.locations[b.id]|| (b.temp?v.messages.find(m=>m.building===b.id&&m.reportedLocation)?.reportedLocation:null)||null})), streets: ref.streets },
     hyp_ru: HYP_RU,
     stream: { pos: st.streamPos, total: STREAM.length },
     chat_sample: { text: CHAT_SAMPLE, building: CHAT_META.building, label: CHAT_META.label },
@@ -168,12 +179,48 @@ function event(text) {
 }
 
 // ---------- API ----------
+function cleanProfile(p={}){
+ const building=String(p.building||''), b=B[building];
+ const address=String(p.address||'').trim().slice(0,150),house=String(p.house||'').trim().slice(0,15);
+ const entrance=Number(p.entrance),floor=Number(p.floor),apartment=Number(p.apartment);
+ if(!address||!house||![entrance,floor,apartment].every(Number.isInteger)||entrance<1||entrance>99||floor<1||floor>200||apartment<1||apartment>99999)throw Error('Заполните корректный адрес, подъезд, этаж и квартиру.');
+ if(b && (entrance>b.entrances||floor>b.floors||apartment>b.apartments||Math.floor((apartment-1)/(b.floors*b.apts_per_floor))+1!==entrance||Math.floor(((apartment-1)%(b.floors*b.apts_per_floor))/b.apts_per_floor)+1!==floor))throw Error('Квартира, этаж и подъезд не соответствуют паспорту дома.');
+ const lat=p.location?.lat,lon=p.location?.lon;const location=b&&registry.locations[b.id]|| (typeof lat==='number'&&typeof lon==='number'&&Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180?{lat,lon}:null);
+ return {building:b?.id||'',address:b?.label_ru||address,house:b?.house||house,entrance,floor,apartment,location};
+}
+function residentState(u,extra={}){
+ const v=view();return {ref:{streets:v.ref.streets,buildings:v.ref.buildings.filter(b=>!b.temp).map(({osi_contact,propensity,...b})=>b)},messages:v.messages.filter(m=>m.owner===u.id).map(({owner,phone,...m})=>m),profile:u.profile||{},...extra};
+}
+function saveBuilding(body){
+ const lat=Number(body.lat),lon=Number(body.lon);if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat< -90||lat>90||lon< -180||lon>180||body.lat==null||body.lon==null)throw Error('Выберите точку дома на карте.');
+ const existing=B[String(body.id||'')];if(existing){registry.locations[existing.id]={lat,lon};writeStore('registry.json',registry);return view({selected:existing.id});}
+ const street=String(body.street||'').trim().slice(0,100),house=String(body.house||'').trim().slice(0,15),complex=String(body.complex||'').trim().slice(0,100),floors=Number(body.floors),entrances=Number(body.entrances),cols=Number(body.cols);
+ if(!street||!house||![floors,entrances,cols].every(Number.isInteger)||floors<1||floors>100||entrances<1||entrances>99||cols<1||cols>12)throw Error('Заполните улицу, дом и параметры здания.');
+ let stref=ref.streets.find(s=>[s.ru,s.kz,...(s.aliases||[])].some(x=>x?.toLowerCase()===street.toLowerCase()));
+ if(!stref){stref={id:'osm-'+crypto.randomUUID(),ru:street,kz:street,aliases:[street.toLowerCase()]};ref.streets.push(stref);STREET[stref.id]=stref;registry.streets.push(stref);}
+ if(ref.buildings.some(b=>b.street===stref.id&&b.house.toLowerCase()===house.toLowerCase()))throw Error('Дом уже есть в справочнике. Выберите его для привязки точки.');
+ const b={id:'OSM-'+crypto.randomUUID(),street:stref.id,house,label_ru:`${street}, ${house}`,label_kz:`${street}, ${house}`,complex,ctp:'ЦТП не известна',floors,entrances,apts_per_floor:cols,apartments:floors*entrances*cols,propensity:.2};ref.buildings.push(b);B[b.id]=b;registry.buildings.push(b);registry.locations[b.id]={lat,lon};writeStore('registry.json',registry);return view({selected:b.id});
+}
 const routes = {
+  "GET /api/auth/me": async (body,req)=>({user:accounts.user(req)?accounts.safe(accounts.user(req)):null}),
+  "POST /api/auth/register": (body,req,res)=>accounts.signup(body,req,res),
+  "POST /api/auth/login": (body,req,res)=>accounts.login(body,req,res),
+  "POST /api/auth/logout": (body,req,res)=>accounts.logout(req,res),
+  "GET /api/resident/state": async (body,req)=>residentState(accounts.user(req)),
+  "POST /api/resident/profile": async (body,req)=>({user:accounts.profile(accounts.user(req),cleanProfile(body))}),
+  "POST /api/resident/complaint": async (body,req)=>{
+    const u=accounts.user(req),p=cleanProfile(body.profile),text=String(body.text||'').trim().slice(0,750);if(!text)throw Error('Введите жалобу.');
+    const b=B[p.building],full=`${p.address}, кв ${p.apartment}, подъезд ${p.entrance}, этаж ${p.floor}. ${text}`;
+    const [ex]=await extractMany([full],null,FAST);if(b){Object.assign(ex.ext,{street:STREET[b.street].ru,street_raw:STREET[b.street].ru,house:b.house});}else{const street=p.address.replace(/[,\s]+$/,'').replace(new RegExp('(?:[,\\s]+)'+p.house.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$','i'),'').replace(/[,\s]+$/,'');Object.assign(ex.ext,{street_raw:street,house:p.house});}Object.assign(ex.ext,{apartment:p.apartment,entrance:p.entrance,floor:p.floor});ex.ext.missing=(ex.ext.missing||[]).filter(x=>!['apartment','floor','entrance'].includes(x));
+    const id=`L${String(st.liveSeq++).padStart(3,'0')}`;st.messages.push({id,ts:new Date().toISOString(),channel:'Кабинет жителя',owner:u.id,phone:null,text:full,originalComplaint:text,residentAddress:p.address,reportedLocation:p.location,ext:ex.ext,ext_source:ex.source,forceBuilding:b?.id});accounts.profile(u,p);event(`Новая жалоба ${id}`);return residentState(u,{added:[id]});
+  },
+  "POST /api/buildings/save": async body=>saveBuilding(body),
   "GET /api/state": async () => view(),
   "POST /api/reset": async (body, req) => {
     // сброс демо — только с компьютера, где запущен сервер, даже если сервер открыт в сеть
     if (!isLocal(req)) throw new Error("сброс демо доступен только на компьютере с сервером");
-    reset();
+    const residentMessages=st.messages.filter(m=>m.owner), liveSeq=st.liveSeq;
+    reset();st.messages=residentMessages;st.liveSeq=liveSeq;
     return view();
   },
   "POST /api/stream/next": async (body) => {
@@ -391,11 +438,13 @@ const server = http.createServer(async (req, res) => {
   const key = `${req.method} ${url.pathname}`;
   if (routes[key]) {
     let body = {};
-    if (req.method === "POST" && !canWrite(req)) {
-      res.writeHead(403, { "Content-Type": "application/json; charset=utf-8" });
-      res.end(JSON.stringify({ error: "только просмотр: для изменений откройте ссылку с токеном (её печатает сервер при запуске)" }));
-      return;
+    const authRoute=url.pathname.startsWith('/api/auth/');
+    const residentRoute=url.pathname.startsWith('/api/resident/');
+    const u=accounts.user(req);
+    if (!authRoute && (residentRoute ? u?.role!=='resident' : !canWrite(req))) {
+      res.writeHead(u?403:401, {"Content-Type":"application/json; charset=utf-8"});res.end(JSON.stringify({error:"Войдите в аккаунт с нужной ролью."}));return;
     }
+    if(req.method==='POST' && req.headers.origin){try{const origin=new URL(req.headers.origin);if(origin.host!==req.headers.host && origin.host!==req.headers['x-forwarded-host'])throw Error();}catch{res.writeHead(403);res.end();return;}}
     if (req.method === "POST") {
       const chunks = [];
       let size = 0;
@@ -415,8 +464,9 @@ const server = http.createServer(async (req, res) => {
       }
     }
     try {
-      const out = await routes[key](body, req);
-      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+      const out = await routes[key](body, req, res);
+      if(req.method==="POST" && !authRoute)writeStore("state.json",st);
+      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control":"no-store" });
       res.end(JSON.stringify(out));
     } catch (e) {
       res.writeHead(400, { "Content-Type": "application/json; charset=utf-8" });
@@ -437,8 +487,7 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, HOST, () => {
   const s = llmStatus();
   console.log(`ЖылуТап: http://localhost:${PORT}${HOST === "127.0.0.1" ? " (доступен только с этого компьютера)" : ` (слушает ${HOST})`}`);
-  console.log(s.enabled ? `ИИ: ${s.model} (Claude API)` : `ИИ выключен: ${s.reason}. Работает офлайн-режим на правилах.`);
-  if (HOST !== "127.0.0.1") console.log(`Управление с других устройств: http://<адрес>:${PORT}/?token=${TOKEN} (без токена — только просмотр)`);
-  else console.log(`Через туннель (ngrok и т.п.) управление только по ссылке с токеном: /?token=${TOKEN}`);
+  console.log(s.enabled ? `ИИ: ${s.label}, модель ${s.model}` : `ИИ выключен: ${s.reason}. Работает офлайн-режим на правилах.`);
+  console.log(`Код регистрации директора: ${INVITE} (передайте только директору)`);
   precompute().catch((e) => console.error("precompute:", e.message));
 });

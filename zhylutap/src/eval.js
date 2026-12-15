@@ -1,12 +1,12 @@
 // Проверка качества извлечения на синтетическом наборе (у каждого сообщения есть эталон в поле truth).
 // npm run eval            — правила (офлайн)
-// npm run eval -- --llm   — Claude API (нужен ключ)
+// npm run eval -- --llm   — ИИ (Groq или Claude, нужен ключ)
 // добавьте --holdout или --holdout2, чтобы проверить на сообщениях, написанных вручную не по шаблонам
 // результат дописывается в data/quality_extract.json (его показывает панель «Качество»)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { extractRules } from "./rules.js";
+import { extractRules, mergeWithRules } from "./rules.js";
 import { initLLM, llmStatus, extractBatch } from "./llm.js";
 import { matchBuilding, compute } from "./engine.js";
 
@@ -40,7 +40,8 @@ if (useLLM) {
   exts = [];
   for (let s = 0; s < stream.length; s += 15) {
     const part = await extractBatch(stream.slice(s, s + 15).map((m) => m.text), ref.streets);
-    exts.push(...(part || new Array(Math.min(15, stream.length - s)).fill(null)));
+    const chunk = stream.slice(s, s + 15);
+    exts.push(...chunk.map((m, j) => mergeWithRules(part ? part[j] : null, m.text, { streets: ref.streets })));
   }
 } else {
   exts = stream.map((m) => extractRules(m.text, { streets: ref.streets }));
@@ -110,7 +111,7 @@ for (let i = 0; i < rel.length; i++)
   }
 
 const p = (a, b) => `${a}/${b} (${Math.round((100 * a) / b)}%)`;
-console.log(`Режим: ${useLLM ? `Claude API (${llmStatus().model})` : "правила"} · набор: ${holdout === "evil" ? "злые примеры (evil)" : holdout === "holdout2" ? "ручной тест (holdout2)" : holdout ? "ручной dev (holdout)" : "сгенерированный"} · сообщений: ${stream.length}`);
+console.log(`Режим: ${useLLM ? `ИИ ${llmStatus().label} (${llmStatus().model})` : "правила"} · набор: ${holdout === "evil" ? "злые примеры (evil)" : holdout === "holdout2" ? "ручной тест (holdout2)" : holdout ? "ручной dev (holdout)" : "сгенерированный"} · сообщений: ${stream.length}`);
 console.log(`Дом определён верно:       ${p(bOk, stream.length)}`);
 console.log(`Квартира извлечена верно:  ${p(aOk, aTot)}`);
 console.log(`Категория верна:           ${p(cOk, stream.length)}`);
@@ -121,7 +122,7 @@ const qf = path.join(DATA, "quality_extract.json");
 const q = fs.existsSync(qf) ? JSON.parse(fs.readFileSync(qf, "utf8")) : {};
 q[`${useLLM ? "llm" : "rules"}:${holdout || "generated"}`] = {
   at: new Date().toISOString(),
-  mode: useLLM ? `Claude API (${llmStatus().model})` : "правила",
+  mode: useLLM ? `ИИ ${llmStatus().label} (${llmStatus().model})` : "правила",
   set: holdout || "generated",
   n: stream.length,
   building: [bOk, stream.length],

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: zhylutap
+    runtime: node
+    rootDir: zhylutap
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: ZHYLUTAP_DIRECTOR_INVITE
+        generateValue: true
+      - key: ZHYLUTAP_OFFLINE
+        value: '1'

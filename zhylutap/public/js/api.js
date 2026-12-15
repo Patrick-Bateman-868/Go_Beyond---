@@ -7,7 +7,7 @@
   var token = null;
   try {
     var qp = new URLSearchParams(location.search).get('token');
-    if (qp) { sessionStorage.setItem('zhylu-token', qp); history.replaceState(null, '', location.pathname); }
+    if (qp) { sessionStorage.setItem('zhylu-token', qp); var url = new URL(location.href); url.searchParams.delete('token'); history.replaceState(null, '', url.pathname + url.search + url.hash); }
     token = sessionStorage.getItem('zhylu-token');
   } catch (e) {}
 
@@ -20,13 +20,21 @@
       body: body === undefined ? undefined : JSON.stringify(body)
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
-        if (!r.ok) throw new Error(d.error || ('API ' + r.status));
+        if (!r.ok) { var err = new Error(d.error || ('API ' + r.status)); err.status = r.status; throw err; }
         return d;
       });
     });
   }
 
   Z.api = {
+    me: () => http('/api/auth/me'),
+    register: body => http('/api/auth/register', body),
+    login: body => http('/api/auth/login', body),
+    logout: () => http('/api/auth/logout', {}),
+    residentState: () => http('/api/resident/state'),
+    saveProfile: body => http('/api/resident/profile', body),
+    report: body => http('/api/resident/complaint', body),
+    saveBuilding: body => http('/api/buildings/save', body),
     state: function () { return http('/api/state'); },
     reset: function () { return http('/api/reset', {}); },
     next: function (n) { return http('/api/stream/next', { n: n || 1 }); },
